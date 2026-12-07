@@ -1,0 +1,23 @@
+rows written: 19977   skipped: {'longer than 3500 tokens': 21, "a label points at a sentence that doesn't exist": 2}
+prompt tokens: mean 1378, median 1382, 95th pct 2161, max 3497
+sentences per row: mean 34.5, min 2, max 115
+labeled sentences per row: {2: 14173, 3: 4346, 4: 1276, 5: 136, 6: 35, 7: 9, 8: 2}
+types: {'bridge': 16136, 'comparison': 3841}   levels: {'easy': 3989, 'medium': 12496, 'hard': 3492}
+layouts: {'original': 10071, 'shuffled': 9906}
+
+--- example row (user message cut to 900 characters) ---
+Below are numbered sentences from several documents, and a question.
+List the numbers of the sentences someone needs to answer the question. Keep as few as possible, but keep every sentence that is needed. Some questions need two facts from two different documents.
+Reply with only the numbers, comma-separated, like: 3, 17
+
+Sentences:
+# Claud Andrew Montagu Douglas Scott
+[0] Brigadier Claud Andrew Montagu Douglas Scott, DSO (13 July 1906 – 24 January 1971) was the first child and only son born to Lieutenant Colonel Lord Herbert Andrew Montagu Douglas Scott and Marie Josephine Edwards.
+[1] He wa
+   ...
+n her marriage to Prince William Henry, Duke of Gloucester and Edinburgh.
+[31] Daughter of a Darlington postmaster, she is an ancestor of Prince William, Duke of Cambridge.
+
+Question: Prince William, Duke of Gloucester and Prince George of Denmark, were eventually monarchs of which Kingdom?
+Numbers:
+ASSISTANT:

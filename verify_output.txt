@@ -1,0 +1,36 @@
+2000/19977 checked, 1864 right, spent $0.000
+4000/19977 checked, 3714 right, spent $0.000
+6000/19977 checked, 5560 right, spent $0.000
+8000/19977 checked, 7399 right, spent $0.001
+10000/19977 checked, 9253 right, spent $0.001
+12000/19977 checked, 11096 right, spent $0.001
+14000/19977 checked, 12934 right, spent $0.001
+16000/19977 checked, 14787 right, spent $0.001
+18000/19977 checked, 16641 right, spent $0.001
+19977/19977 checked, 18460 right, spent $0.001
+
+kept 18460 of 19977 rows (92.4%)
+type    before {'bridge': '81%', 'comparison': '19%'}   after {'bridge': '82%', 'comparison': '18%'}
+level   before {'easy': '20%', 'hard': '17%', 'medium': '63%'}   after {'easy': '19%', 'hard': '17%', 'medium': '65%'}
+layout  before {'original': '50%', 'shuffled': '50%'}   after {'original': '50%', 'shuffled': '50%'}
+kept rate by number of labeled sentences: {2: '92% of 14173', 3: '94% of 4346', 4: '93% of 1276', 5: '91% of 136', 6: '91% of 35', 7: '89% of 9', 8: '100% of 2'}
+empty reader replies: 0
+spent: $0.001
+
+--- 8 dropped rows (reader answer vs labeled answer) ---
+Q: What type of vegetation does Kniphofia and Baptisia have in common?
+   reader: 'flowering plants'   label: 'plant'
+Q: Up to how far off can the Deal Timeball be from Coordinated Universal Time?
+   reader: 'Up to 0.9 seconds.'   label: '0.9 s.'
+Q: The Rossendale Free Press serves the town how far north of Manchester?
+   reader: '19 miles'   label: '19 mi'
+Q: The son of the The Marvel Comics Character created by Stan Lee and John Romita Sr in 1967 is what kind of character?
+   reader: 'Antihero'   label: 'originally a villain'
+Q: Which is a higher level city, Yuxi or Lufeng, Guangdong?
+   reader: 'Yuxi'   label: 'Lufeng'
+Q: Margarita Lozano acted in which movie directed by Claude Berri ?
+   reader: 'Manon of the Spring'   label: 'Manon des Sources'
+Q: Which singer also produced records, Eugene Hütz or Alex Chilton?
+   reader: 'Alex Chilton'   label: 'Alexander Chilton'
+Q: Scrabble and Sentinels of the Multiverse, is which form of entertainment?
+   reader: 'board games'   label: 'game'
