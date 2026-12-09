@@ -1,0 +1,56 @@
+=== fixed-v4c300
+reader qwen/qwen3-14b, 400 questions, compressor reads 1657 tokens per question
+full documents                    73.5%    1395         100%             100%
+labeled sentences                 86.8%     101         100%             100%
+compressor: Qwen/Qwen3-1.7B + v4  77.2%      94          76%              50%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: +3.7 pts (95% CI -0.5 .. +7.8)
+=== fresh-hotpot-v4c300
+reader qwen/qwen3-14b, 400 questions, compressor reads 1665 tokens per question
+full documents                    72.8%    1405         100%             100%
+labeled sentences                 84.0%     103         100%             100%
+compressor: Qwen/Qwen3-1.7B + v4  70.8%      94          75%              51%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: -2.0 pts (95% CI -6.0 .. +2.5)
+=== fresh-2wiki-v4c300
+reader qwen/qwen3-14b, 400 questions, compressor reads 1223 tokens per question
+full documents                    53.8%    1007         100%             100%
+labeled sentences                 77.8%     103         100%             100%
+compressor: Qwen/Qwen3-1.7B + v4  63.0%     102          82%              66%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: +9.3 pts (95% CI +3.8 .. +14.8)
+=== long30-v4c300
+reader qwen/qwen3-14b, 400 questions, compressor reads 4821 tokens per question
+full documents                    68.2%    4183         100%             100%
+labeled sentences                 86.0%     101         100%             100%
+compressor: Qwen/Qwen3-1.7B + v4  69.2%      97          71%              44%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: +1.0 pts (95% CI -3.5 .. +5.8)
+=== long50-v4c300
+reader qwen/qwen3-14b, 400 questions, compressor reads 8118 tokens per question
+full documents                    67.0%    7035         100%             100%
+labeled sentences                 86.2%     101         100%             100%
+compressor: Qwen/Qwen3-1.7B + v4  68.2%     101          69%              40%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: +1.2 pts (95% CI -3.5 .. +6.2)
+=== musique-v4c300
+reader qwen/qwen3-14b, 400 questions, compressor reads 2945 tokens per question
+full documents                    42.5%    2556         100%             100%
+labeled sentences                 65.5%     361         100%             100%
+compressor: Qwen/Qwen3-1.7B + v4  31.5%     119          22%               0%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: -11.0 pts (95% CI -16.0 .. -6.0)
+=== musique-v3
+reader qwen/qwen3-14b, 400 questions, compressor reads 2945 tokens per question
+full documents                    42.5%    2556         100%             100%
+labeled sentences                 65.5%     361         100%             100%
+compressor: Qwen/Qwen3-1.7B + v3  29.8%     128          24%               0%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: -12.8 pts (95% CI -17.8 .. -7.8)
+=== musique-base
+reader qwen/qwen3-14b, 400 questions, compressor reads 2945 tokens per question
+full documents                    42.5%    2556         100%             100%
+labeled sentences                 65.5%     361         100%             100%
+compressor: Qwen/Qwen3-1.7B + no  18.5%     193          16%               0%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: -24.0 pts (95% CI -29.2 .. -18.5)

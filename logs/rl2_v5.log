@@ -1,0 +1,2380 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/chandekarayush/main/ap-eAtQtHKyRKaABLOOVg4Hmw
+✓ Created objects.
+├── ✓ Uploaded /home/blaze/learning/halo-src/compressor/modal_rl.py
+└── ✓ Created Function train.
+uploaded rl_offline_grpo_v5_r2.jsonl -> halo-runs:/data/rl_offline_grpo_v5_r2.jsonl
+RL starts from /mnt/halo/merged/v5-checkpoint-1336
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-09 08:25:25,336 >> PyTorch: setting up devices
+12/09/2026 08:25:25 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|configuration_utils.py:1035] 2026-12-09 08:25:25,656 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 08:25:25,657 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:25:25 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/09/2026 08:25:26 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/rl_offline_grpo_v5_r2.jsonl] Main (rank 0)...
+12/09/2026 08:25:26 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/rl_offline_grpo_v5_r2.jsonl
+
+[1AGenerating train split: 0 examples [00:00, ? examples/s]
+[1AGenerating train split: 1310 examples [00:00, 30601.89 examples/s]
+12/09/2026 08:25:27 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/rl_offline_grpo_v5_r2.jsonl] Main (rank 0) completed
+12/09/2026 08:25:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+
+[1Afiltering empty prompt (train):   0%|          | 0/1244 [00:00<?, ? examples/s]
+[1Afiltering empty prompt (train): 100%|██████████| 1244/1244 [00:00<00:00, 15570.85 examples/s]
+12/09/2026 08:25:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+12/09/2026 08:25:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0)...
+
+[1Afiltering empty prompt (test):   0%|          | 0/66 [00:00<?, ? examples/s]
+[1Afiltering empty prompt (test): 100%|██████████| 66/66 [00:00<00:00, 8582.10 examples/s]
+12/09/2026 08:25:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0) completed
+12/09/2026 08:25:27 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/09/2026 08:25:27 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets
+12/09/2026 08:25:27 - INFO - halo.data.sources.corpus - Concatenating 1 test datasets
+12/09/2026 08:25:27 - INFO - halo.data.sources.loading - Training data after schema normalization: 1244
+12/09/2026 08:25:27 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt', 'completions', 'rewards']
+12/09/2026 08:25:27 - INFO - halo.data.sources.loading - Test data after schema normalization: 66
+12/09/2026 08:25:27 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt', 'completions', 'rewards']
+[INFO|configuration_utils.py:1035] 2026-12-09 08:25:27,930 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 08:25:27,931 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:25:27 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/09/2026 08:25:27 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen3: {'rope': True, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': True}
+12/09/2026 08:25:27 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen3
+[INFO|configuration_utils.py:1035] 2026-12-09 08:25:27,960 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 08:25:27,961 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:25:29 - INFO - halo.model_loading.tokenizer_setup - Loading chat template from file: jinja-templates/qwen3/qwen3-native.jinja
+[INFO|modeling_utils.py:761] 2026-12-09 08:25:29,279 >> loading weights file /mnt/halo/merged/v5-checkpoint-1336/model.safetensors
+[INFO|configuration_utils.py:1154] 2026-12-09 08:25:29,281 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+
+[1ALoading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+[1ALoading weights:   7%|▋         | 21/310 [00:00<00:03, 73.20it/s]
+[1ALoading weights:  10%|█         | 31/310 [00:00<00:05, 46.52it/s]
+[1ALoading weights:  12%|█▏        | 36/310 [00:00<00:08, 31.77it/s]
+[1ALoading weights:  22%|██▏       | 67/310 [00:01<00:03, 78.71it/s]
+[1ALoading weights:  30%|███       | 94/310 [00:01<00:01, 115.50it/s]
+[1ALoading weights:  36%|███▋      | 113/310 [00:01<00:01, 114.83it/s]
+[1ALoading weights:  46%|████▌     | 142/310 [00:01<00:01, 148.69it/s]
+[1ALoading weights:  55%|█████▍    | 170/310 [00:01<00:00, 175.70it/s]
+[1ALoading weights:  65%|██████▍   | 200/310 [00:01<00:00, 204.60it/s]
+[1ALoading weights:  74%|███████▍  | 229/310 [00:01<00:00, 225.01it/s]
+[1ALoading weights:  83%|████████▎ | 258/310 [00:01<00:00, 239.13it/s]
+[1ALoading weights:  92%|█████████▏| 286/310 [00:01<00:00, 239.68it/s]
+[1ALoading weights: 100%|██████████| 310/310 [00:02<00:00, 153.72it/s]
+[INFO|configuration_utils.py:1108] 2026-12-09 08:25:32,605 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-09 08:25:32,605 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+12/09/2026 08:25:32 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/09/2026 08:25:32 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+12/09/2026 08:25:32 - INFO - halo.model_loading.tokenizer_setup - Loading chat template from file: jinja-templates/qwen3/qwen3-native.jinja
+12/09/2026 08:25:32 - INFO - halo.model_loading.tokenizer_setup - Loading chat template from file: jinja-templates/qwen3/qwen3-native.jinja
+12/09/2026 08:25:32 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen2Tokenizer(name_or_path='/mnt/halo/merged/v5-checkpoint-1336', vocab_size=151643, model_max_length=8240, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+12/09/2026 08:25:32 - INFO - halo.entrypoints.model_setup - Model config: Qwen3Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": true,
+    "swiglu": true
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:25:33 - INFO - halo.data.pipeline.coordinated_map - [map operation (Applying chat templates)] Main (rank 0)...
+
+[1AApplying chat templates (num_proc=12):   0%|          | 0/1244 [00:00<?, ? examples/s]
+[1AApplying chat templates (num_proc=12):   0%|          | 1/1244 [00:01<21:36,  1.04s/ examples]
+[1AApplying chat templates (num_proc=12):  13%|█▎        | 157/1244 [00:01<00:05, 186.16 examples/s]
+[1AApplying chat templates (num_proc=12):  33%|███▎      | 416/1244 [00:01<00:01, 514.06 examples/s]
+[1AApplying chat templates (num_proc=12):  59%|█████▊    | 730/1244 [00:01<00:00, 933.88 examples/s]
+[1AApplying chat templates (num_proc=12):  88%|████████▊ | 1092/1244 [00:01<00:00, 1419.15 examples/s]
+[1AApplying chat templates (num_proc=12): 100%|██████████| 1244/1244 [00:01<00:00, 712.59 examples/s] 
+
+[1AApplying chat templates (num_proc=12):   0%|          | 0/66 [00:00<?, ? examples/s]
+[1AApplying chat templates (num_proc=12):   2%|▏         | 1/66 [00:00<01:04,  1.01 examples/s]
+[1AApplying chat templates (num_proc=12):  27%|██▋       | 18/66 [00:01<00:02, 22.15 examples/s]
+[1AApplying chat templates (num_proc=12):  55%|█████▍    | 36/66 [00:01<00:00, 45.83 examples/s]
+[1AApplying chat templates (num_proc=12):  77%|███████▋  | 51/66 [00:01<00:00, 62.15 examples/s]
+[1AApplying chat templates (num_proc=12): 100%|██████████| 66/66 [00:01<00:00, 75.85 examples/s]
+[1AApplying chat templates (num_proc=12): 100%|██████████| 66/66 [00:01<00:00, 39.75 examples/s]
+12/09/2026 08:25:38 - INFO - halo.data.pipeline.coordinated_map - [map operation (Applying chat templates)] Main (rank 0) completed
+12/09/2026 08:25:38 - INFO - halo.data.pipeline.coordinated_map - [map operation (Preparing generation dataset)] Main (rank 0)...
+
+[1APreparing generation dataset (num_proc=12):   0%|          | 0/66 [00:00<?, ? examples/s]
+[1APreparing generation dataset (num_proc=12):   2%|▏         | 1/66 [00:01<01:06,  1.02s/ examples]
+[1APreparing generation dataset (num_proc=12):  20%|█▉        | 13/66 [00:01<00:03, 15.33 examples/s]
+[1APreparing generation dataset (num_proc=12):  39%|███▉      | 26/66 [00:01<00:01, 31.63 examples/s]
+[1APreparing generation dataset (num_proc=12):  71%|███████   | 47/66 [00:01<00:00, 58.68 examples/s]
+[1APreparing generation dataset (num_proc=12):  94%|█████████▍| 62/66 [00:01<00:00, 74.25 examples/s]
+[1APreparing generation dataset (num_proc=12): 100%|██████████| 66/66 [00:01<00:00, 39.25 examples/s]
+12/09/2026 08:25:41 - INFO - halo.data.pipeline.coordinated_map - [map operation (Preparing generation dataset)] Main (rank 0) completed
+12/09/2026 08:25:41 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/09/2026 08:25:41 - INFO - halo.entrypoints.data_setup - {'prompt': '<|im_start|>user\nBelow are numbered sentences from several documents, and a question.\nList the numbers of the sentences someone needs to answer the question. Keep as few as possible, but keep every sentence that is needed. Some questions need two facts from two different documents.\nReply with only the numbers, comma-separated, like: 3, 17\n\nSentences:\n# Middle Ages (0)\n[0] The Islamic conquests reached their peak in the mid-8th century.\n[1] The defeat of Muslim forces at the Battle of Poitiers in 732 led to the reconquest of southern France by the Franks, but the main reason for the halt of Islamic growth in Europe was the overthrow of the Umayyad dynasty and its replacement by the Abbasid dynasty.\n[2] The Abbasids moved their capital to Baghdad and were more concerned with the Middle East than Europe, losing control of sections of the Muslim lands.\n[3] Umayyad descendants took over the Iberian Peninsula, the Aghlabids controlled North Africa, and the Tulunids became rulers of Egypt.\n[4] By the middle of the 8th century, new trading patterns were emerging in the Mediterranean; trade between the Franks and the Arabs replaced the old Roman patterns of trade.\n[5] Franks traded timber, furs, swords and slaves in return for silks and other fabrics, spices, and precious metals from the Arabs.\n\n# Molar Peak (1)\n[6] Molar Peak () is a steep-sided peak, high, between Mount Camber and Copper Peak in the Osterrieth Range of Anvers Island, in the Palmer Archipelago, Antarctica.\n[7] It was named by the UK Antarctic Place-Names Committee following a survey by the Falkland Islands Dependencies Survey in 1955.\n[8] The descriptive name arose because the peak is shaped like a tooth.\n\n# Rainer Rauffmann (2)\n[9] After having played mainly for modest clubs in his country of birth, Germany, he revived his career in Cyprus where he played with success for Omonia, eventually representing the Cypriot national team despite having already reached his 30s.\n\n# Sino-Tibetan relations during the Ming dynasty (3)\n[10] Kolmaš writes that, as the Mongol presence in Tibet increased, culminating in the conquest of Tibet by a Mongol leader in 1642, the Ming emperors "viewed with apparent unconcern these developments in Tibet."\n[11] He adds that the Ming court\'s lack of concern for Tibet was one of the reasons why the Mongols pounced on the chance to reclaim their old vassal of Tibet and "fill once more the political vacuum in that country."\n[12] On the mass Mongol conversion to Tibetan Buddhism under Altan Khan, Laird writes that "the Chinese watched these developments with interest, though few Chinese ever became devout Tibetan Buddhists."\n\n# Maja e Vallamarës (4)\n[13] Maja e Vallamarës is a mountain peak belonging to the Gramos mountain in southern Albania as well as in northern Greece.\n[14] Maja e Vallamarës reaches a height of above sea level.\n[15] It is 3\xa0km north of the highest peak of Gramos, which is high.\n\n# Survivor (Destiny\'s Child song) (5)\n[16] In the United Kingdom, "Survivor" debuted at number one on the singles chart and went on to sell around 290,000 copies.\n[17] It also topped the singles chart in Ireland, Netherlands, and Japan.\n[18] Moreover, it held the top position in the United World Tracks Chart for five weeks.\n[19] It was ranked one in Canada, peaked second in New Zealand, placed in the top 5 in Australia and Germany, and reached number 12 in France.\n\n# Tiphupa (6)\n[20] Tiphupa was an Indian Buddhist teacher from the 11th and 12th century who was considered to be the rebirth of Darma Dode, son and student of Tibetan lama Marpa Lotsawa.\n[21] When young Darma Dode died in an accident his father with the special abilities of a realized lama, managed to prolong his son\'s life for a while.\n[22] It was enough time for Marpa to teach him how to transfer his consciousness into a dead body – in this case the body of a dead pigeon.\n[23] Following the detailed instructions of the teacher, the pigeon flew to India and died next to a sixteen-year-old boy who had recently lost his life.\n[24] Transferring again his consciousness, this time to the young boy’s body, gave life to the Indian teacher Tiphupa (from Ti Phi – pigeon).\n[25] When the boy returned home it was evident that Tiphupa was very different from who he had been before.\n[26] He kept taking care of his aging parents as a normal son and they considered him as a guru.\n[27] Tiphupa intensively practiced the methods taught by Marpa and others, and methods he received in India from Naropa’s students and other masters with the result that he reached realization as a mahasiddha.\n[28] He became a famous teacher himself and gave numerous teachings to Milarepa’s student Rechungpa.\n[29] Probably the most important of them for the future of the Kagyu lineage was the "nine-fold cycle of the formless Dakinis".\n\n# Nothing Fails (7)\n[30] In Australia, Warner Bros.\n[31] Records released a maxi-CD single of "Nothing Fails".\n[32] The release was considered an album by ARIA due to the number of different tracks; it failed to chart on the ARIA Albums Chart.\n[33] However, it did appear on the ARIA Dance Albums Chart at number six.\n[34] The song also reached the top ten in Canada.\n[35] In Europe, "Nothing Fails" achieved moderate success on the charts.\n[36] In Austria, "Nothing Fails" debuted at number 74, and one week later, peaked at number 51, going on to spend six weeks inside the chart.\n[37] On January 3, 2004, "Nothing Fails" debuted at its peak of number 50 on the Belgian Flanders Singles Chart.\n[38] However, it peaked at number three on the Ultratip chart of Wallonia.\n[39] The song debuted at number 16 on the Danish Singles Chart, peaking at number 11 the next week.\n[40] The song debuted at its peak of number 34 on the French Singles Chart on November 30, 2003.\n[41] In its second week, the song began its decline, falling out of the chart at number 97, almost four months later.\n[42] The song had commercial success in Italy, reaching the top ten on its singles chart, and also in Spain where it reached the top of the chart.\n[43] On the German Singles Chart, the song peaked at number 36.\n\n# Put Yourself in My Place (Pam Tillis song) (8)\n[44] "Put Yourself in My Place" is a song co-written and recorded by American country music artist Pam Tillis.\n[45] It was released in August 1991 as the third single and title track from the album "Put Yourself in My Place".\n[46] The song reached number 11 on the "Billboard" Hot Country Singles & Tracks chart and peaked at number 8 on the "RPM" Country Tracks in Canada.\n[47] The song was written by Tillis and Carl Jackson.\n\n# Pumpkin Soup (9)\n[48] "Pumpkin Soup" is a song by Kate Nash that is featured on her fourth single, the third to be lifted from her debut album "Made of Bricks".\n[49] It was released on 17 December 2007, making it a contender for the Christmas number one and entered the charts at number 58 on the UK Top 75 based on downloads only, then reached number 40 with a physical release the following week.\n[50] It reached a peak of number 23 on 6 January, equalling the peak of previous single "Mouthwash".\n\n# Play (Mike Stern album) (10)\n[51] Play is an album by Mike Stern, released in 1999 through Atlantic Records.\n[52] The album reached a peak position of number twenty-one on "Billboard" Top Jazz Albums chart.\n\n# Flask Glacier (11)\n[53] Flask Glacier (), is a gently-sloping glacier, long, flowing east from Bruce Plateau to enter Scar Inlet between Daggoo Peak and Spouter Peak in Graham Land, Antarctica.\n[54] The lower reaches of this glacier were surveyed and photographed by the Falklands Islands Dependencies Survey (FIDS) in 1947.\n[55] The entire glacier was photographed by the Falkland Islands and Dependencies Aerial Survey Expedition in 1955–56, and mapped by the FIDS in 1957.\n[56] It was named by the UK Antarctic Place-names Committee after the third mate on the "Pequod" in Herman Melville\'s "Moby-Dick; or, The White Whale".\n\n# Canary Islands (12)\n[57] Stately conquest It is known by this name to the conquest carried out by the nobility, for their own benefit and without direct participation of the Crown, which grants the right of conquest in exchange for a pact of vassalage of the noble conqueror to the Crown.\n[58] We will distinguish within it the one known as Conquest Betancuriana or Normandy, carried out by Jean de Bethencourt and Gadifer de la Salle between 1402 and 1405 and that affected the islands of Lanzarote, El Hierro and Fuerteventura.\n[59] The other phase is known as Castilian Conquest, carried out by Castilian nobles who appropriated, through purchases, assignments and marriages, the first conquered islands and incorporated the island of La Gomera around 1450.\n[60] Real conquest.\n[61] This term defines the conquest carried out directly by the Crown of Castile, during the reign of the Catholic Monarchs who armed and partly financed the conquest of the islands that were still to be dominated: Gran Canaria, La Palma and Tenerife.\n[62] In the year 1496, the conquest came to an end with the dominion of the island of Tenerife, integrating the Canary Archipelago in the Crown of Castile.\n[63] The royal conquest took place between 1478 and 1496.\n\n# Voices (Mike Stern album) (13)\n[64] Voices is an album by Mike Stern, released in 2001 through Atlantic Records.\n[65] The album reached a peak position of number twenty-three on "Billboard" Top Jazz Albums chart.\n\n# John Lardner (14)\n[66] John Lardner (born 10 May 1972 in Glasgow, Scotland) is a former professional snooker player.\n[67] His best performance came in the 1999 World Snooker Championship, where he reached the last 32.\n[68] He reached a peak world ranking of 67th in 2000/2001.\n\n# If There\'s Any Justice (15)\n[69] ``If There\'s Any Justice \'\'is the first single taken from British R&B singer Lemar\'s second album Time to Grow.\n[70] Originally offered to Hear\'Say, the song was rejected by the group after it was decided that it was`` too mature\'\' for them.\n[71] It would eventually become a top 10 hit for Lemar, peaking at # 3 in the UK singles chart, his fourth in a row to reach the top ten.\n[72] The song, although peaking one place lower than ``Dance (With U) \'\', became his biggest hit to date, spending four months within the UK top 75 singles chart.\n\n# Conquest of the Canary Islands (16)\n[73] The conquest took place between 1402 and 1496.\n[74] It was not an easy task, militarily, given the resistance of the Guanche aboriginals in some islands.\n[75] Nor was it easy politically, given the conflicting interests of the nobility (bent on fortifying their economic and political power) and the state, particularly Castile, with an interest in reinforcing its own power in competition with the nobles.\n\n# Namcha Barwa (17)\n[76] Namcha Barwa was located in 1912 by British surveyors but the area remained virtually unvisited until Chinese alpinists began attempting the peak in the 1980s.\n[77] Although they scouted multiple routes, they did not reach the summit.\n[78] In 1990 a Chinese-Japanese expedition reconnoitered the peak.\n[79] Another joint expedition reached 7,460 metres (24,480 ft) in 1991 but lost member Hiroshi Onishi in an avalanche.\n[80] The next year a third Chinese-Japanese expedition established six camps on the South Ridge over intermediate Nai Peng (7,043 metres or 23,107 feet) reaching the summit October 30.\n\n# Moors (18)\n[81] In 711, troops mostly formed by Moors from North Africa led the Umayyad conquest of Hispania.\n[82] The Iberian peninsula then came to be known in classical Arabic as Al - Andalus, which at its peak included most of Septimania and modern - day Spain and Portugal.\n\n# London (19)\n[83] The 2011 census recorded that 2,998,264 people or 36.7% of London\'s population are foreign-born making London the city with the second largest immigrant population, behind New York City, in terms of absolute numbers.\n[84] The table to the right shows the most common countries of birth of London residents.\n[85] Note that some of the German-born population, in 18th position, are British citizens from birth born to parents serving in the British Armed Forces in Germany.\n[86] With increasing industrialisation, London\'s population grew rapidly throughout the 19th and early 20th centuries, and it was for some time in the late 19th and early 20th centuries the most populous city in the world.\n[87] Its population peaked at 8,615,245 in 1939 immediately before the outbreak of the Second World War, but had declined to 7,192,091 at the 2001 Census.\n[88] However, the population then grew by just over a million between the 2001 and 2011 Censuses, to reach 8,173,941 in the latter enumeration.\n\nQuestion: When did the conquest of Marpa Lotsawa\'s birthplace reach its peak?\nNumbers:<|im_end|>\n', 'completions': ['<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n20, 73<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20, 81<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n10, 20<|im_end|>\n'], 'rewards': [0.9415, 0.9415, 0.9415, -0.0395, 0.9415, -0.0745, 0.9415, 0.9415]}
+12/09/2026 08:25:41 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/09/2026 08:25:41 - INFO - halo.entrypoints.data_setup - {'prompt': '<|im_start|>user\nBelow are numbered sentences from several documents, and a question.\nList the numbers of the sentences someone needs to answer the question. Keep as few as possible, but keep every sentence that is needed. Some questions need two facts from two different documents.\nReply with only the numbers, comma-separated, like: 3, 17\n\nSentences:\n# Write Me a Letter\n[0] "Write Me a Letter" is a song by American hard rock band, Aerosmith.\n[1] The song was written by lead-singer, Steven Tyler and is the sixth song on Aerosmith\'s self-titled debut album, "Aerosmith".\n[2] The song is mostly a rock and roll song, it starts off with a drum line and goes into slow blues jam with Steven singing about a letter from a lover he is waiting for.\n[3] The song is the first use of the Harmonica in an Aerosmith song.\n\n# The Very Best of Macy Gray\n[4] The Very Best of Macy Gray is the first greatest hits album by American singer and songwriter Macy Gray, released on August 30, 2004 by Epic Records.\n[5] It contains all singles from Gray\'s first three studio albums, as well as two previously unreleased tracks (the single "Love Is Gonna Get You" and a cover of Aerosmith\'s 1975 song "Walk This Way"), three album tracks, three remixes, and the single "Demons", a collaboration with Fatboy Slim from his 2000 album "Halfway Between the Gutter and the Stars".\n[6] The album peaked at number 36 on the UK Albums Chart and charted moderately in other European countries.\n\n# Love Is Gonna Get You\n[7] "Love Is Gonna Get You" (also known as "Love Is Gonna Get Ya") is a song by American singer and songwriter Macy Gray, released as the only single from her greatest hits album, "The Very Best of Macy Gray" (2004).\n\n# Demons (Fatboy Slim song)\n[8] "Demons" is a song by English big beat musician Fatboy Slim, featuring Grammy Award-winning American R&B-soul singer Macy Gray.\n[9] The song was released as a single from Slim\'s 2000 album "Halfway Between the Gutter and the Stars", and later appeared on Gray\'s 2004 greatest hits compilation "The Very Best of Macy Gray" as well as Slim\'s 2006 greatest hits compilation "The Greatest Hits - Why Try Harder".\n[10] It contains elements of Bill Withers\' 1973 song "I Can\'t Write Left-Handed".\n[11] The gospel group The Blind Boys of Alabama covered the song on their 2005 album "Atom Bomb".\n[12] Recently, the song was featured in the Netflix series Sense8.\n\n# Covered (Macy Gray album)\n[13] Covered is the sixth studio album by American recording artist Macy Gray, released on March 26, 2012 by 429 Records.\n[14] As the title suggests, the album features covers of previously released tracks by well known rock, pop, rap, and indie artists.\n[15] Because of the profanities in some covers, such as "Creep", "Teenagers" and the skit "Really", this is Gray\'s first album to officially bear a Parental Advisory warning, and a clean version was also issued.\n[16] Gray appeared on "Conan" to promote the album.\n\n# Walk This Way\n[17] "Walk This Way" is a song by the American hard rock band Aerosmith.\n[18] Written by Steven Tyler and Joe Perry, the song was originally released as the second single from the 1975 album "Toys in the Attic".\n[19] It peaked at number 10 on the "Billboard" Hot 100 in early 1977, part of a string of successful hit singles for the band in the 1970s.\n[20] In addition to being one of the songs that helped break Aerosmith into the mainstream in the 1970s, it also helped revitalize their career in the 1980s when it was covered by rappers Run–D.M.C. on their 1986 album "Raising Hell".\n[21] This cover was a touchstone for the new musical subgenre of rap rock, or the melding of rock and hip hop.\n[22] It became an international hit and won both groups a Soul Train Music Award for Best Rap – Single in 1987.\n\n# I Don\'t Want to Miss a Thing (album)\n[23] I Don\'t Want to Miss a Thing is the eighth studio album released by American country music artist Mark Chesnutt.\n[24] His last album for the Decca Records label, "I Don\'t Want to Miss a Thing" produced two singles on the "Billboard" Hot Country Songs charts, including a cover of the Michael Bolton & Aerosmith song of the same name, which reached Number One on the country charts, becoming the final Number One of his career thus far.\n[25] This cover was also Chesnutt\'s biggest crossover, reaching Top 20 on the "Billboard" Hot 100.\n[26] Only one other single was released from this album: "This Heartache Never Sleeps", which reached #17 on the country charts.\n\n# Nobody\'s Fault\n[27] "Nobody\'s Fault" is a song by American hard rock band Aerosmith.\n[28] It is the sixth track on Aerosmith\'s fourth studio album "Rocks", released in 1976.\n[29] It was written by guitarist Brad Whitford and lead singer Steven Tyler.\n[30] Whitford often cites it as his favorite Aerosmith song.\n\n# Tommy Brown (record producer)\n[31] Thomas Lee "Tommy" Brown (born May 1, 1986), also known as Tommy Brown or TB Hits, is an American recording artist, musician, Multiplatinum record producer and songwriter.\n[32] Tommy currently lives in LA and was born and raised in Pittsburgh, Pennsylvania.\n[33] He has received awards from ASCAP, and was Grammy  nominated.\n[34] He has scored multiple chart topping albums while working with Ariana Grande on her debut #1 album Yours Truly, and her second #1 album My Everything, lastly, Grande\'s 3rd studio album, Dangerous Woman charting #2 on Billboard 200.\n[35] Brown has also collected production credits for three songs on Grammy-award winning artist Meghan Trainor\'s second album, Thank You.\n[36] Brown\'s upcoming releases are DJ Khaled\'s next single "Forgive Me Father" feat Trainor & Wale, and Macy Gray\'s single "Sugar Daddy" feat Andre 3000.\n[37] Tommy Brown is also a music producer.\n[38] He has produced for many prominent artists including Ariana Grande, Travis Scott, Chris Brown, Black Eyed Peas (which gained him a Grammy nomination in 2010), T.I, Jennifer Lopez, Fifth Harmony, Pia Mia, Macy Gray, Jhene Aiko, Big Sean, Meghan Trainor, Victoria Monet, Meek Mill, Ludacris, Ray J and Gorilla Zoe.\n[39] He learned from production greats Roy "Royalty" Hamilton and Rodney Jerkins of Darkchild, while working alongside them and eventually creating a team of his own and producing with them.\n\n# Fuck (EP)\n[40] Fuck is an extended play album by American hard rock band Buckcherry, released on August 19, 2014 on F-Bomb Records.\n[41] Every song on the EP has the word "Fuck" in their titles, except for the bonus track, a cover of the Aerosmith song "Mama Kin".\n[42] The song "Say Fuck It" is a cover of the Icona Pop song "I Love It" with modified lyrics.\n\nQuestion: Macy Gray covered a 1975 Aerosmith song, what artist covered this same song in 1986?\nNumbers:<|im_end|>\n', 'completions': ['<|im_start|>assistant\n<think>\n\n</think>\n\n4, 5, 17, 18, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n5, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n5, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n5, 17, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n5, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n5, 17<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n5, 7, 20<|im_end|>\n', '<|im_start|>assistant\n<think>\n\n</think>\n\n7, 20, 23, 24<|im_end|>\n'], 'rewards': [0.874, 0.917, 0.917, 0.9085, 0.917, -0.0585, 0.8855, 0.881]}
+12/09/2026 08:25:41 - INFO - halo.entrypoints.data_setup - Example(s) from generate dataset:
+12/09/2026 08:25:41 - INFO - halo.entrypoints.data_setup - {'prompt': [{'role': 'user', 'content': 'Below are numbered sentences from several documents, and a question.\nList the numbers of the sentences someone needs to answer the question. Keep as few as possible, but keep every sentence that is needed. Some questions need two facts from two different documents.\nReply with only the numbers, comma-separated, like: 3, 17\n\nSentences:\n# Write Me a Letter\n[0] "Write Me a Letter" is a song by American hard rock band, Aerosmith.\n[1] The song was written by lead-singer, Steven Tyler and is the sixth song on Aerosmith\'s self-titled debut album, "Aerosmith".\n[2] The song is mostly a rock and roll song, it starts off with a drum line and goes into slow blues jam with Steven singing about a letter from a lover he is waiting for.\n[3] The song is the first use of the Harmonica in an Aerosmith song.\n\n# The Very Best of Macy Gray\n[4] The Very Best of Macy Gray is the first greatest hits album by American singer and songwriter Macy Gray, released on August 30, 2004 by Epic Records.\n[5] It contains all singles from Gray\'s first three studio albums, as well as two previously unreleased tracks (the single "Love Is Gonna Get You" and a cover of Aerosmith\'s 1975 song "Walk This Way"), three album tracks, three remixes, and the single "Demons", a collaboration with Fatboy Slim from his 2000 album "Halfway Between the Gutter and the Stars".\n[6] The album peaked at number 36 on the UK Albums Chart and charted moderately in other European countries.\n\n# Love Is Gonna Get You\n[7] "Love Is Gonna Get You" (also known as "Love Is Gonna Get Ya") is a song by American singer and songwriter Macy Gray, released as the only single from her greatest hits album, "The Very Best of Macy Gray" (2004).\n\n# Demons (Fatboy Slim song)\n[8] "Demons" is a song by English big beat musician Fatboy Slim, featuring Grammy Award-winning American R&B-soul singer Macy Gray.\n[9] The song was released as a single from Slim\'s 2000 album "Halfway Between the Gutter and the Stars", and later appeared on Gray\'s 2004 greatest hits compilation "The Very Best of Macy Gray" as well as Slim\'s 2006 greatest hits compilation "The Greatest Hits - Why Try Harder".\n[10] It contains elements of Bill Withers\' 1973 song "I Can\'t Write Left-Handed".\n[11] The gospel group The Blind Boys of Alabama covered the song on their 2005 album "Atom Bomb".\n[12] Recently, the song was featured in the Netflix series Sense8.\n\n# Covered (Macy Gray album)\n[13] Covered is the sixth studio album by American recording artist Macy Gray, released on March 26, 2012 by 429 Records.\n[14] As the title suggests, the album features covers of previously released tracks by well known rock, pop, rap, and indie artists.\n[15] Because of the profanities in some covers, such as "Creep", "Teenagers" and the skit "Really", this is Gray\'s first album to officially bear a Parental Advisory warning, and a clean version was also issued.\n[16] Gray appeared on "Conan" to promote the album.\n\n# Walk This Way\n[17] "Walk This Way" is a song by the American hard rock band Aerosmith.\n[18] Written by Steven Tyler and Joe Perry, the song was originally released as the second single from the 1975 album "Toys in the Attic".\n[19] It peaked at number 10 on the "Billboard" Hot 100 in early 1977, part of a string of successful hit singles for the band in the 1970s.\n[20] In addition to being one of the songs that helped break Aerosmith into the mainstream in the 1970s, it also helped revitalize their career in the 1980s when it was covered by rappers Run–D.M.C. on their 1986 album "Raising Hell".\n[21] This cover was a touchstone for the new musical subgenre of rap rock, or the melding of rock and hip hop.\n[22] It became an international hit and won both groups a Soul Train Music Award for Best Rap – Single in 1987.\n\n# I Don\'t Want to Miss a Thing (album)\n[23] I Don\'t Want to Miss a Thing is the eighth studio album released by American country music artist Mark Chesnutt.\n[24] His last album for the Decca Records label, "I Don\'t Want to Miss a Thing" produced two singles on the "Billboard" Hot Country Songs charts, including a cover of the Michael Bolton & Aerosmith song of the same name, which reached Number One on the country charts, becoming the final Number One of his career thus far.\n[25] This cover was also Chesnutt\'s biggest crossover, reaching Top 20 on the "Billboard" Hot 100.\n[26] Only one other single was released from this album: "This Heartache Never Sleeps", which reached #17 on the country charts.\n\n# Nobody\'s Fault\n[27] "Nobody\'s Fault" is a song by American hard rock band Aerosmith.\n[28] It is the sixth track on Aerosmith\'s fourth studio album "Rocks", released in 1976.\n[29] It was written by guitarist Brad Whitford and lead singer Steven Tyler.\n[30] Whitford often cites it as his favorite Aerosmith song.\n\n# Tommy Brown (record producer)\n[31] Thomas Lee "Tommy" Brown (born May 1, 1986), also known as Tommy Brown or TB Hits, is an American recording artist, musician, Multiplatinum record producer and songwriter.\n[32] Tommy currently lives in LA and was born and raised in Pittsburgh, Pennsylvania.\n[33] He has received awards from ASCAP, and was Grammy  nominated.\n[34] He has scored multiple chart topping albums while working with Ariana Grande on her debut #1 album Yours Truly, and her second #1 album My Everything, lastly, Grande\'s 3rd studio album, Dangerous Woman charting #2 on Billboard 200.\n[35] Brown has also collected production credits for three songs on Grammy-award winning artist Meghan Trainor\'s second album, Thank You.\n[36] Brown\'s upcoming releases are DJ Khaled\'s next single "Forgive Me Father" feat Trainor & Wale, and Macy Gray\'s single "Sugar Daddy" feat Andre 3000.\n[37] Tommy Brown is also a music producer.\n[38] He has produced for many prominent artists including Ariana Grande, Travis Scott, Chris Brown, Black Eyed Peas (which gained him a Grammy nomination in 2010), T.I, Jennifer Lopez, Fifth Harmony, Pia Mia, Macy Gray, Jhene Aiko, Big Sean, Meghan Trainor, Victoria Monet, Meek Mill, Ludacris, Ray J and Gorilla Zoe.\n[39] He learned from production greats Roy "Royalty" Hamilton and Rodney Jerkins of Darkchild, while working alongside them and eventually creating a team of his own and producing with them.\n\n# Fuck (EP)\n[40] Fuck is an extended play album by American hard rock band Buckcherry, released on August 19, 2014 on F-Bomb Records.\n[41] Every song on the EP has the word "Fuck" in their titles, except for the bonus track, a cover of the Aerosmith song "Mama Kin".\n[42] The song "Say Fuck It" is a cover of the Icona Pop song "I Love It" with modified lyrics.\n\nQuestion: Macy Gray covered a 1975 Aerosmith song, what artist covered this same song in 1986?\nNumbers:'}], 'completions': [[{'role': 'assistant', 'content': '4, 5, 17, 18, 20'}], [{'role': 'assistant', 'content': '5, 20'}], [{'role': 'assistant', 'content': '5, 20'}], [{'role': 'assistant', 'content': '5, 17, 20'}], [{'role': 'assistant', 'content': '5, 20'}], [{'role': 'assistant', 'content': '5, 17'}], [{'role': 'assistant', 'content': '5, 7, 20'}], [{'role': 'assistant', 'content': '7, 20, 23, 24'}]], 'rewards': [0.874, 0.917, 0.917, 0.9085, 0.917, -0.0585, 0.8855, 0.881], 'input_ids': [151644, 872, 198, 38214, 525, 48826, 22870, 504, 3807, 9293, 11, 323, 264, 3405, 624, 852, 279, 5109, 315, 279, 22870, 4325, 3880, 311, 4226, 279, 3405, 13, 13655, 438, 2421, 438, 3204, 11, 714, 2506, 1449, 11652, 429, 374, 4362, 13, 4329, 4755, 1184, 1378, 13064, 504, 1378, 2155, 9293, 624, 20841, 448, 1172, 279, 5109, 11, 31683, 72692, 11, 1075, 25, 220, 18, 11, 220, 16, 22, 271, 31358, 2380, 510, 2, 9645, 2157, 264, 26659, 198, 58, 15, 60, 330, 7985, 2157, 264, 26659, 1, 374, 264, 5492, 553, 3693, 2588, 6946, 7055, 11, 63150, 43674, 624, 58, 16, 60, 576, 5492, 572, 5326, 553, 2990, 1331, 5137, 11, 23644, 31220, 323, 374, 279, 25031, 5492, 389, 63150, 43674, 594, 656, 2385, 15263, 17306, 8017, 11, 330, 32, 6264, 43674, 22956, 58, 17, 60, 576, 5492, 374, 10008, 264, 6946, 323, 6502, 5492, 11, 432, 8471, 1007, 448, 264, 23196, 1555, 323, 5780, 1119, 6301, 43595, 20072, 448, 23644, 25083, 911, 264, 6524, 504, 264, 30557, 566, 374, 8580, 369, 624, 58, 18, 60, 576, 5492, 374, 279, 1156, 990, 315, 279, 39659, 3001, 304, 458, 63150, 43674, 5492, 382, 2, 576, 15308, 7107, 315, 96273, 23366, 198, 58, 19, 60, 576, 15308, 7107, 315, 96273, 23366, 374, 279, 1156, 12196, 12983, 8017, 553, 3693, 22757, 323, 84657, 96273, 23366, 11, 5880, 389, 6156, 220, 18, 15, 11, 220, 17, 15, 15, 19, 553, 39367, 21566, 624, 58, 20, 60, 1084, 5610, 678, 17389, 504, 23366, 594, 1156, 2326, 14029, 27685, 11, 438, 1632, 438, 1378, 8597, 37123, 4673, 13918, 320, 1782, 3175, 330, 28251, 2160, 479, 13459, 2126, 1446, 1, 323, 264, 3421, 315, 63150, 43674, 594, 220, 16, 24, 22, 20, 5492, 330, 48849, 1096, 12149, 3975, 2326, 8017, 13918, 11, 2326, 56366, 288, 11, 323, 279, 3175, 330, 32003, 2382, 497, 264, 20031, 448, 25348, 17184, 44391, 504, 806, 220, 17, 15, 15, 15, 8017, 330, 42627, 3117, 27133, 279, 479, 6207, 323, 279, 24651, 22956, 58, 21, 60, 576, 8017, 77192, 518, 1372, 220, 18, 21, 389, 279, 6424, 86723, 21266, 323, 9487, 291, 69251, 304, 1008, 7513, 5837, 382, 2, 10689, 2160, 479, 13459, 2126, 1446, 198, 58, 22, 60, 330, 28251, 2160, 479, 13459, 2126, 1446, 1, 320, 18654, 3881, 438, 330, 28251, 2160, 479, 13459, 2126, 39384, 899, 374, 264, 5492, 553, 3693, 22757, 323, 84657, 96273, 23366, 11, 5880, 438, 279, 1172, 3175, 504, 1059, 12196, 12983, 8017, 11, 330, 785, 15308, 7107, 315, 96273, 23366, 1, 320, 17, 15, 15, 19, 3593, 2, 4724, 2382, 320, 68457, 17184, 44391, 5492, 340, 58, 23, 60, 330, 32003, 2382, 1, 374, 264, 5492, 553, 6364, 2409, 9382, 38744, 25348, 17184, 44391, 11, 16445, 73579, 17318, 26777, 3693, 431, 48239, 1331, 10965, 22757, 96273, 23366, 624, 58, 24, 60, 576, 5492, 572, 5880, 438, 264, 3175, 504, 44391, 594, 220, 17, 15, 15, 15, 8017, 330, 42627, 3117, 27133, 279, 479, 6207, 323, 279, 24651, 497, 323, 2937, 9723, 389, 23366, 594, 220, 17, 15, 15, 19, 12196, 12983, 28672, 330, 785, 15308, 7107, 315, 96273, 23366, 1, 438, 1632, 438, 44391, 594, 220, 17, 15, 15, 21, 12196, 12983, 28672, 330, 785, 61812, 53651, 481, 8429, 9735, 11232, 261, 22956, 58, 16, 15, 60, 1084, 5610, 5424, 315, 8596, 3085, 388, 6, 220, 16, 24, 22, 18, 5492, 330, 40, 2980, 944, 9645, 13727, 12, 2314, 291, 22956, 58, 16, 16, 60, 576, 41482, 1874, 576, 54270, 29757, 315, 20623, 9761, 279, 5492, 389, 862, 220, 17, 15, 15, 20, 8017, 330, 35836, 32809, 22956, 58, 16, 17, 60, 40996, 11, 279, 5492, 572, 14766, 304, 279, 22642, 4013, 46229, 23, 382, 2, 72195, 320, 44, 2757, 23366, 8017, 340, 58, 16, 18, 60, 72195, 374, 279, 25031, 14029, 8017, 553, 3693, 14633, 10049, 96273, 23366, 11, 5880, 389, 5470, 220, 17, 21, 11, 220, 17, 15, 16, 17, 553, 220, 19, 17, 24, 21566, 624, 58, 16, 19, 60, 1634, 279, 2265, 13230, 11, 279, 8017, 4419, 14521, 315, 8597, 5880, 13918, 553, 1632, 3881, 6946, 11, 2420, 11, 7327, 11, 323, 43478, 13511, 624, 58, 16, 20, 60, 9211, 315, 279, 2778, 276, 1361, 304, 1045, 14521, 11, 1741, 438, 330, 10754, 747, 497, 330, 64231, 11218, 1, 323, 279, 1901, 275, 330, 48785, 497, 419, 374, 23366, 594, 1156, 8017, 311, 18562, 11722, 264, 17022, 278, 43913, 9958, 11, 323, 264, 4240, 2319, 572, 1083, 10897, 624, 58, 16, 21, 60, 23366, 9723, 389, 330, 1109, 276, 1, 311, 11926, 279, 8017, 382, 2, 12554, 1096, 12149, 198, 58, 16, 22, 60, 330, 48849, 1096, 12149, 1, 374, 264, 5492, 553, 279, 3693, 2588, 6946, 7055, 63150, 43674, 624, 58, 16, 23, 60, 33891, 553, 23644, 31220, 323, 12846, 30321, 11, 279, 5492, 572, 13214, 5880, 438, 279, 2086, 3175, 504, 279, 220, 16, 24, 22, 20, 8017, 330, 1249, 1047, 304, 279, 7711, 292, 22956, 58, 16, 24, 60, 1084, 77192, 518, 1372, 220, 16, 15, 389, 279, 330, 27476, 2482, 1, 8007, 220, 16, 15, 15, 304, 4124, 220, 16, 24, 22, 22, 11, 949, 315, 264, 914, 315, 6849, 4201, 17389, 369, 279, 7055, 304, 279, 220, 16, 24, 22, 15, 82, 624, 58, 17, 15, 60, 758, 5256, 311, 1660, 825, 315, 279, 11674, 429, 8910, 1438, 63150, 43674, 1119, 279, 20729, 304, 279, 220, 16, 24, 22, 15, 82, 11, 432, 1083, 8910, 5772, 34313, 862, 6931, 304, 279, 220, 16, 24, 23, 15, 82, 979, 432, 572, 9761, 553, 435, 27821, 6452, 4142, 35, 1321, 727, 13, 389, 862, 220, 16, 24, 23, 21, 8017, 330, 49, 50126, 23887, 22956, 58, 17, 16, 60, 1096, 3421, 572, 264, 5796, 10812, 369, 279, 501, 17795, 1186, 33613, 315, 7327, 6946, 11, 476, 279, 70430, 287, 315, 6946, 323, 18143, 7446, 624, 58, 17, 17, 60, 1084, 6116, 458, 6489, 4201, 323, 2765, 2176, 5203, 264, 29142, 26125, 10717, 17318, 369, 7107, 22300, 1365, 11327, 304, 220, 16, 24, 23, 22, 382, 2, 358, 4320, 944, 23252, 311, 8906, 264, 37200, 320, 21011, 340, 58, 17, 18, 60, 358, 4320, 944, 23252, 311, 8906, 264, 37200, 374, 279, 36377, 14029, 8017, 5880, 553, 3693, 3146, 4627, 10049, 4389, 73654, 77, 20826, 624, 58, 17, 19, 60, 5301, 1537, 8017, 369, 279, 1581, 24441, 21566, 2383, 11, 330, 40, 4320, 944, 23252, 311, 8906, 264, 37200, 1, 8947, 1378, 17389, 389, 279, 330, 27476, 2482, 1, 8007, 14106, 39100, 26131, 11, 2670, 264, 3421, 315, 279, 7937, 61577, 609, 63150, 43674, 5492, 315, 279, 1852, 829, 11, 892, 8643, 5624, 3776, 389, 279, 3146, 26131, 11, 10454, 279, 1590, 5624, 3776, 315, 806, 6931, 8450, 3041, 624, 58, 17, 20, 60, 1096, 3421, 572, 1083, 73654, 77, 20826, 594, 8538, 48380, 11, 18739, 6909, 220, 17, 15, 389, 279, 330, 27476, 2482, 1, 8007, 220, 16, 15, 15, 624, 58, 17, 21, 60, 8278, 825, 1008, 3175, 572, 5880, 504, 419, 8017, 25, 330, 1986, 17965, 1777, 14695, 23774, 82, 497, 892, 8643, 671, 16, 22, 389, 279, 3146, 26131, 382, 2, 36458, 594, 59149, 198, 58, 17, 22, 60, 330, 56713, 594, 59149, 1, 374, 264, 5492, 553, 3693, 2588, 6946, 7055, 63150, 43674, 624, 58, 17, 23, 60, 1084, 374, 279, 25031, 3754, 389, 63150, 43674, 594, 11737, 14029, 8017, 330, 49, 25183, 497, 5880, 304, 220, 16, 24, 22, 21, 624, 58, 17, 24, 60, 1084, 572, 5326, 553, 61640, 17041, 26386, 8187, 323, 2990, 22757, 23644, 31220, 624, 58, 18, 15, 60, 26386, 8187, 3545, 57173, 432, 438, 806, 6930, 63150, 43674, 5492, 382, 2, 39039, 10471, 320, 8548, 16851, 340, 58, 18, 16, 60, 11108, 12066, 330, 24732, 2408, 1, 10471, 320, 15998, 3217, 220, 16, 11, 220, 16, 24, 23, 21, 701, 1083, 3881, 438, 39039, 10471, 476, 30080, 53651, 11, 374, 458, 3693, 14633, 10049, 11, 38744, 11, 17439, 500, 29090, 3255, 16851, 323, 84657, 624, 58, 18, 17, 60, 39039, 5023, 6305, 304, 12959, 323, 572, 9223, 323, 9226, 304, 27527, 11, 19771, 624, 58, 18, 18, 60, 1260, 702, 3949, 22344, 504, 19796, 2537, 11, 323, 572, 73579, 220, 37948, 624, 58, 18, 19, 60, 1260, 702, 16548, 5248, 9487, 60276, 27685, 1393, 3238, 448, 41526, 3362, 36523, 389, 1059, 17306, 671, 16, 8017, 96918, 87148, 11, 323, 1059, 2086, 671, 16, 8017, 3017, 20094, 11, 1537, 398, 11, 36523, 594, 220, 18, 6498, 14029, 8017, 11, 73032, 24511, 9487, 287, 671, 17, 389, 66193, 220, 17, 15, 15, 624, 58, 18, 20, 60, 10471, 702, 1083, 14548, 5670, 20141, 369, 2326, 11674, 389, 73579, 12, 68606, 10987, 10049, 79034, 26125, 269, 594, 2086, 8017, 11, 9731, 1446, 624, 58, 18, 21, 60, 10471, 594, 14487, 19232, 525, 21387, 730, 59885, 594, 1790, 3175, 330, 33535, 533, 2157, 20322, 1, 12347, 26125, 269, 609, 467, 1574, 11, 323, 96273, 23366, 594, 3175, 330, 83414, 53446, 1, 12347, 26427, 220, 18, 15, 15, 15, 624, 58, 18, 22, 60, 39039, 10471, 374, 1083, 264, 4627, 16851, 624, 58, 18, 23, 60, 1260, 702, 8947, 369, 1657, 20469, 13511, 2670, 41526, 3362, 36523, 11, 40710, 9815, 11, 11266, 10471, 11, 5235, 43411, 291, 5139, 300, 320, 8206, 18163, 1435, 264, 73579, 28704, 304, 220, 17, 15, 16, 15, 701, 350, 2447, 11, 29650, 44215, 11, 22843, 65380, 11, 393, 685, 60597, 11, 96273, 23366, 11, 619, 71, 1952, 362, 23630, 11, 6164, 24995, 11, 79034, 26125, 269, 11, 22417, 3128, 295, 11, 2157, 1225, 8220, 11, 45170, 580, 5963, 11, 13255, 619, 323, 46147, 6241, 74641, 624, 58, 18, 24, 60, 1260, 9498, 504, 5670, 2244, 82, 11038, 330, 79162, 10026, 1, 23176, 323, 74943, 8403, 11704, 315, 12258, 3048, 11, 1393, 3238, 16263, 1105, 323, 9583, 6825, 264, 2083, 315, 806, 1828, 323, 17387, 448, 1105, 382, 2, 25090, 320, 9197, 340, 58, 19, 15, 60, 25090, 374, 458, 11577, 1486, 8017, 553, 3693, 2588, 6946, 7055, 26064, 331, 5400, 11, 5880, 389, 6156, 220, 16, 24, 11, 220, 17, 15, 16, 19, 389, 434, 7671, 2855, 21566, 624, 58, 19, 16, 60, 7209, 5492, 389, 279, 19072, 702, 279, 3409, 330, 76374, 1, 304, 862, 15311, 11, 3650, 369, 279, 12037, 3754, 11, 264, 3421, 315, 279, 63150, 43674, 5492, 330, 44, 3029, 30891, 22956, 58, 19, 17, 60, 576, 5492, 330, 45764, 25090, 1084, 1, 374, 264, 3421, 315, 279, 11226, 64, 10254, 5492, 330, 40, 10689, 1084, 1, 448, 10807, 23261, 382, 14582, 25, 96273, 23366, 9761, 264, 220, 16, 24, 22, 20, 63150, 43674, 5492, 11, 1128, 10049, 9761, 419, 1852, 5492, 304, 220, 16, 24, 23, 21, 5267, 27237, 25, 151645, 198, 151644, 77091, 198], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+[INFO|configuration_utils.py:1035] 2026-12-09 08:25:41,843 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 08:25:41,846 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:25:41 - INFO - halo.trainers.grpo.offline.trainer - Using loss type: dapo
+12/09/2026 08:25:41 - INFO - halo.trainers.grpo.offline.trainer - Using PG formulation: prob_weighted
+12/09/2026 08:25:42 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding training dataset)] Main (rank 0)...
+
+[1ATokenizing and expanding training dataset (num_proc=12):   0%|          | 0/1244 [00:00<?, ? examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):   3%|▎         | 32/1244 [00:01<00:45, 26.38 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  13%|█▎        | 160/1244 [00:01<00:07, 153.11 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  23%|██▎       | 288/1244 [00:01<00:03, 295.73 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  46%|████▋     | 576/1244 [00:01<00:00, 686.00 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  62%|██████▏   | 776/1244 [00:01<00:00, 905.75 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  81%|████████  | 1008/1244 [00:01<00:00, 1115.44 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  98%|█████████▊| 1222/1244 [00:01<00:00, 1290.92 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12): 100%|██████████| 1244/1244 [00:02<00:00, 580.68 examples/s] 
+12/09/2026 08:25:46 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding training dataset)] Main (rank 0) completed
+12/09/2026 08:25:46 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding evaluation dataset)] Main (rank 0)...
+
+[1ATokenizing and expanding evaluation dataset (num_proc=12):   0%|          | 0/66 [00:00<?, ? examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12):   9%|▉         | 6/66 [00:01<00:10,  5.90 examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12):  45%|████▌     | 30/66 [00:01<00:01, 33.15 examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12):  77%|███████▋  | 51/66 [00:01<00:00, 58.34 examples/s]Tokenizing and expanding evaluation dataset (num_proc=12): 100%|██████████| 66/66 [00:01<00:00, 43.85 examples/s]
+12/09/2026 08:25:50 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding evaluation dataset)] Main (rank 0) completed
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.trainer - Initialized model.min_log_prob = -0.5 for scheduling
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.trainer - Added min_log_prob scheduler: -0.5 → -3.0
+12/09/2026 08:25:50 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/09/2026 08:25:50 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/09/2026 08:25:50 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.group_sampler - Extracting group_ids from training dataset...
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.group_sampler - Training dataset info: 9952 examples, 1244 unique groups
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.group_sampler - Extracting group_ids from evaluation dataset...
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.group_sampler - Eval dataset info: 528 examples, 66 unique groups
+12/09/2026 08:25:50 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/09/2026 08:25:50 - INFO - halo.trainers.parallelism.mode_setup -   Aligned 392 trainable PEFT param tensors (adapters + modules_to_save) to torch.bfloat16
+12/09/2026 08:25:50 - WARNING - halo.trainers.distributed_trainer - lora_dropout=0.05 is configured but every LoRA dropout in the live model is 0: this trainer disables dropout after the adapter wrap (disable_dropout=True), which zeroes PEFT's lora_dropout along with the model's own. Set disable_dropout=False to keep it, or set lora_dropout: 0.0 to stop expecting regularization that is not applied.
+12/09/2026 08:25:50 - INFO - halo.entrypoints.script - Starting Offline GRPO training (mode: gmm)...
+12/09/2026 08:25:50 - INFO - halo.entrypoints.script -   DP size: 1
+12/09/2026 08:25:50 - INFO - halo.entrypoints.script -   Attention: sdpa
+12/09/2026 08:25:50 - INFO - halo.trainers.grpo.offline.group_sampler - MultiGroupSampler (rank 0): Created sequence of 9952 indices from 1244 groups
+12/09/2026 08:25:51 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 34.9M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-09 08:25:51,015 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-09 08:25:51,015 >>   Num examples = 9,952
+[INFO|trainer.py:1620] 2026-12-09 08:25:51,015 >>   Num Epochs = 1
+[INFO|trainer.py:1621] 2026-12-09 08:25:51,015 >>   Num update steps per epoch = 156
+[INFO|trainer.py:1622] 2026-12-09 08:25:51,015 >>   Instantaneous batch size per device = 4
+[INFO|trainer.py:1625] 2026-12-09 08:25:51,015 >>   Total train batch size (w. parallel, distributed & accumulation) = 64
+[INFO|trainer.py:1626] 2026-12-09 08:25:51,015 >>   Gradient Accumulation steps = 16
+[INFO|trainer.py:1627] 2026-12-09 08:25:51,015 >>   Total optimization steps = 156
+[INFO|trainer.py:1628] 2026-12-09 08:25:51,018 >>   Number of trainable parameters = 34,865,152
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Qwen3ForCausalLM(
+      (model): Qwen3Model(
+        (embed_tokens): Embedding(151936, 2048)
+        (layers): ModuleList(
+          (0-27): 28 x Qwen3DecoderLayer(
+            (self_attn): Qwen3Attention(
+              (q_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=2048, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (k_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=1024, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=1024, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (v_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=1024, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=1024, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (o_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=2048, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (q_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+              (k_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+            )
+            (mlp): LigerSwiGLUMLP(
+              (gate_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=6144, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=6144, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (up_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=6144, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=6144, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (down_proj): lora.Linear(
+                (base_layer): Linear(in_features=6144, out_features=2048, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=6144, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=2048, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+            )
+            (input_layernorm): LigerRMSNorm(weight_shape=(2048,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+            (post_attention_layernorm): LigerRMSNorm(weight_shape=(2048,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+          )
+        )
+        (norm): LigerRMSNorm(weight_shape=(2048,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+        (rotary_emb): Qwen3RotaryEmbedding()
+      )
+      (lm_head): Linear(in_features=2048, out_features=151936, bias=False)
+    )
+  )
+)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 1,755,440,128
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 34,865,152
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 1.99%
+
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_proj.lora_B.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_proj.lora_B.default.weight - trainable: 917,504 / 917,504 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.v_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.v_proj.lora_B.default.weight - trainable: 917,504 / 917,504 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.o_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.o_proj.lora_B.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.gate_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.gate_proj.lora_B.default.weight - trainable: 5,505,024 / 5,505,024 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.up_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.up_proj.lora_B.default.weight - trainable: 5,505,024 / 5,505,024 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.down_proj.lora_A.default.weight - trainable: 5,505,024 / 5,505,024 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.down_proj.lora_B.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.embed_tokens.weight - trainable: 0 / 311,164,928 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_proj.base_layer.weight - trainable: 0 / 117,440,512 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_proj.base_layer.weight - trainable: 0 / 58,720,256 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.v_proj.base_layer.weight - trainable: 0 / 58,720,256 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.o_proj.base_layer.weight - trainable: 0 / 117,440,512 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_norm.weight - trainable: 0 / 3,584 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_norm.weight - trainable: 0 / 3,584 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.gate_proj.base_layer.weight - trainable: 0 / 352,321,536 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.up_proj.base_layer.weight - trainable: 0 / 352,321,536 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.down_proj.base_layer.weight - trainable: 0 / 352,321,536 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.input_layernorm.weight - trainable: 0 / 57,344 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.post_attention_layernorm.weight - trainable: 0 / 57,344 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.norm.weight - trainable: 0 / 2,048 (0.00%)
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 1,755,440,128 params, trainable: 34,865,152 (1.99%), memory: 3.27 GB
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 3.27 GB
+12/09/2026 08:25:51 - INFO - halo.callbacks.parameter_stats - ========================================
+
+
+[1A  0%|          | 0/156 [00:00<?, ?it/s]12/09/2026 08:25:54 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+
+[1A  1%|          | 1/156 [00:29<1:16:26, 29.59s/it]
+[1A                                                 
+[1A
+[1A{'loss': '-0.1237', 'grad_norm': '0.125', 'learning_rate': '0', 'negative/kl_mean': '0', 'negative/kl_std': '0', 'negative/kl_min': '0', 'negative/kl_max': '0', 'negative/kl_range': '0', 'negative/logps_mean': '-0.1097', 'negative/logps_std': '0.03116', 'negative/logps_min': '-0.1688', 'negative/logps_max': '-0.06156', 'negative/logps_range': '0.1072', 'negative/logps_unclamped_mean': '-0.8768', 'negative/logps_unclamped_std': '0.1421', 'negative/logps_unclamped_min': '-1.325', 'negative/logps_unclamped_max': '-0.6178', 'negative/logps_unclamped_range': '0.7073', 'negative/pg_objective_mean': '-0.7847', 'negative/pg_objective_std': '0.5856', 'negative/pg_objective_min': '-2.282', 'negative/pg_objective_max': '-0.2707', 'negative/pg_objective_range': '2.012', 'negative/ref_logps_mean': '-0.1097', 'negative/ref_logps_std': '0.03116', 'negative/ref_logps_min': '-0.1688', 'negative/ref_logps_max': '-0.06156', 'negative/ref_logps_range': '0.1072', 'negative/ref_logps_unclamped_mean': '-0.8768', 'negative/ref_logps_unclamped_std': '0.1421', 'negative/ref_logps_unclamped_min': '-1.325', 'negative/ref_logps_unclamped_max': '-0.6178', 'negative/ref_logps_unclamped_range': '0.7073', 'positive/kl_mean': '0', 'positive/kl_std': '0', 'positive/kl_min': '0', 'positive/kl_max': '0', 'positive/kl_range': '0', 'positive/logps_mean': '-0.7478', 'positive/logps_std': '0.1241', 'positive/logps_min': '-1.097', 'positive/logps_max': '-0.5066', 'positive/logps_range': '0.5899', 'positive/pg_objective_mean': '0.5497', 'positive/pg_objective_std': '0.3203', 'positive/pg_objective_min': '0.2422', 'positive/pg_objective_max': '1.482', 'positive/pg_objective_range': '1.24', 'positive/ref_logps_mean': '-0.7478', 'positive/ref_logps_std': '0.1241', 'positive/ref_logps_min': '-1.097', 'positive/ref_logps_max': '-0.5066', 'positive/ref_logps_range': '0.5899', 'min_log_prob_restriction': '-0.5', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1051, 'epoch': '0.006431'}
+
+[1A  1%|          | 1/156 [00:29<1:16:26, 29.59s/it]
+[1A  1%|▏         | 2/156 [00:42<50:06, 19.52s/it]  
+[1A  2%|▏         | 3/156 [00:55<43:06, 16.90s/it]
+[1A  3%|▎         | 4/156 [01:10<40:15, 15.89s/it]
+[1A  3%|▎         | 5/156 [01:23<37:54, 15.06s/it]
+[1A                                               
+[1A
+[1A{'loss': '0.02289', 'grad_norm': '0.1157', 'learning_rate': '8e-06', 'negative/kl_mean': '2.859e-05', 'negative/kl_std': '8.952e-05', 'negative/kl_min': '-7.947e-09', 'negative/kl_max': '0.0008151', 'negative/kl_range': '0.0008151', 'negative/logps_mean': '-0.1307', 'negative/logps_std': '0.03971', 'negative/logps_min': '-0.2329', 'negative/logps_max': '-0.05102', 'negative/logps_range': '0.1819', 'negative/logps_unclamped_mean': '-0.9028', 'negative/logps_unclamped_std': '0.149', 'negative/logps_unclamped_min': '-1.335', 'negative/logps_unclamped_max': '-0.518', 'negative/logps_unclamped_range': '0.8167', 'negative/pg_objective_mean': '-0.9186', 'negative/pg_objective_std': '0.5495', 'negative/pg_objective_min': '-2.326', 'negative/pg_objective_max': '-0.1654', 'negative/pg_objective_range': '2.161', 'negative/ref_logps_mean': '-0.1305', 'negative/ref_logps_std': '0.0397', 'negative/ref_logps_min': '-0.2326', 'negative/ref_logps_max': '-0.05102', 'negative/ref_logps_range': '0.1816', 'negative/ref_logps_unclamped_mean': '-0.9058', 'negative/ref_logps_unclamped_std': '0.1508', 'negative/ref_logps_unclamped_min': '-1.379', 'negative/ref_logps_unclamped_max': '-0.5165', 'negative/ref_logps_unclamped_range': '0.8626', 'positive/kl_mean': '0.001024', 'positive/kl_std': '0.00169', 'positive/kl_min': '0', 'positive/kl_max': '0.01062', 'positive/kl_range': '0.01062', 'positive/logps_mean': '-0.7696', 'positive/logps_std': '0.1427', 'positive/logps_min': '-1.273', 'positive/logps_max': '-0.3856', 'positive/logps_range': '0.8873', 'positive/pg_objective_mean': '0.532', 'positive/pg_objective_std': '0.3581', 'positive/pg_objective_min': '0.2109', 'positive/pg_objective_max': '2.1', 'positive/pg_objective_range': '1.889', 'positive/ref_logps_mean': '-0.7733', 'positive/ref_logps_std': '0.1425', 'positive/ref_logps_min': '-1.262', 'positive/ref_logps_max': '-0.4092', 'positive/ref_logps_range': '0.8531', 'min_log_prob_restriction': '-0.5641', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5316, 'epoch': '0.03215'}
+
+[1A  3%|▎         | 5/156 [01:23<37:54, 15.06s/it]
+[1A  4%|▍         | 6/156 [01:36<35:29, 14.20s/it]
+[1A  4%|▍         | 7/156 [01:49<34:14, 13.79s/it]
+[1A  5%|▌         | 8/156 [02:01<32:31, 13.18s/it]
+[1A  6%|▌         | 9/156 [02:13<31:53, 13.02s/it]
+[1A  6%|▋         | 10/156 [02:25<30:41, 12.61s/it]
+[1A                                                
+[1A
+[1A{'loss': '0.05414', 'grad_norm': '0.1069', 'learning_rate': '1.8e-05', 'negative/kl_mean': '3.487e-05', 'negative/kl_std': '6.582e-05', 'negative/kl_min': '-7.947e-09', 'negative/kl_max': '0.0004034', 'negative/kl_range': '0.0004034', 'negative/logps_mean': '-0.1404', 'negative/logps_std': '0.04577', 'negative/logps_min': '-0.2706', 'negative/logps_max': '-0.0391', 'negative/logps_range': '0.2315', 'negative/logps_unclamped_mean': '-0.9152', 'negative/logps_unclamped_std': '0.1775', 'negative/logps_unclamped_min': '-1.317', 'negative/logps_unclamped_max': '-0.4554', 'negative/logps_unclamped_range': '0.8614', 'negative/pg_objective_mean': '-0.9517', 'negative/pg_objective_std': '0.6249', 'negative/pg_objective_min': '-2.317', 'negative/pg_objective_max': '-0.2249', 'negative/pg_objective_range': '2.092', 'negative/ref_logps_mean': '-0.1405', 'negative/ref_logps_std': '0.04555', 'negative/ref_logps_min': '-0.2703', 'negative/ref_logps_max': '-0.03952', 'negative/ref_logps_range': '0.2308', 'negative/ref_logps_unclamped_mean': '-0.9142', 'negative/ref_logps_unclamped_std': '0.1769', 'negative/ref_logps_unclamped_min': '-1.322', 'negative/ref_logps_unclamped_max': '-0.4666', 'negative/ref_logps_unclamped_range': '0.8552', 'positive/kl_mean': '0.001456', 'positive/kl_std': '0.001773', 'positive/kl_min': '4.768e-08', 'positive/kl_max': '0.009302', 'positive/kl_range': '0.009301', 'positive/logps_mean': '-0.788', 'positive/logps_std': '0.1284', 'positive/logps_min': '-1.548', 'positive/logps_max': '-0.4968', 'positive/logps_range': '1.051', 'positive/pg_objective_mean': '0.512', 'positive/pg_objective_std': '0.3275', 'positive/pg_objective_min': '0.1852', 'positive/pg_objective_max': '2.024', 'positive/pg_objective_range': '1.839', 'positive/ref_logps_mean': '-0.7873', 'positive/ref_logps_std': '0.1291', 'positive/ref_logps_min': '-1.565', 'positive/ref_logps_max': '-0.488', 'positive/ref_logps_range': '1.077', 'min_log_prob_restriction': '-0.6442', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 10532, 'epoch': '0.06431'}
+
+[1A  6%|▋         | 10/156 [02:25<30:41, 12.61s/it]
+[1A  7%|▋         | 11/156 [02:40<32:15, 13.35s/it]
+[1A  8%|▊         | 12/156 [02:54<32:24, 13.50s/it]
+[1A  8%|▊         | 13/156 [03:07<31:39, 13.28s/it]
+[1A  9%|▉         | 14/156 [03:21<31:56, 13.50s/it]
+[1A 10%|▉         | 15/156 [03:31<29:45, 12.66s/it]
+[1A                                                
+[1A{'loss': '0.09549', 'grad_norm': '0.1826', 'learning_rate': '1.996e-05', 'negative/kl_mean': '0.0004548', 'negative/kl_std': '0.00106', 'negative/kl_min': '-8.515e-09', 'negative/kl_max': '0.007816', 'negative/kl_range': '0.007816', 'negative/logps_mean': '-0.1543', 'negative/logps_std': '0.04509', 'negative/logps_min': '-0.301', 'negative/logps_max': '-0.06639', 'negative/logps_range': '0.2346', 'negative/logps_unclamped_mean': '-0.8937', 'negative/logps_unclamped_std': '0.1535', 'negative/logps_unclamped_min': '-1.374', 'negative/logps_unclamped_max': '-0.6008', 'negative/logps_unclamped_range': '0.7736', 'negative/pg_objective_mean': '-0.9752', 'negative/pg_objective_std': '0.6181', 'negative/pg_objective_min': '-2.306', 'negative/pg_objective_max': '-0.002529', 'negative/pg_objective_range': '2.303', 'negative/ref_logps_mean': '-0.1525', 'negative/ref_logps_std': '0.04477', 'negative/ref_logps_min': '-0.2981', 'negative/ref_logps_max': '-0.06848', 'negative/ref_logps_range': '0.2296', 'negative/ref_logps_unclamped_mean': '-0.8951', 'negative/ref_logps_unclamped_std': '0.152', 'negative/ref_logps_unclamped_min': '-1.393', 'negative/ref_logps_unclamped_max': '-0.5944', 'negative/ref_logps_unclamped_range': '0.7983', 'positive/kl_mean': '0.002873', 'positive/kl_std': '0.003721', 'positive/kl_min': '1.78e-06', 'positive/kl_max': '0.02727', 'positive/kl_range': '0.02727', 'positive/logps_mean': '-0.7765', 'positive/logps_std': '0.128', 'positive/logps_min': '-1.259', 'positive/logps_max': '-0.3495', 'positive/logps_range': '0.9098', 'positive/pg_objective_mean': '0.5329', 'positive/pg_objective_std': '0.3372', 'positive/pg_objective_min': '0.22', 'positive/pg_objective_max': '2.204', 'positive/pg_objective_range': '1.984', 'positive/ref_logps_mean': '-0.7813', 'positive/ref_logps_std': '0.1269', 'positive/ref_logps_min': '-1.205', 'positive/ref_logps_max': '-0.3087', 'positive/ref_logps_range': '0.8963', 'min_log_prob_restriction': '-0.7244', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 15790, 'epoch': '0.09646'}
+
+[1A 10%|▉         | 15/156 [03:31<29:45, 12.66s/it]
+[1A 10%|█         | 16/156 [03:44<29:23, 12.59s/it]
+[1A 11%|█         | 17/156 [03:57<29:42, 12.82s/it]
+[1A 12%|█▏        | 18/156 [04:09<28:30, 12.39s/it]
+[1A 12%|█▏        | 19/156 [04:21<28:21, 12.42s/it]
+[1A 13%|█▎        | 20/156 [04:35<29:00, 12.80s/it]
+[1A                                                
+[1A{'loss': '-0.01158', 'grad_norm': '0.1543', 'learning_rate': '1.981e-05', 'negative/kl_mean': '0.001821', 'negative/kl_std': '0.002545', 'negative/kl_min': '-9.17e-09', 'negative/kl_max': '0.01268', 'negative/kl_range': '0.01268', 'negative/logps_mean': '-0.1728', 'negative/logps_std': '0.0617', 'negative/logps_min': '-0.3346', 'negative/logps_max': '-0.05893', 'negative/logps_range': '0.2756', 'negative/logps_unclamped_mean': '-0.9332', 'negative/logps_unclamped_std': '0.2154', 'negative/logps_unclamped_min': '-1.846', 'negative/logps_unclamped_max': '-0.4821', 'negative/logps_unclamped_range': '1.364', 'negative/pg_objective_mean': '-0.8129', 'negative/pg_objective_std': '0.5747', 'negative/pg_objective_min': '-2.295', 'negative/pg_objective_max': '-0.2298', 'negative/pg_objective_range': '2.065', 'negative/ref_logps_mean': '-0.1691', 'negative/ref_logps_std': '0.06035', 'negative/ref_logps_min': '-0.3265', 'negative/ref_logps_max': '-0.05214', 'negative/ref_logps_range': '0.2743', 'negative/ref_logps_unclamped_mean': '-0.9233', 'negative/ref_logps_unclamped_std': '0.2056', 'negative/ref_logps_unclamped_min': '-1.764', 'negative/ref_logps_unclamped_max': '-0.5388', 'negative/ref_logps_unclamped_range': '1.225', 'positive/kl_mean': '0.005864', 'positive/kl_std': '0.007587', 'positive/kl_min': '1.576e-05', 'positive/kl_max': '0.04622', 'positive/kl_range': '0.0462', 'positive/logps_mean': '-0.7855', 'positive/logps_std': '0.1392', 'positive/logps_min': '-1.296', 'positive/logps_max': '-0.2875', 'positive/logps_range': '1.009', 'positive/pg_objective_mean': '0.5393', 'positive/pg_objective_std': '0.3617', 'positive/pg_objective_min': '0.2492', 'positive/pg_objective_max': '2.139', 'positive/pg_objective_range': '1.89', 'positive/ref_logps_mean': '-0.785', 'positive/ref_logps_std': '0.1327', 'positive/ref_logps_min': '-1.26', 'positive/ref_logps_max': '-0.3126', 'positive/ref_logps_range': '0.9475', 'min_log_prob_restriction': '-0.8045', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 21062, 'epoch': '0.1286'}
+
+[1A 13%|█▎        | 20/156 [04:35<29:00, 12.80s/it]
+[1A 13%|█▎        | 21/156 [04:49<29:31, 13.12s/it]
+[1A 14%|█▍        | 22/156 [05:01<29:04, 13.02s/it]
+[1A 15%|█▍        | 23/156 [05:13<27:46, 12.53s/it]
+[1A 15%|█▌        | 24/156 [05:26<27:56, 12.70s/it]
+[1A 16%|█▌        | 25/156 [05:37<26:49, 12.29s/it]
+[1A                                                
+[1A
+[1A{'loss': '0.0175', 'grad_norm': '0.1572', 'learning_rate': '1.955e-05', 'negative/kl_mean': '0.002692', 'negative/kl_std': '0.003833', 'negative/kl_min': '-4.257e-09', 'negative/kl_max': '0.01904', 'negative/kl_range': '0.01904', 'negative/logps_mean': '-0.1733', 'negative/logps_std': '0.056', 'negative/logps_min': '-0.324', 'negative/logps_max': '-0.06268', 'negative/logps_range': '0.2613', 'negative/logps_unclamped_mean': '-0.9217', 'negative/logps_unclamped_std': '0.167', 'negative/logps_unclamped_min': '-1.368', 'negative/logps_unclamped_max': '-0.5444', 'negative/logps_unclamped_range': '0.8235', 'negative/pg_objective_mean': '-0.8454', 'negative/pg_objective_std': '0.6291', 'negative/pg_objective_min': '-2.274', 'negative/pg_objective_max': '-0.2402', 'negative/pg_objective_range': '2.034', 'negative/ref_logps_mean': '-0.1669', 'negative/ref_logps_std': '0.05474', 'negative/ref_logps_min': '-0.3279', 'negative/ref_logps_max': '-0.06514', 'negative/ref_logps_range': '0.2627', 'negative/ref_logps_unclamped_mean': '-0.8971', 'negative/ref_logps_unclamped_std': '0.1571', 'negative/ref_logps_unclamped_min': '-1.317', 'negative/ref_logps_unclamped_max': '-0.5426', 'negative/ref_logps_unclamped_range': '0.7739', 'positive/kl_mean': '0.009224', 'positive/kl_std': '0.01608', 'positive/kl_min': '3.152e-05', 'positive/kl_max': '0.121', 'positive/kl_range': '0.121', 'positive/logps_mean': '-0.7951', 'positive/logps_std': '0.147', 'positive/logps_min': '-1.284', 'positive/logps_max': '-0.4928', 'positive/logps_range': '0.7908', 'positive/pg_objective_mean': '0.5412', 'positive/pg_objective_std': '0.3619', 'positive/pg_objective_min': '0.1887', 'positive/pg_objective_max': '2.188', 'positive/pg_objective_range': '1.999', 'positive/ref_logps_mean': '-0.7891', 'positive/ref_logps_std': '0.138', 'positive/ref_logps_min': '-1.282', 'positive/ref_logps_max': '-0.483', 'positive/ref_logps_range': '0.7988', 'min_log_prob_restriction': '-0.8846', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 26219, 'epoch': '0.1608'}
+
+[1A 16%|█▌        | 25/156 [05:37<26:49, 12.29s/it]
+[1A 17%|█▋        | 26/156 [05:49<26:28, 12.22s/it]
+[1A 17%|█▋        | 27/156 [06:01<25:55, 12.06s/it]
+[1A 18%|█▊        | 28/156 [06:14<26:06, 12.24s/it]
+[1A 19%|█▊        | 29/156 [06:26<26:09, 12.36s/it]
+[1A 19%|█▉        | 30/156 [06:40<27:00, 12.86s/it]
+[1A                                                {'loss': '-0.01752', 'grad_norm': '0.1455', 'learning_rate': '1.918e-05', 'negative/kl_mean': '0.005015', 'negative/kl_std': '0.00653', 'negative/kl_min': '1.005e-06', 'negative/kl_max': '0.03128', 'negative/kl_range': '0.03128', 'negative/logps_mean': '-0.2057', 'negative/logps_std': '0.06448', 'negative/logps_min': '-0.3869', 'negative/logps_max': '-0.07554', 'negative/logps_range': '0.3113', 'negative/logps_unclamped_mean': '-0.9615', 'negative/logps_unclamped_std': '0.2101', 'negative/logps_unclamped_min': '-1.599', 'negative/logps_unclamped_max': '-0.4425', 'negative/logps_unclamped_range': '1.157', 'negative/pg_objective_mean': '-0.8407', 'negative/pg_objective_std': '0.5725', 'negative/pg_objective_min': '-2.251', 'negative/pg_objective_max': '-0.214', 'negative/pg_objective_range': '2.037', 'negative/ref_logps_mean': '-0.1931', 'negative/ref_logps_std': '0.05994', 'negative/ref_logps_min': '-0.3479', 'negative/ref_logps_max': '-0.07728', 'negative/ref_logps_range': '0.2706', 'negative/ref_logps_unclamped_mean': '-0.9332', 'negative/ref_logps_unclamped_std': '0.1995', 'negative/ref_logps_unclamped_min': '-1.584', 'negative/ref_logps_unclamped_max': '-0.5017', 'negative/ref_logps_unclamped_range': '1.082', 'positive/kl_mean': '0.01441', 'positive/kl_std': '0.02483', 'positive/kl_min': '2.427e-05', 'positive/kl_max': '0.1515', 'positive/kl_range': '0.1515', 'positive/logps_mean': '-0.7857', 'positive/logps_std': '0.1559', 'positive/logps_min': '-1.27', 'positive/logps_max': '-0.4127', 'positive/logps_range': '0.8577', 'positive/pg_objective_mean': '0.5663', 'positive/pg_objective_std': '0.4148', 'positive/pg_objective_min': '0.1689', 'positive/pg_objective_max': '2.143', 'positive/pg_objective_range': '1.974', 'positive/ref_logps_mean': '-0.7863', 'positive/ref_logps_std': '0.1447', 'positive/ref_logps_min': '-1.28', 'positive/ref_logps_max': '-0.3926', 'positive/ref_logps_range': '0.8879', 'min_log_prob_restriction': '-0.9647', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 31422, 'epoch': '0.1929'}
+
+[1A 19%|█▉        | 30/156 [06:40<27:00, 12.86s/it]
+[1A 20%|█▉        | 31/156 [06:53<26:57, 12.94s/it]
+[1A 21%|██        | 32/156 [07:06<26:22, 12.76s/it]
+[1A 21%|██        | 33/156 [07:18<25:52, 12.62s/it]
+[1A 22%|██▏       | 34/156 [07:32<26:12, 12.89s/it]
+[1A 22%|██▏       | 35/156 [07:45<26:31, 13.15s/it]
+[1A                                                
+[1A{'loss': '-0.0271', 'grad_norm': '0.1797', 'learning_rate': '1.87e-05', 'negative/kl_mean': '0.008113', 'negative/kl_std': '0.01025', 'negative/kl_min': '-3.974e-09', 'negative/kl_max': '0.04903', 'negative/kl_range': '0.04903', 'negative/logps_mean': '-0.2113', 'negative/logps_std': '0.07135', 'negative/logps_min': '-0.4099', 'negative/logps_max': '-0.06882', 'negative/logps_range': '0.341', 'negative/logps_unclamped_mean': '-0.9378', 'negative/logps_unclamped_std': '0.1896', 'negative/logps_unclamped_min': '-1.414', 'negative/logps_unclamped_max': '-0.4592', 'negative/logps_unclamped_range': '0.9549', 'negative/pg_objective_mean': '-0.8164', 'negative/pg_objective_std': '0.5009', 'negative/pg_objective_min': '-2.249', 'negative/pg_objective_max': '-0.2596', 'negative/pg_objective_range': '1.989', 'negative/ref_logps_mean': '-0.1961', 'negative/ref_logps_std': '0.07126', 'negative/ref_logps_min': '-0.3987', 'negative/ref_logps_max': '-0.06828', 'negative/ref_logps_range': '0.3305', 'negative/ref_logps_unclamped_mean': '-0.89', 'negative/ref_logps_unclamped_std': '0.1721', 'negative/ref_logps_unclamped_min': '-1.461', 'negative/ref_logps_unclamped_max': '-0.4582', 'negative/ref_logps_unclamped_range': '1.003', 'positive/kl_mean': '0.01952', 'positive/kl_std': '0.07309', 'positive/kl_min': '8.694e-05', 'positive/kl_max': '0.9732', 'positive/kl_range': '0.9731', 'positive/logps_mean': '-0.7874', 'positive/logps_std': '0.1461', 'positive/logps_min': '-1.396', 'positive/logps_max': '-0.3952', 'positive/logps_range': '1.001', 'positive/pg_objective_mean': '0.5506', 'positive/pg_objective_std': '0.3382', 'positive/pg_objective_min': '0.2022', 'positive/pg_objective_max': '2.192', 'positive/pg_objective_range': '1.99', 'positive/ref_logps_mean': '-0.781', 'positive/ref_logps_std': '0.129', 'positive/ref_logps_min': '-1.34', 'positive/ref_logps_max': '-0.4006', 'positive/ref_logps_range': '0.9396', 'min_log_prob_restriction': '-1.045', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 36596, 'epoch': '0.2251'}
+
+[1A 22%|██▏       | 35/156 [07:45<26:31, 13.15s/it]
+[1A 23%|██▎       | 36/156 [07:57<25:40, 12.84s/it]
+[1A 24%|██▎       | 37/156 [08:10<25:36, 12.91s/it]
+[1A 24%|██▍       | 38/156 [08:22<24:30, 12.46s/it]
+[1A 25%|██▌       | 39/156 [08:34<24:10, 12.39s/it]
+[1A 26%|██▌       | 40/156 [08:47<24:28, 12.66s/it]
+[1A                                                
+[1A{'loss': '-0.002093', 'grad_norm': '0.2139', 'learning_rate': '1.812e-05', 'negative/kl_mean': '0.01122', 'negative/kl_std': '0.01329', 'negative/kl_min': '1.277e-07', 'negative/kl_max': '0.05588', 'negative/kl_range': '0.05588', 'negative/logps_mean': '-0.228', 'negative/logps_std': '0.07479', 'negative/logps_min': '-0.3968', 'negative/logps_max': '-0.05606', 'negative/logps_range': '0.3408', 'negative/logps_unclamped_mean': '-0.9526', 'negative/logps_unclamped_std': '0.2796', 'negative/logps_unclamped_min': '-3.16', 'negative/logps_unclamped_max': '-0.4925', 'negative/logps_unclamped_range': '2.667', 'negative/pg_objective_mean': '-0.8492', 'negative/pg_objective_std': '0.5769', 'negative/pg_objective_min': '-2.223', 'negative/pg_objective_max': '-0.2404', 'negative/pg_objective_range': '1.982', 'negative/ref_logps_mean': '-0.2121', 'negative/ref_logps_std': '0.07455', 'negative/ref_logps_min': '-0.417', 'negative/ref_logps_max': '-0.05466', 'negative/ref_logps_range': '0.3623', 'negative/ref_logps_unclamped_mean': '-0.9101', 'negative/ref_logps_unclamped_std': '0.2738', 'negative/ref_logps_unclamped_min': '-3.213', 'negative/ref_logps_unclamped_max': '-0.5', 'negative/ref_logps_unclamped_range': '2.713', 'positive/kl_mean': '0.01576', 'positive/kl_std': '0.02925', 'positive/kl_min': '9.567e-06', 'positive/kl_max': '0.2448', 'positive/kl_range': '0.2448', 'positive/logps_mean': '-0.7876', 'positive/logps_std': '0.1308', 'positive/logps_min': '-1.227', 'positive/logps_max': '-0.4574', 'positive/logps_range': '0.7692', 'positive/pg_objective_mean': '0.5076', 'positive/pg_objective_std': '0.2862', 'positive/pg_objective_min': '0.2472', 'positive/pg_objective_max': '2.062', 'positive/pg_objective_range': '1.814', 'positive/ref_logps_mean': '-0.7839', 'positive/ref_logps_std': '0.1212', 'positive/ref_logps_min': '-1.231', 'positive/ref_logps_max': '-0.4829', 'positive/ref_logps_range': '0.7479', 'min_log_prob_restriction': '-1.125', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 41765, 'epoch': '0.2572'}
+
+[1A 26%|██▌       | 40/156 [08:47<24:28, 12.66s/it]
+[1A 26%|██▋       | 41/156 [08:59<23:36, 12.32s/it]
+[1A 27%|██▋       | 42/156 [09:10<22:49, 12.01s/it]
+[1A 28%|██▊       | 43/156 [09:22<22:41, 12.05s/it]
+[1A 28%|██▊       | 44/156 [09:34<22:20, 11.97s/it]
+[1A 29%|██▉       | 45/156 [09:47<22:27, 12.14s/it]
+[1A                                                
+[1A{'loss': '-0.02396', 'grad_norm': '0.1592', 'learning_rate': '1.744e-05', 'negative/kl_mean': '0.01211', 'negative/kl_std': '0.01895', 'negative/kl_min': '3.417e-07', 'negative/kl_max': '0.1226', 'negative/kl_range': '0.1226', 'negative/logps_mean': '-0.2142', 'negative/logps_std': '0.07893', 'negative/logps_min': '-0.4247', 'negative/logps_max': '-0.05856', 'negative/logps_range': '0.3662', 'negative/logps_unclamped_mean': '-0.8983', 'negative/logps_unclamped_std': '0.2169', 'negative/logps_unclamped_min': '-1.616', 'negative/logps_unclamped_max': '-0.4611', 'negative/logps_unclamped_range': '1.155', 'negative/pg_objective_mean': '-0.7574', 'negative/pg_objective_std': '0.4878', 'negative/pg_objective_min': '-2.237', 'negative/pg_objective_max': '-0.1379', 'negative/pg_objective_range': '2.099', 'negative/ref_logps_mean': '-0.1949', 'negative/ref_logps_std': '0.07096', 'negative/ref_logps_min': '-0.4094', 'negative/ref_logps_max': '-0.05838', 'negative/ref_logps_range': '0.351', 'negative/ref_logps_unclamped_mean': '-0.8467', 'negative/ref_logps_unclamped_std': '0.1815', 'negative/ref_logps_unclamped_min': '-1.445', 'negative/ref_logps_unclamped_max': '-0.4877', 'negative/ref_logps_unclamped_range': '0.9576', 'positive/kl_mean': '0.02128', 'positive/kl_std': '0.04104', 'positive/kl_min': '1.391e-05', 'positive/kl_max': '0.3051', 'positive/kl_range': '0.3051', 'positive/logps_mean': '-0.8044', 'positive/logps_std': '0.1599', 'positive/logps_min': '-1.355', 'positive/logps_max': '-0.3148', 'positive/logps_range': '1.04', 'positive/pg_objective_mean': '0.5391', 'positive/pg_objective_std': '0.3496', 'positive/pg_objective_min': '0.1855', 'positive/pg_objective_max': '2.1', 'positive/pg_objective_range': '1.914', 'positive/ref_logps_mean': '-0.7983', 'positive/ref_logps_std': '0.1445', 'positive/ref_logps_min': '-1.313', 'positive/ref_logps_max': '-0.3647', 'positive/ref_logps_range': '0.9484', 'min_log_prob_restriction': '-1.205', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 46942, 'epoch': '0.2894'}
+
+[1A 29%|██▉       | 45/156 [09:47<22:27, 12.14s/it]
+[1A 29%|██▉       | 46/156 [10:02<23:45, 12.96s/it]
+[1A 30%|███       | 47/156 [10:15<23:43, 13.06s/it]
+[1A 31%|███       | 48/156 [10:28<23:18, 12.95s/it]
+[1A 31%|███▏      | 49/156 [10:39<22:28, 12.60s/it]
+[1A 32%|███▏      | 50/156 [10:52<22:10, 12.55s/it]                                                
+[1A{'loss': '0.0925', 'grad_norm': '0.1689', 'learning_rate': '1.668e-05', 'negative/kl_mean': '0.01104', 'negative/kl_std': '0.01625', 'negative/kl_min': '1.703e-07', 'negative/kl_max': '0.1278', 'negative/kl_range': '0.1278', 'negative/logps_mean': '-0.2531', 'negative/logps_std': '0.08776', 'negative/logps_min': '-0.4645', 'negative/logps_max': '-0.08484', 'negative/logps_range': '0.3797', 'negative/logps_unclamped_mean': '-0.9769', 'negative/logps_unclamped_std': '0.2188', 'negative/logps_unclamped_min': '-1.84', 'negative/logps_unclamped_max': '-0.4973', 'negative/logps_unclamped_range': '1.343', 'negative/pg_objective_mean': '-0.8791', 'negative/pg_objective_std': '0.5943', 'negative/pg_objective_min': '-2.235', 'negative/pg_objective_max': '-0.0507', 'negative/pg_objective_range': '2.185', 'negative/ref_logps_mean': '-0.2367', 'negative/ref_logps_std': '0.08528', 'negative/ref_logps_min': '-0.4788', 'negative/ref_logps_max': '-0.09078', 'negative/ref_logps_range': '0.388', 'negative/ref_logps_unclamped_mean': '-0.9083', 'negative/ref_logps_unclamped_std': '0.1726', 'negative/ref_logps_unclamped_min': '-1.373', 'negative/ref_logps_unclamped_max': '-0.4563', 'negative/ref_logps_unclamped_range': '0.9167', 'positive/kl_mean': '0.01691', 'positive/kl_std': '0.03116', 'positive/kl_min': '6.058e-05', 'positive/kl_max': '0.2233', 'positive/kl_range': '0.2233', 'positive/logps_mean': '-0.7959', 'positive/logps_std': '0.1612', 'positive/logps_min': '-1.561', 'positive/logps_max': '-0.4508', 'positive/logps_range': '1.11', 'positive/pg_objective_mean': '0.5368', 'positive/pg_objective_std': '0.3326', 'positive/pg_objective_min': '0.1887', 'positive/pg_objective_max': '2.222', 'positive/pg_objective_range': '2.033', 'positive/ref_logps_mean': '-0.7929', 'positive/ref_logps_std': '0.1411', 'positive/ref_logps_min': '-1.394', 'positive/ref_logps_max': '-0.4965', 'positive/ref_logps_range': '0.8973', 'min_log_prob_restriction': '-1.285', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 52102, 'epoch': '0.3215'}
+
+[1A 32%|███▏      | 50/156 [10:52<22:10, 12.55s/it]12/09/2026 08:36:43 - INFO - halo.trainers.grpo.offline.group_sampler - MultiGroupSampler (rank 0): Created sequence of 528 indices from 66 groups
+[INFO|trainer.py:2957] 2026-12-09 08:36:43,379 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-09 08:36:43,380 >>   Num examples = 528
+[INFO|trainer.py:2962] 2026-12-09 08:36:43,380 >>   Batch size = 4
+
+
+[1A
+[1A  0%|          | 0/132 [00:00<?, ?it/s][A
+
+[1A
+[1A  2%|▏         | 2/132 [00:00<00:09, 13.34it/s][A
+
+[1A
+[1A  3%|▎         | 4/132 [00:00<00:13,  9.24it/s][A
+
+[1A
+[1A  4%|▍         | 5/132 [00:00<00:14,  8.83it/s][A
+
+[1A
+[1A  5%|▍         | 6/132 [00:00<00:14,  8.92it/s][A
+
+[1A
+[1A  5%|▌         | 7/132 [00:00<00:15,  8.30it/s][A
+
+[1A
+[1A  6%|▌         | 8/132 [00:00<00:15,  8.05it/s][A
+
+[1A
+[1A  7%|▋         | 9/132 [00:01<00:14,  8.31it/s][A
+
+[1A
+[1A  8%|▊         | 10/132 [00:01<00:15,  7.74it/s][A
+
+[1A  8%|▊         | 11/132 [00:01<00:16,  7.24it/s][A
+
+[1A
+[1A  9%|▉         | 12/132 [00:01<00:17,  6.87it/s][A
+
+[1A
+[1A 10%|▉         | 13/132 [00:01<00:17,  6.89it/s][A
+
+[1A 11%|█         | 14/132 [00:01<00:16,  7.07it/s][A
+
+[1A 11%|█▏        | 15/132 [00:01<00:16,  7.27it/s][A
+
+[1A
+[1A 12%|█▏        | 16/132 [00:02<00:15,  7.50it/s][A
+
+[1A
+[1A 13%|█▎        | 17/132 [00:02<00:15,  7.23it/s][A
+
+[1A
+[1A 14%|█▎        | 18/132 [00:02<00:16,  6.71it/s][A
+
+[1A
+[1A 14%|█▍        | 19/132 [00:02<00:16,  6.68it/s][A
+
+[1A
+[1A 15%|█▌        | 20/132 [00:02<00:17,  6.46it/s][A
+
+[1A
+[1A 16%|█▌        | 21/132 [00:02<00:20,  5.34it/s][A
+
+[1A
+[1A 17%|█▋        | 22/132 [00:03<00:22,  4.82it/s][A
+
+[1A
+[1A 17%|█▋        | 23/132 [00:03<00:24,  4.51it/s][A
+
+[1A
+[1A 18%|█▊        | 24/132 [00:03<00:26,  4.05it/s][A
+
+[1A 19%|█▉        | 25/132 [00:04<00:54,  1.98it/s][A
+
+[1A
+[1A 20%|█▉        | 26/132 [00:04<00:41,  2.57it/s][A
+
+[1A
+[1A 20%|██        | 27/132 [00:05<00:33,  3.18it/s][A
+
+[1A
+[1A 21%|██        | 28/132 [00:05<00:30,  3.42it/s][A
+
+[1A
+[1A 22%|██▏       | 29/132 [00:05<00:27,  3.77it/s][A
+
+[1A
+[1A 23%|██▎       | 30/132 [00:05<00:22,  4.59it/s][A
+
+[1A 23%|██▎       | 31/132 [00:05<00:18,  5.35it/s][A
+
+[1A
+[1A 24%|██▍       | 32/132 [00:05<00:16,  6.04it/s][A
+
+[1A
+[1A 25%|██▌       | 33/132 [00:06<00:15,  6.57it/s][A
+
+[1A 26%|██▌       | 34/132 [00:06<00:14,  6.73it/s][A
+
+[1A
+[1A 27%|██▋       | 35/132 [00:06<00:13,  6.97it/s][A
+
+[1A
+[1A 27%|██▋       | 36/132 [00:06<00:12,  7.50it/s][A
+
+[1A 28%|██▊       | 37/132 [00:06<00:13,  7.08it/s][A
+
+[1A
+[1A 29%|██▉       | 38/132 [00:06<00:15,  6.08it/s][A
+
+[1A
+[1A 30%|██▉       | 39/132 [00:06<00:15,  6.03it/s][A
+
+[1A 30%|███       | 40/132 [00:07<00:13,  6.63it/s][A
+
+[1A
+[1A 31%|███       | 41/132 [00:07<00:12,  7.11it/s][A
+
+[1A
+[1A 32%|███▏      | 42/132 [00:07<00:12,  7.49it/s][A
+
+[1A
+[1A 33%|███▎      | 43/132 [00:07<00:12,  7.17it/s][A
+
+[1A
+[1A 33%|███▎      | 44/132 [00:07<00:13,  6.35it/s][A
+
+[1A 34%|███▍      | 45/132 [00:07<00:14,  5.88it/s][A
+
+[1A 35%|███▍      | 46/132 [00:08<00:15,  5.62it/s][A
+
+[1A
+[1A 36%|███▌      | 47/132 [00:08<00:16,  5.21it/s][A
+
+[1A
+[1A 36%|███▋      | 48/132 [00:08<00:17,  4.77it/s][A
+
+[1A
+[1A 37%|███▋      | 49/132 [00:08<00:18,  4.39it/s][A
+
+[1A
+[1A 38%|███▊      | 50/132 [00:09<00:20,  4.04it/s][A
+
+[1A
+[1A 39%|███▊      | 51/132 [00:09<00:20,  3.93it/s][A
+
+[1A
+[1A 39%|███▉      | 52/132 [00:09<00:20,  3.97it/s][A
+
+[1A
+[1A 40%|████      | 53/132 [00:09<00:18,  4.21it/s][A
+
+[1A
+[1A 41%|████      | 54/132 [00:10<00:18,  4.17it/s][A
+
+[1A
+[1A 42%|████▏     | 55/132 [00:10<00:18,  4.27it/s][A
+
+[1A
+[1A 42%|████▏     | 56/132 [00:10<00:16,  4.69it/s][A
+
+[1A
+[1A 43%|████▎     | 57/132 [00:10<00:14,  5.19it/s][A
+
+[1A
+[1A 44%|████▍     | 58/132 [00:10<00:12,  5.85it/s][A
+
+[1A
+[1A 45%|████▍     | 59/132 [00:10<00:12,  5.70it/s][A
+
+[1A 45%|████▌     | 60/132 [00:11<00:14,  5.09it/s][A
+
+[1A 46%|████▌     | 61/132 [00:11<00:16,  4.25it/s][A
+
+[1A
+[1A 47%|████▋     | 62/132 [00:11<00:19,  3.50it/s][A
+
+[1A
+[1A 48%|████▊     | 63/132 [00:12<00:19,  3.47it/s][A
+
+[1A
+[1A 48%|████▊     | 64/132 [00:12<00:17,  3.84it/s][A
+
+[1A
+[1A 49%|████▉     | 65/132 [00:12<00:15,  4.32it/s][A
+
+[1A
+[1A 50%|█████     | 66/132 [00:12<00:13,  4.81it/s][A
+
+[1A
+[1A 51%|█████     | 67/132 [00:12<00:12,  5.34it/s][A
+
+[1A
+[1A 52%|█████▏    | 68/132 [00:12<00:10,  6.07it/s][A
+
+[1A
+[1A 52%|█████▏    | 69/132 [00:13<00:09,  6.74it/s][A
+
+[1A
+[1A 53%|█████▎    | 70/132 [00:13<00:08,  7.36it/s][A
+
+[1A
+[1A 54%|█████▍    | 71/132 [00:13<00:08,  7.03it/s][A
+
+[1A
+[1A 55%|█████▍    | 72/132 [00:13<00:11,  5.30it/s][A
+
+[1A
+[1A 55%|█████▌    | 73/132 [00:13<00:12,  4.91it/s][A
+
+[1A
+[1A 56%|█████▌    | 74/132 [00:13<00:10,  5.71it/s][A
+
+[1A
+[1A 57%|█████▋    | 75/132 [00:14<00:09,  5.93it/s][A
+
+[1A
+[1A 58%|█████▊    | 76/132 [00:14<00:10,  5.60it/s][A
+
+[1A
+[1A 58%|█████▊    | 77/132 [00:14<00:09,  5.55it/s][A
+
+[1A
+[1A 59%|█████▉    | 78/132 [00:14<00:10,  5.04it/s][A
+
+[1A 60%|█████▉    | 79/132 [00:14<00:11,  4.54it/s][A
+
+[1A
+[1A 61%|██████    | 80/132 [00:15<00:11,  4.39it/s][A
+
+[1A
+[1A 61%|██████▏   | 81/132 [00:15<00:11,  4.34it/s][A
+
+[1A
+[1A 62%|██████▏   | 82/132 [00:15<00:11,  4.28it/s][A
+
+[1A
+[1A 63%|██████▎   | 83/132 [00:15<00:10,  4.53it/s][A
+
+[1A
+[1A 64%|██████▎   | 84/132 [00:16<00:10,  4.73it/s][A
+
+[1A
+[1A 64%|██████▍   | 85/132 [00:16<00:09,  4.94it/s][A
+
+[1A 65%|██████▌   | 86/132 [00:16<00:08,  5.25it/s][A
+
+[1A
+[1A 66%|██████▌   | 87/132 [00:16<00:07,  5.74it/s][A
+
+[1A
+[1A 67%|██████▋   | 88/132 [00:16<00:06,  6.39it/s][A
+
+[1A
+[1A 67%|██████▋   | 89/132 [00:16<00:07,  5.93it/s][A
+
+[1A
+[1A 68%|██████▊   | 90/132 [00:17<00:07,  5.54it/s][A
+
+[1A 69%|██████▉   | 91/132 [00:17<00:06,  5.97it/s][A
+
+[1A
+[1A 70%|██████▉   | 92/132 [00:17<00:05,  6.72it/s][A
+
+[1A
+[1A 70%|███████   | 93/132 [00:17<00:05,  7.19it/s][A
+
+[1A
+[1A 71%|███████   | 94/132 [00:17<00:05,  6.58it/s][A
+
+[1A
+[1A 72%|███████▏  | 95/132 [00:17<00:06,  5.66it/s][A
+
+[1A
+[1A 73%|███████▎  | 96/132 [00:18<00:07,  5.02it/s][A
+
+[1A
+[1A 73%|███████▎  | 97/132 [00:18<00:06,  5.15it/s][A
+
+[1A
+[1A 74%|███████▍  | 98/132 [00:18<00:05,  5.96it/s][A
+
+[1A
+[1A 75%|███████▌  | 99/132 [00:18<00:07,  4.41it/s][A
+
+[1A
+[1A 76%|███████▌  | 100/132 [00:19<00:10,  3.00it/s][A
+
+[1A
+[1A 77%|███████▋  | 101/132 [00:19<00:10,  2.86it/s][A
+
+[1A
+[1A 77%|███████▋  | 102/132 [00:19<00:08,  3.40it/s][A
+
+[1A
+[1A 78%|███████▊  | 103/132 [00:20<00:07,  4.07it/s][A
+
+[1A
+[1A 79%|███████▉  | 104/132 [00:20<00:05,  4.87it/s][A
+
+[1A
+[1A 80%|███████▉  | 105/132 [00:20<00:04,  5.65it/s][A
+
+[1A
+[1A 80%|████████  | 106/132 [00:20<00:04,  6.36it/s][A
+
+[1A
+[1A 81%|████████  | 107/132 [00:20<00:03,  6.92it/s][A
+
+[1A
+[1A 82%|████████▏ | 108/132 [00:20<00:03,  7.17it/s][A
+
+[1A
+[1A 83%|████████▎ | 109/132 [00:20<00:03,  7.37it/s][A
+
+[1A
+[1A 83%|████████▎ | 110/132 [00:20<00:02,  7.81it/s][A
+
+[1A
+[1A 84%|████████▍ | 111/132 [00:20<00:02,  8.06it/s][A
+
+[1A
+[1A 85%|████████▍ | 112/132 [00:21<00:02,  8.07it/s][A
+
+[1A
+[1A 86%|████████▌ | 113/132 [00:21<00:02,  6.93it/s][A
+
+[1A
+[1A 86%|████████▋ | 114/132 [00:21<00:03,  5.67it/s][A
+
+[1A
+[1A 87%|████████▋ | 115/132 [00:21<00:03,  5.46it/s][A
+
+[1A
+[1A 88%|████████▊ | 116/132 [00:21<00:03,  5.16it/s][A
+
+[1A
+[1A 89%|████████▊ | 117/132 [00:22<00:03,  4.58it/s][A
+
+[1A
+[1A 89%|████████▉ | 118/132 [00:22<00:03,  4.20it/s][A
+
+[1A
+[1A 90%|█████████ | 119/132 [00:22<00:03,  4.30it/s][A
+
+[1A
+[1A 91%|█████████ | 120/132 [00:22<00:02,  4.66it/s][A
+
+[1A
+[1A 92%|█████████▏| 121/132 [00:23<00:02,  4.75it/s][A
+
+[1A
+[1A 92%|█████████▏| 122/132 [00:23<00:02,  4.73it/s][A
+
+[1A
+[1A 93%|█████████▎| 123/132 [00:23<00:01,  4.89it/s][A
+
+[1A
+[1A 94%|█████████▍| 124/132 [00:23<00:01,  5.46it/s][A
+
+[1A
+[1A 95%|█████████▍| 125/132 [00:23<00:01,  6.10it/s][A
+
+[1A
+[1A 95%|█████████▌| 126/132 [00:23<00:00,  6.68it/s][A
+
+[1A
+[1A 96%|█████████▌| 127/132 [00:23<00:00,  7.12it/s][A
+
+[1A
+[1A 97%|█████████▋| 128/132 [00:24<00:00,  7.35it/s][A
+
+[1A
+[1A 98%|█████████▊| 129/132 [00:24<00:00,  7.12it/s][A
+
+[1A
+[1A 98%|█████████▊| 130/132 [00:24<00:00,  6.59it/s][A
+
+[1A
+[1A 99%|█████████▉| 131/132 [00:24<00:00,  6.19it/s][A
+
+[1A
+[1A100%|██████████| 132/132 [00:24<00:00,  5.12it/s][A
+[1A                                                
+[1A
+
+[1A                                                 
+[1A
+[1A
+[1A[A{'eval_loss': '-0.007649', 'eval_model_preparation_time': '0.0132', 'eval_runtime': '25.16', 'eval_samples_per_second': '20.98', 'eval_steps_per_second': '5.246', 'eval_negative/kl_mean': '0.008827', 'eval_negative/kl_std': '0.01221', 'eval_negative/kl_min': '2.106e-07', 'eval_negative/kl_max': '0.06731', 'eval_negative/kl_range': '0.06731', 'eval_negative/logps_mean': '-0.243', 'eval_negative/logps_std': '0.08568', 'eval_negative/logps_min': '-0.474', 'eval_negative/logps_max': '-0.08785', 'eval_negative/logps_range': '0.3861', 'eval_negative/logps_unclamped_mean': '-0.937', 'eval_negative/logps_unclamped_std': '0.2147', 'eval_negative/logps_unclamped_min': '-1.669', 'eval_negative/logps_unclamped_max': '-0.4875', 'eval_negative/logps_unclamped_range': '1.181', 'eval_negative/pg_objective_mean': '-0.8499', 'eval_negative/pg_objective_std': '0.5529', 'eval_negative/pg_objective_min': '-2.234', 'eval_negative/pg_objective_max': '-0.1939', 'eval_negative/pg_objective_range': '2.04', 'eval_negative/ref_logps_mean': '-0.2321', 'eval_negative/ref_logps_std': '0.07654', 'eval_negative/ref_logps_min': '-0.521', 'eval_negative/ref_logps_max': '-0.1118', 'eval_negative/ref_logps_range': '0.4092', 'eval_negative/ref_logps_unclamped_mean': '-0.9019', 'eval_negative/ref_logps_unclamped_std': '0.1908', 'eval_negative/ref_logps_unclamped_min': '-1.61', 'eval_negative/ref_logps_unclamped_max': '-0.4888', 'eval_negative/ref_logps_unclamped_range': '1.121', 'eval_positive/kl_mean': '0.02112', 'eval_positive/kl_std': '0.07278', 'eval_positive/kl_min': '0.0002504', 'eval_positive/kl_max': '0.9746', 'eval_positive/kl_range': '0.9744', 'eval_positive/logps_mean': '-0.7744', 'eval_positive/logps_std': '0.1422', 'eval_positive/logps_min': '-1.25', 'eval_positive/logps_max': '-0.4698', 'eval_positive/logps_range': '0.7803', 'eval_positive/pg_objective_mean': '0.5282', 'eval_positive/pg_objective_std': '0.3238', 'eval_positive/pg_objective_min': '0.1744', 'eval_positive/pg_objective_max': '2.098', 'eval_positive/pg_objective_range': '1.924', 'eval_positive/ref_logps_mean': '-0.778', 'eval_positive/ref_logps_std': '0.1305', 'eval_positive/ref_logps_min': '-1.212', 'eval_positive/ref_logps_max': '-0.5055', 'eval_positive/ref_logps_range': '0.7062', 'eval_min_log_prob_restriction': '-1.285', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 52102, 'epoch': '0.3215'}
+
+[1A 32%|███▏      | 50/156 [11:17<22:10, 12.55s/it]
+
+[1A
+[1A100%|██████████| 132/132 [00:25<00:00,  5.12it/s][A
+
+
+[1A
+[1AGenerating examples:   0%|          | 0/50 [00:00<?, ?it/s][A[A
+
+
+[1A
+[1AGenerating examples:   2%|▏         | 1/50 [00:03<03:14,  3.98s/it][A[A
+
+
+[1A
+[1AGenerating examples:   4%|▍         | 2/50 [00:04<01:31,  1.90s/it][A[A
+
+
+[1A
+[1AGenerating examples:   6%|▌         | 3/50 [00:04<00:58,  1.25s/it][A[A
+
+
+[1A
+[1AGenerating examples:   8%|▊         | 4/50 [00:05<00:46,  1.02s/it][A[A
+
+
+[1A
+[1AGenerating examples:  10%|█         | 5/50 [00:06<00:37,  1.21it/s][A[A
+
+
+[1A
+[1AGenerating examples:  12%|█▏        | 6/50 [00:06<00:31,  1.41it/s][A[A
+
+
+[1A
+[1AGenerating examples:  14%|█▍        | 7/50 [00:07<00:32,  1.33it/s][A[A
+
+
+[1A
+[1AGenerating examples:  16%|█▌        | 8/50 [00:07<00:28,  1.50it/s][A[A
+
+
+[1A
+[1AGenerating examples:  18%|█▊        | 9/50 [00:08<00:23,  1.71it/s][A[A
+
+
+[1A
+[1AGenerating examples:  20%|██        | 10/50 [00:08<00:22,  1.80it/s][A[A
+
+
+[1A
+[1AGenerating examples:  22%|██▏       | 11/50 [00:09<00:20,  1.88it/s][A[A
+
+
+[1A
+[1AGenerating examples:  24%|██▍       | 12/50 [00:09<00:19,  1.94it/s][A[A
+
+
+[1A
+[1AGenerating examples:  26%|██▌       | 13/50 [00:10<00:20,  1.80it/s][A[A
+
+
+[1A
+[1AGenerating examples:  28%|██▊       | 14/50 [00:11<00:29,  1.20it/s][A[A
+
+
+[1A
+[1AGenerating examples:  30%|███       | 15/50 [00:12<00:25,  1.39it/s][A[A
+
+
+[1A
+[1AGenerating examples:  32%|███▏      | 16/50 [00:13<00:25,  1.34it/s][A[A
+
+
+[1A
+[1AGenerating examples:  34%|███▍      | 17/50 [00:13<00:21,  1.56it/s][A[A
+
+
+[1A
+[1AGenerating examples:  36%|███▌      | 18/50 [00:14<00:20,  1.57it/s][A[A
+
+
+[1A
+[1AGenerating examples:  38%|███▊      | 19/50 [00:14<00:19,  1.56it/s][A[A
+
+
+[1A
+[1AGenerating examples:  40%|████      | 20/50 [00:15<00:19,  1.55it/s][A[A
+
+
+[1A
+[1AGenerating examples:  42%|████▏     | 21/50 [00:15<00:17,  1.68it/s][A[A
+
+
+[1A
+[1AGenerating examples:  44%|████▍     | 22/50 [00:16<00:15,  1.77it/s][A[A
+
+
+[1A
+[1AGenerating examples:  46%|████▌     | 23/50 [00:16<00:14,  1.91it/s][A[A
+
+
+[1A
+[1AGenerating examples:  48%|████▊     | 24/50 [00:17<00:12,  2.01it/s][A[A
+
+
+[1A
+[1AGenerating examples:  50%|█████     | 25/50 [00:17<00:12,  2.02it/s][A[A
+
+
+[1A
+[1AGenerating examples:  52%|█████▏    | 26/50 [00:18<00:15,  1.55it/s][A[A
+
+
+[1A
+[1AGenerating examples:  54%|█████▍    | 27/50 [00:19<00:13,  1.68it/s][A[A
+
+
+[1A
+[1AGenerating examples:  56%|█████▌    | 28/50 [00:19<00:12,  1.82it/s][A[A
+
+
+[1A
+[1AGenerating examples:  58%|█████▊    | 29/50 [00:20<00:12,  1.72it/s][A[A
+
+
+[1A
+[1AGenerating examples:  60%|██████    | 30/50 [00:20<00:10,  1.90it/s][A[A
+
+
+[1A
+[1AGenerating examples:  62%|██████▏   | 31/50 [00:21<00:09,  2.00it/s][A[A
+
+
+[1A
+[1AGenerating examples:  64%|██████▍   | 32/50 [00:21<00:08,  2.02it/s][A[A
+
+
+[1A
+[1AGenerating examples:  66%|██████▌   | 33/50 [00:22<00:08,  2.03it/s][A[A
+
+
+[1A
+[1AGenerating examples:  68%|██████▊   | 34/50 [00:22<00:07,  2.10it/s][A[A
+
+
+[1A
+[1AGenerating examples:  70%|███████   | 35/50 [00:23<00:08,  1.76it/s][A[A
+
+
+[1A
+[1AGenerating examples:  72%|███████▏  | 36/50 [00:23<00:07,  1.89it/s][A[A
+
+
+[1A
+[1AGenerating examples:  74%|███████▍  | 37/50 [00:24<00:07,  1.77it/s][A[A
+
+
+[1A
+[1AGenerating examples:  76%|███████▌  | 38/50 [00:24<00:06,  1.86it/s][A[A
+
+
+[1A
+[1AGenerating examples:  78%|███████▊  | 39/50 [00:25<00:05,  1.97it/s][A[A
+
+
+[1A
+[1AGenerating examples:  80%|████████  | 40/50 [00:25<00:04,  2.00it/s][A[A
+
+
+[1A
+[1AGenerating examples:  82%|████████▏ | 41/50 [00:26<00:04,  2.08it/s][A[A
+
+
+[1A
+[1AGenerating examples:  84%|████████▍ | 42/50 [00:26<00:03,  2.08it/s][A[A
+
+
+[1A
+[1AGenerating examples:  86%|████████▌ | 43/50 [00:27<00:03,  1.88it/s][A[A
+
+
+[1A
+[1AGenerating examples:  88%|████████▊ | 44/50 [00:27<00:03,  1.99it/s][A[A
+
+
+[1A
+[1AGenerating examples:  90%|█████████ | 45/50 [00:28<00:02,  1.82it/s][A[A
+
+
+[1A
+[1AGenerating examples:  92%|█████████▏| 46/50 [00:28<00:02,  1.90it/s][A[A
+
+
+[1A
+[1AGenerating examples:  94%|█████████▍| 47/50 [00:29<00:01,  1.77it/s][A[A
+
+
+[1A
+[1AGenerating examples:  96%|█████████▌| 48/50 [00:30<00:01,  1.73it/s][A[A
+
+
+[1A
+[1AGenerating examples:  98%|█████████▊| 49/50 [00:30<00:00,  1.82it/s][A[A
+
+
+[1A
+[1AGenerating examples: 100%|██████████| 50/50 [00:31<00:00,  1.94it/s][A[A
+[1AGenerating examples: 100%|██████████| 50/50 [00:31<00:00,  1.61it/s]
+12/09/2026 08:37:39 - INFO - halo.callbacks.generate_examples - 
+Prompt                                                                                                                                                             Completion
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------
+... episode of "The Simpsons"' which number season, and is the first episode to have the music composed by Alf Clausen, an American film and television composer?  <think>
+Numbers:<|im_end|>
+<|im_start|>assistant                                                                                                                                              </think>
+
+                                                                                                                                                                   0, 30, 36<|im_end|>
+...- 98 Detroit Red Wings) and the first team to do so since the introduction of the salary cap.                                                                   <think>
+
+Question: In which league was the sports team of Stanley Blair?                                                                                                    </think>
+Numbers:<|im_end|>
+<|im_start|>assistant                                                                                                                                              21, 30<|im_end|>
+... cover of the Icona Pop song "I Love It" with modified lyrics.                                                                                                  <think>
+
+Question: Macy Gray covered a 1975 Aerosmith song, what artist covered this same song in 1986?                                                                     </think>
+Numbers:<|im_end|>
+<|im_start|>assistant                                                                                                                                              5, 20<|im_end|>
+
+
+[1A
+[1A                                                 [A[INFO|tokenization_utils_base.py:3417] 2026-12-09 08:37:39,825 >> chat template saved in /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-50/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-09 08:37:39,825 >> tokenizer config file saved in /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-50/tokenizer_config.json
+[INFO|configuration_utils.py:1035] 2026-12-09 08:37:40,071 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 08:37:40,072 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:37:40 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-50
+12/09/2026 08:37:40 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-50
+
+[1A 33%|███▎      | 51/156 [12:02<52:03, 29.75s/it]
+[1A 33%|███▎      | 52/156 [12:16<43:19, 24.99s/it]
+[1A 34%|███▍      | 53/156 [12:28<36:29, 21.26s/it]
+[1A 35%|███▍      | 54/156 [12:41<32:00, 18.82s/it]
+[1A 35%|███▌      | 55/156 [12:54<28:44, 17.07s/it]
+[1A                                                
+[1A{'loss': '0.003947', 'grad_norm': '0.1602', 'learning_rate': '1.584e-05', 'negative/kl_mean': '0.01066', 'negative/kl_std': '0.01705', 'negative/kl_min': '7.153e-08', 'negative/kl_max': '0.107', 'negative/kl_range': '0.107', 'negative/logps_mean': '-0.2484', 'negative/logps_std': '0.08777', 'negative/logps_min': '-0.4662', 'negative/logps_max': '-0.09568', 'negative/logps_range': '0.3705', 'negative/logps_unclamped_mean': '-0.9376', 'negative/logps_unclamped_std': '0.2224', 'negative/logps_unclamped_min': '-1.65', 'negative/logps_unclamped_max': '-0.4769', 'negative/logps_unclamped_range': '1.173', 'negative/pg_objective_mean': '-0.7762', 'negative/pg_objective_std': '0.5353', 'negative/pg_objective_min': '-2.23', 'negative/pg_objective_max': '-0.1882', 'negative/pg_objective_range': '2.042', 'negative/ref_logps_mean': '-0.2354', 'negative/ref_logps_std': '0.07576', 'negative/ref_logps_min': '-0.444', 'negative/ref_logps_max': '-0.1101', 'negative/ref_logps_range': '0.3338', 'negative/ref_logps_unclamped_mean': '-0.889', 'negative/ref_logps_unclamped_std': '0.1882', 'negative/ref_logps_unclamped_min': '-1.604', 'negative/ref_logps_unclamped_max': '-0.4649', 'negative/ref_logps_unclamped_range': '1.139', 'positive/kl_mean': '0.05891', 'positive/kl_std': '0.3547', 'positive/kl_min': '0.0001313', 'positive/kl_max': '3.993', 'positive/kl_range': '3.993', 'positive/logps_mean': '-0.7861', 'positive/logps_std': '0.1534', 'positive/logps_min': '-1.346', 'positive/logps_max': '-0.4979', 'positive/logps_range': '0.848', 'positive/pg_objective_mean': '0.52', 'positive/pg_objective_std': '0.2881', 'positive/pg_objective_min': '0.1846', 'positive/pg_objective_max': '2.146', 'positive/pg_objective_range': '1.961', 'positive/ref_logps_mean': '-0.7862', 'positive/ref_logps_std': '0.1378', 'positive/ref_logps_min': '-1.297', 'positive/ref_logps_max': '-0.517', 'positive/ref_logps_range': '0.7802', 'min_log_prob_restriction': '-1.365', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 57373, 'epoch': '0.3537'}
+
+[1A 35%|███▌      | 55/156 [12:54<28:44, 17.07s/it]
+[1A 36%|███▌      | 56/156 [13:07<26:18, 15.79s/it]
+[1A 37%|███▋      | 57/156 [13:20<24:35, 14.90s/it]
+[1A 37%|███▋      | 58/156 [13:32<23:01, 14.10s/it]
+[1A 38%|███▊      | 59/156 [13:45<22:02, 13.63s/it]
+[1A 38%|███▊      | 60/156 [13:58<21:44, 13.59s/it]
+[1A                                                
+[1A
+[1A{'loss': '-0.02637', 'grad_norm': '0.2051', 'learning_rate': '1.494e-05', 'negative/kl_mean': '0.01324', 'negative/kl_std': '0.01994', 'negative/kl_min': '3.832e-06', 'negative/kl_max': '0.09039', 'negative/kl_range': '0.09038', 'negative/logps_mean': '-0.2697', 'negative/logps_std': '0.09848', 'negative/logps_min': '-0.508', 'negative/logps_max': '-0.07352', 'negative/logps_range': '0.4345', 'negative/logps_unclamped_mean': '-0.9616', 'negative/logps_unclamped_std': '0.2334', 'negative/logps_unclamped_min': '-1.64', 'negative/logps_unclamped_max': '-0.4635', 'negative/logps_unclamped_range': '1.176', 'negative/pg_objective_mean': '-0.842', 'negative/pg_objective_std': '0.5589', 'negative/pg_objective_min': '-2.225', 'negative/pg_objective_max': '-0.2159', 'negative/pg_objective_range': '2.009', 'negative/ref_logps_mean': '-0.2497', 'negative/ref_logps_std': '0.08842', 'negative/ref_logps_min': '-0.4866', 'negative/ref_logps_max': '-0.07832', 'negative/ref_logps_range': '0.4082', 'negative/ref_logps_unclamped_mean': '-0.8975', 'negative/ref_logps_unclamped_std': '0.209', 'negative/ref_logps_unclamped_min': '-1.56', 'negative/ref_logps_unclamped_max': '-0.4648', 'negative/ref_logps_unclamped_range': '1.096', 'positive/kl_mean': '0.01742', 'positive/kl_std': '0.04043', 'positive/kl_min': '6.753e-05', 'positive/kl_max': '0.378', 'positive/kl_range': '0.3779', 'positive/logps_mean': '-0.7788', 'positive/logps_std': '0.133', 'positive/logps_min': '-1.462', 'positive/logps_max': '-0.3501', 'positive/logps_range': '1.112', 'positive/pg_objective_mean': '0.5416', 'positive/pg_objective_std': '0.3473', 'positive/pg_objective_min': '0.2228', 'positive/pg_objective_max': '2.146', 'positive/pg_objective_range': '1.923', 'positive/ref_logps_mean': '-0.7786', 'positive/ref_logps_std': '0.1316', 'positive/ref_logps_min': '-1.434', 'positive/ref_logps_max': '-0.3103', 'positive/ref_logps_range': '1.124', 'min_log_prob_restriction': '-1.446', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 62540, 'epoch': '0.3859'}
+
+[1A 38%|███▊      | 60/156 [13:58<21:44, 13.59s/it]
+[1A 39%|███▉      | 61/156 [14:12<21:28, 13.57s/it]
+[1A 40%|███▉      | 62/156 [14:23<20:03, 12.80s/it]
+[1A 40%|████      | 63/156 [14:35<19:40, 12.69s/it]
+[1A 41%|████      | 64/156 [14:48<19:38, 12.81s/it]
+[1A 42%|████▏     | 65/156 [14:59<18:28, 12.19s/it]
+[1A                                                
+[1A
+[1A{'loss': '-0.05214', 'grad_norm': '0.2314', 'learning_rate': '1.398e-05', 'negative/kl_mean': '0.02014', 'negative/kl_std': '0.0293', 'negative/kl_min': '2.127e-06', 'negative/kl_max': '0.1485', 'negative/kl_range': '0.1485', 'negative/logps_mean': '-0.2769', 'negative/logps_std': '0.1046', 'negative/logps_min': '-0.5651', 'negative/logps_max': '-0.1123', 'negative/logps_range': '0.4529', 'negative/logps_unclamped_mean': '-0.945', 'negative/logps_unclamped_std': '0.1977', 'negative/logps_unclamped_min': '-1.666', 'negative/logps_unclamped_max': '-0.574', 'negative/logps_unclamped_range': '1.092', 'negative/pg_objective_mean': '-0.7632', 'negative/pg_objective_std': '0.5043', 'negative/pg_objective_min': '-2.291', 'negative/pg_objective_max': '-0.2452', 'negative/pg_objective_range': '2.046', 'negative/ref_logps_mean': '-0.2523', 'negative/ref_logps_std': '0.09226', 'negative/ref_logps_min': '-0.5029', 'negative/ref_logps_max': '-0.1185', 'negative/ref_logps_range': '0.3844', 'negative/ref_logps_unclamped_mean': '-0.8955', 'negative/ref_logps_unclamped_std': '0.1706', 'negative/ref_logps_unclamped_min': '-1.546', 'negative/ref_logps_unclamped_max': '-0.5637', 'negative/ref_logps_unclamped_range': '0.9823', 'positive/kl_mean': '0.03265', 'positive/kl_std': '0.1265', 'positive/kl_min': '0.0001271', 'positive/kl_max': '1.631', 'positive/kl_range': '1.631', 'positive/logps_mean': '-0.7897', 'positive/logps_std': '0.14', 'positive/logps_min': '-1.335', 'positive/logps_max': '-0.4802', 'positive/logps_range': '0.8544', 'positive/pg_objective_mean': '0.5502', 'positive/pg_objective_std': '0.3644', 'positive/pg_objective_min': '0.227', 'positive/pg_objective_max': '2.186', 'positive/pg_objective_range': '1.959', 'positive/ref_logps_mean': '-0.7895', 'positive/ref_logps_std': '0.1265', 'positive/ref_logps_min': '-1.368', 'positive/ref_logps_max': '-0.4832', 'positive/ref_logps_range': '0.8852', 'min_log_prob_restriction': '-1.526', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 67681, 'epoch': '0.418'}
+
+[1A 42%|████▏     | 65/156 [14:59<18:28, 12.19s/it]
+[1A 42%|████▏     | 66/156 [15:12<18:40, 12.45s/it]
+[1A 43%|████▎     | 67/156 [15:25<18:35, 12.53s/it]
+[1A 44%|████▎     | 68/156 [15:37<18:29, 12.61s/it]
+[1A 44%|████▍     | 69/156 [15:50<18:08, 12.51s/it]
+[1A 45%|████▍     | 70/156 [16:02<18:01, 12.58s/it]
+[1A                                                
+[1A
+[1A{'loss': '-0.01508', 'grad_norm': '0.2617', 'learning_rate': '1.297e-05', 'negative/kl_mean': '0.02851', 'negative/kl_std': '0.0408', 'negative/kl_min': '3.451e-05', 'negative/kl_max': '0.1958', 'negative/kl_range': '0.1958', 'negative/logps_mean': '-0.3149', 'negative/logps_std': '0.1109', 'negative/logps_min': '-0.5799', 'negative/logps_max': '-0.1114', 'negative/logps_range': '0.4684', 'negative/logps_unclamped_mean': '-0.9935', 'negative/logps_unclamped_std': '0.2074', 'negative/logps_unclamped_min': '-1.826', 'negative/logps_unclamped_max': '-0.5761', 'negative/logps_unclamped_range': '1.249', 'negative/pg_objective_mean': '-0.791', 'negative/pg_objective_std': '0.5442', 'negative/pg_objective_min': '-2.167', 'negative/pg_objective_max': '-0.2047', 'negative/pg_objective_range': '1.963', 'negative/ref_logps_mean': '-0.2794', 'negative/ref_logps_std': '0.09422', 'negative/ref_logps_min': '-0.5448', 'negative/ref_logps_max': '-0.116', 'negative/ref_logps_range': '0.4288', 'negative/ref_logps_unclamped_mean': '-0.9223', 'negative/ref_logps_unclamped_std': '0.1664', 'negative/ref_logps_unclamped_min': '-1.455', 'negative/ref_logps_unclamped_max': '-0.5634', 'negative/ref_logps_unclamped_range': '0.8917', 'positive/kl_mean': '0.05635', 'positive/kl_std': '0.4069', 'positive/kl_min': '1.499e-06', 'positive/kl_max': '5.629', 'positive/kl_range': '5.629', 'positive/logps_mean': '-0.7865', 'positive/logps_std': '0.1502', 'positive/logps_min': '-1.496', 'positive/logps_max': '-0.3468', 'positive/logps_range': '1.149', 'positive/pg_objective_mean': '0.533', 'positive/pg_objective_std': '0.3472', 'positive/pg_objective_min': '0.2453', 'positive/pg_objective_max': '2.149', 'positive/pg_objective_range': '1.904', 'positive/ref_logps_mean': '-0.7777', 'positive/ref_logps_std': '0.143', 'positive/ref_logps_min': '-1.448', 'positive/ref_logps_max': '-0.3002', 'positive/ref_logps_range': '1.148', 'min_log_prob_restriction': '-1.606', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 72916, 'epoch': '0.4502'}
+
+[1A 45%|████▍     | 70/156 [16:03<18:01, 12.58s/it]
+[1A 46%|████▌     | 71/156 [16:14<17:24, 12.29s/it]
+[1A 46%|████▌     | 72/156 [16:27<17:19, 12.37s/it]
+[1A 47%|████▋     | 73/156 [16:39<17:15, 12.47s/it]
+[1A 47%|████▋     | 74/156 [16:52<17:15, 12.63s/it]
+[1A 48%|████▊     | 75/156 [17:04<16:38, 12.33s/it]
+[1A                                                
+[1A
+[1A{'loss': '-0.06287', 'grad_norm': '0.165', 'learning_rate': '1.192e-05', 'negative/kl_mean': '0.03024', 'negative/kl_std': '0.04118', 'negative/kl_min': '1.788e-07', 'negative/kl_max': '0.1905', 'negative/kl_range': '0.1905', 'negative/logps_mean': '-0.324', 'negative/logps_std': '0.1074', 'negative/logps_min': '-0.6875', 'negative/logps_max': '-0.07956', 'negative/logps_range': '0.608', 'negative/logps_unclamped_mean': '-0.9651', 'negative/logps_unclamped_std': '0.2038', 'negative/logps_unclamped_min': '-1.519', 'negative/logps_unclamped_max': '-0.4908', 'negative/logps_unclamped_range': '1.028', 'negative/pg_objective_mean': '-0.7709', 'negative/pg_objective_std': '0.474', 'negative/pg_objective_min': '-2.152', 'negative/pg_objective_max': '-0.2276', 'negative/pg_objective_range': '1.924', 'negative/ref_logps_mean': '-0.2828', 'negative/ref_logps_std': '0.09886', 'negative/ref_logps_min': '-0.5916', 'negative/ref_logps_max': '-0.07949', 'negative/ref_logps_range': '0.5121', 'negative/ref_logps_unclamped_mean': '-0.9003', 'negative/ref_logps_unclamped_std': '0.1906', 'negative/ref_logps_unclamped_min': '-1.531', 'negative/ref_logps_unclamped_max': '-0.5026', 'negative/ref_logps_unclamped_range': '1.028', 'positive/kl_mean': '0.02804', 'positive/kl_std': '0.04882', 'positive/kl_min': '8.367e-05', 'positive/kl_max': '0.2562', 'positive/kl_range': '0.2561', 'positive/logps_mean': '-0.7933', 'positive/logps_std': '0.1368', 'positive/logps_min': '-1.613', 'positive/logps_max': '-0.3018', 'positive/logps_range': '1.311', 'positive/pg_objective_mean': '0.5146', 'positive/pg_objective_std': '0.3028', 'positive/pg_objective_min': '0.1859', 'positive/pg_objective_max': '2.17', 'positive/pg_objective_range': '1.984', 'positive/ref_logps_mean': '-0.7807', 'positive/ref_logps_std': '0.1258', 'positive/ref_logps_min': '-1.532', 'positive/ref_logps_max': '-0.3084', 'positive/ref_logps_range': '1.224', 'min_log_prob_restriction': '-1.686', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 78149, 'epoch': '0.4823'}
+
+[1A 48%|████▊     | 75/156 [17:04<16:38, 12.33s/it]
+[1A 49%|████▊     | 76/156 [17:16<16:26, 12.34s/it]
+[1A 49%|████▉     | 77/156 [17:29<16:32, 12.56s/it]
+[1A 50%|█████     | 78/156 [17:43<16:49, 12.95s/it]
+[1A 51%|█████     | 79/156 [17:57<16:49, 13.11s/it]
+[1A 51%|█████▏    | 80/156 [18:10<16:40, 13.17s/it]
+[1A                                                
+[1A
+[1A{'loss': '0.06248', 'grad_norm': '0.2129', 'learning_rate': '1.086e-05', 'negative/kl_mean': '0.03541', 'negative/kl_std': '0.04532', 'negative/kl_min': '2.27e-05', 'negative/kl_max': '0.2424', 'negative/kl_range': '0.2424', 'negative/logps_mean': '-0.332', 'negative/logps_std': '0.1219', 'negative/logps_min': '-0.691', 'negative/logps_max': '-0.08501', 'negative/logps_range': '0.606', 'negative/logps_unclamped_mean': '-0.9653', 'negative/logps_unclamped_std': '0.2106', 'negative/logps_unclamped_min': '-1.557', 'negative/logps_unclamped_max': '-0.4982', 'negative/logps_unclamped_range': '1.059', 'negative/pg_objective_mean': '-0.8953', 'negative/pg_objective_std': '0.5374', 'negative/pg_objective_min': '-2.183', 'negative/pg_objective_max': '-0.2085', 'negative/pg_objective_range': '1.974', 'negative/ref_logps_mean': '-0.289', 'negative/ref_logps_std': '0.103', 'negative/ref_logps_min': '-0.5755', 'negative/ref_logps_max': '-0.08384', 'negative/ref_logps_range': '0.4916', 'negative/ref_logps_unclamped_mean': '-0.9055', 'negative/ref_logps_unclamped_std': '0.189', 'negative/ref_logps_unclamped_min': '-1.501', 'negative/ref_logps_unclamped_max': '-0.5084', 'negative/ref_logps_unclamped_range': '0.9923', 'positive/kl_mean': '0.02935', 'positive/kl_std': '0.0702', 'positive/kl_min': '3.733e-05', 'positive/kl_max': '0.6146', 'positive/kl_range': '0.6146', 'positive/logps_mean': '-0.7781', 'positive/logps_std': '0.1712', 'positive/logps_min': '-1.363', 'positive/logps_max': '-0.3291', 'positive/logps_range': '1.034', 'positive/pg_objective_mean': '0.5411', 'positive/pg_objective_std': '0.3356', 'positive/pg_objective_min': '0.195', 'positive/pg_objective_max': '2.22', 'positive/pg_objective_range': '2.024', 'positive/ref_logps_mean': '-0.7748', 'positive/ref_logps_std': '0.1622', 'positive/ref_logps_min': '-1.433', 'positive/ref_logps_max': '-0.3434', 'positive/ref_logps_range': '1.089', 'min_log_prob_restriction': '-1.766', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 83490, 'epoch': '0.5145'}
+
+[1A 51%|█████▏    | 80/156 [18:10<16:40, 13.17s/it]
+[1A 52%|█████▏    | 81/156 [18:24<16:41, 13.35s/it]
+[1A 53%|█████▎    | 82/156 [18:35<15:40, 12.71s/it]
+[1A 53%|█████▎    | 83/156 [18:47<15:07, 12.43s/it]
+[1A 54%|█████▍    | 84/156 [18:59<14:58, 12.47s/it]
+[1A 54%|█████▍    | 85/156 [19:10<14:11, 12.00s/it]
+[1A                                                
+[1A
+[1A{'loss': '-0.02595', 'grad_norm': '0.2041', 'learning_rate': '9.785e-06', 'negative/kl_mean': '0.04656', 'negative/kl_std': '0.06238', 'negative/kl_min': '1.255e-05', 'negative/kl_max': '0.3342', 'negative/kl_range': '0.3342', 'negative/logps_mean': '-0.348', 'negative/logps_std': '0.1241', 'negative/logps_min': '-0.6638', 'negative/logps_max': '-0.1096', 'negative/logps_range': '0.5542', 'negative/logps_unclamped_mean': '-0.9965', 'negative/logps_unclamped_std': '0.2238', 'negative/logps_unclamped_min': '-1.541', 'negative/logps_unclamped_max': '-0.4417', 'negative/logps_unclamped_range': '1.099', 'negative/pg_objective_mean': '-0.8288', 'negative/pg_objective_std': '0.5666', 'negative/pg_objective_min': '-2.141', 'negative/pg_objective_max': '-0.2067', 'negative/pg_objective_range': '1.934', 'negative/ref_logps_mean': '-0.2955', 'negative/ref_logps_std': '0.1037', 'negative/ref_logps_min': '-0.5897', 'negative/ref_logps_max': '-0.105', 'negative/ref_logps_range': '0.4847', 'negative/ref_logps_unclamped_mean': '-0.9167', 'negative/ref_logps_unclamped_std': '0.1914', 'negative/ref_logps_unclamped_min': '-1.55', 'negative/ref_logps_unclamped_max': '-0.4554', 'negative/ref_logps_unclamped_range': '1.094', 'positive/kl_mean': '0.02936', 'positive/kl_std': '0.08077', 'positive/kl_min': '6.521e-05', 'positive/kl_max': '0.9644', 'positive/kl_range': '0.9643', 'positive/logps_mean': '-0.7893', 'positive/logps_std': '0.1466', 'positive/logps_min': '-1.613', 'positive/logps_max': '-0.4517', 'positive/logps_range': '1.161', 'positive/pg_objective_mean': '0.5386', 'positive/pg_objective_std': '0.3345', 'positive/pg_objective_min': '0.005182', 'positive/pg_objective_max': '2.172', 'positive/pg_objective_range': '2.166', 'positive/ref_logps_mean': '-0.7755', 'positive/ref_logps_std': '0.1301', 'positive/ref_logps_min': '-1.525', 'positive/ref_logps_max': '-0.4473', 'positive/ref_logps_range': '1.078', 'min_log_prob_restriction': '-1.846', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 88625, 'epoch': '0.5466'}
+
+[1A 54%|█████▍    | 85/156 [19:10<14:11, 12.00s/it]
+[1A 55%|█████▌    | 86/156 [19:23<14:21, 12.30s/it]
+[1A 56%|█████▌    | 87/156 [19:35<14:04, 12.25s/it]
+[1A 56%|█████▋    | 88/156 [19:49<14:14, 12.57s/it]
+[1A 57%|█████▋    | 89/156 [20:02<14:08, 12.67s/it]
+[1A 58%|█████▊    | 90/156 [20:14<13:55, 12.65s/it]                                                
+[1A{'loss': '-0.007325', 'grad_norm': '0.5312', 'learning_rate': '8.713e-06', 'negative/kl_mean': '0.04561', 'negative/kl_std': '0.07096', 'negative/kl_min': '1.398e-05', 'negative/kl_max': '0.4542', 'negative/kl_range': '0.4542', 'negative/logps_mean': '-0.3449', 'negative/logps_std': '0.1216', 'negative/logps_min': '-0.706', 'negative/logps_max': '-0.1176', 'negative/logps_range': '0.5884', 'negative/logps_unclamped_mean': '-0.9695', 'negative/logps_unclamped_std': '0.2597', 'negative/logps_unclamped_min': '-2.679', 'negative/logps_unclamped_max': '-0.4344', 'negative/logps_unclamped_range': '2.245', 'negative/pg_objective_mean': '-0.7518', 'negative/pg_objective_std': '0.5005', 'negative/pg_objective_min': '-2.103', 'negative/pg_objective_max': '-0.2066', 'negative/pg_objective_range': '1.896', 'negative/ref_logps_mean': '-0.2983', 'negative/ref_logps_std': '0.1065', 'negative/ref_logps_min': '-0.5611', 'negative/ref_logps_max': '-0.1134', 'negative/ref_logps_range': '0.4477', 'negative/ref_logps_unclamped_mean': '-0.8996', 'negative/ref_logps_unclamped_std': '0.2497', 'negative/ref_logps_unclamped_min': '-2.752', 'negative/ref_logps_unclamped_max': '-0.4524', 'negative/ref_logps_unclamped_range': '2.299', 'positive/kl_mean': '0.04326', 'positive/kl_std': '0.2977', 'positive/kl_min': '2.405e-05', 'positive/kl_max': '4.116', 'positive/kl_range': '4.116', 'positive/logps_mean': '-0.7984', 'positive/logps_std': '0.146', 'positive/logps_min': '-1.32', 'positive/logps_max': '-0.4421', 'positive/logps_range': '0.8774', 'positive/pg_objective_mean': '0.518', 'positive/pg_objective_std': '0.3124', 'positive/pg_objective_min': '0.2422', 'positive/pg_objective_max': '2.127', 'positive/pg_objective_range': '1.885', 'positive/ref_logps_mean': '-0.79', 'positive/ref_logps_std': '0.1336', 'positive/ref_logps_min': '-1.229', 'positive/ref_logps_max': '-0.4795', 'positive/ref_logps_range': '0.7497', 'min_log_prob_restriction': '-1.926', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 93866, 'epoch': '0.5788'}
+
+[1A 58%|█████▊    | 90/156 [20:14<13:55, 12.65s/it]
+[1A 58%|█████▊    | 91/156 [20:27<13:36, 12.56s/it]
+[1A 59%|█████▉    | 92/156 [20:41<13:49, 12.96s/it]
+[1A 60%|█████▉    | 93/156 [20:53<13:30, 12.86s/it]
+[1A 60%|██████    | 94/156 [21:07<13:27, 13.02s/it]
+[1A 61%|██████    | 95/156 [21:21<13:37, 13.40s/it]
+[1A                                                
+[1A{'loss': '-0.02168', 'grad_norm': '0.1992', 'learning_rate': '7.655e-06', 'negative/kl_mean': '0.03858', 'negative/kl_std': '0.05429', 'negative/kl_min': '1.924e-06', 'negative/kl_max': '0.3081', 'negative/kl_range': '0.3081', 'negative/logps_mean': '-0.3601', 'negative/logps_std': '0.1242', 'negative/logps_min': '-0.668', 'negative/logps_max': '-0.1504', 'negative/logps_range': '0.5176', 'negative/logps_unclamped_mean': '-0.9866', 'negative/logps_unclamped_std': '0.201', 'negative/logps_unclamped_min': '-1.487', 'negative/logps_unclamped_max': '-0.5051', 'negative/logps_unclamped_range': '0.9814', 'negative/pg_objective_mean': '-0.7322', 'negative/pg_objective_std': '0.516', 'negative/pg_objective_min': '-2.143', 'negative/pg_objective_max': '-0.17', 'negative/pg_objective_range': '1.973', 'negative/ref_logps_mean': '-0.3155', 'negative/ref_logps_std': '0.1104', 'negative/ref_logps_min': '-0.671', 'negative/ref_logps_max': '-0.1476', 'negative/ref_logps_range': '0.5234', 'negative/ref_logps_unclamped_mean': '-0.919', 'negative/ref_logps_unclamped_std': '0.1784', 'negative/ref_logps_unclamped_min': '-1.427', 'negative/ref_logps_unclamped_max': '-0.5134', 'negative/ref_logps_unclamped_range': '0.9133', 'positive/kl_mean': '0.02021', 'positive/kl_std': '0.03601', 'positive/kl_min': '4.645e-05', 'positive/kl_max': '0.2725', 'positive/kl_range': '0.2725', 'positive/logps_mean': '-0.7866', 'positive/logps_std': '0.1406', 'positive/logps_min': '-1.328', 'positive/logps_max': '-0.4377', 'positive/logps_range': '0.8903', 'positive/pg_objective_mean': '0.5345', 'positive/pg_objective_std': '0.3353', 'positive/pg_objective_min': '0.1626', 'positive/pg_objective_max': '2.033', 'positive/pg_objective_range': '1.871', 'positive/ref_logps_mean': '-0.7805', 'positive/ref_logps_std': '0.1303', 'positive/ref_logps_min': '-1.303', 'positive/ref_logps_max': '-0.459', 'positive/ref_logps_range': '0.8444', 'min_log_prob_restriction': '-2.006', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 99078, 'epoch': '0.6109'}
+
+[1A 61%|██████    | 95/156 [21:21<13:37, 13.40s/it]
+[1A 62%|██████▏   | 96/156 [21:34<13:21, 13.36s/it]
+[1A 62%|██████▏   | 97/156 [21:48<13:16, 13.50s/it]
+[1A 63%|██████▎   | 98/156 [22:00<12:46, 13.22s/it]
+[1A 63%|██████▎   | 99/156 [22:14<12:32, 13.20s/it]
+[1A 64%|██████▍   | 100/156 [22:25<11:44, 12.59s/it]
+[1A                                                 
+[1A
+[1A{'loss': '-0.0833', 'grad_norm': '0.1602', 'learning_rate': '6.625e-06', 'negative/kl_mean': '0.04804', 'negative/kl_std': '0.07894', 'negative/kl_min': '4.952e-06', 'negative/kl_max': '0.4836', 'negative/kl_range': '0.4836', 'negative/logps_mean': '-0.3797', 'negative/logps_std': '0.1423', 'negative/logps_min': '-0.7634', 'negative/logps_max': '-0.1302', 'negative/logps_range': '0.6332', 'negative/logps_unclamped_mean': '-0.9814', 'negative/logps_unclamped_std': '0.2333', 'negative/logps_unclamped_min': '-1.581', 'negative/logps_unclamped_max': '-0.4978', 'negative/logps_unclamped_range': '1.083', 'negative/pg_objective_mean': '-0.682', 'negative/pg_objective_std': '0.4372', 'negative/pg_objective_min': '-2.167', 'negative/pg_objective_max': '-0.1344', 'negative/pg_objective_range': '2.033', 'negative/ref_logps_mean': '-0.3221', 'negative/ref_logps_std': '0.1213', 'negative/ref_logps_min': '-0.6741', 'negative/ref_logps_max': '-0.1257', 'negative/ref_logps_range': '0.5484', 'negative/ref_logps_unclamped_mean': '-0.9046', 'negative/ref_logps_unclamped_std': '0.2086', 'negative/ref_logps_unclamped_min': '-1.517', 'negative/ref_logps_unclamped_max': '-0.5198', 'negative/ref_logps_unclamped_range': '0.997', 'positive/kl_mean': '0.02681', 'positive/kl_std': '0.1049', 'positive/kl_min': '5.26e-05', 'positive/kl_max': '1.412', 'positive/kl_range': '1.412', 'positive/logps_mean': '-0.7832', 'positive/logps_std': '0.1499', 'positive/logps_min': '-1.569', 'positive/logps_max': '-0.408', 'positive/logps_range': '1.161', 'positive/pg_objective_mean': '0.5317', 'positive/pg_objective_std': '0.3143', 'positive/pg_objective_min': '0.02391', 'positive/pg_objective_max': '2.158', 'positive/pg_objective_range': '2.134', 'positive/ref_logps_mean': '-0.7748', 'positive/ref_logps_std': '0.1384', 'positive/ref_logps_min': '-1.452', 'positive/ref_logps_max': '-0.3992', 'positive/ref_logps_range': '1.053', 'min_log_prob_restriction': '-2.087', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 104291, 'epoch': '0.6431'}
+
+[1A 64%|██████▍   | 100/156 [22:25<11:44, 12.59s/it]12/09/2026 08:48:16 - INFO - halo.trainers.grpo.offline.group_sampler - MultiGroupSampler (rank 0): Created sequence of 528 indices from 66 groups
+[INFO|trainer.py:2957] 2026-12-09 08:48:16,376 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-09 08:48:16,377 >>   Num examples = 528
+[INFO|trainer.py:2962] 2026-12-09 08:48:16,377 >>   Batch size = 4
+
+
+[1A  0%|          | 0/132 [00:00<?, ?it/s][A
+
+[1A
+[1A  2%|▏         | 2/132 [00:00<00:08, 15.72it/s][A
+
+[1A  3%|▎         | 4/132 [00:00<00:13,  9.69it/s][A
+
+[1A
+[1A  5%|▍         | 6/132 [00:00<00:14,  8.99it/s][A
+
+[1A
+[1A  5%|▌         | 7/132 [00:00<00:14,  8.52it/s][A
+
+[1A
+[1A  6%|▌         | 8/132 [00:00<00:14,  8.34it/s][A
+
+[1A
+[1A  7%|▋         | 9/132 [00:01<00:14,  8.49it/s][A
+
+[1A
+[1A  8%|▊         | 10/132 [00:01<00:15,  7.92it/s][A
+
+[1A
+[1A  8%|▊         | 11/132 [00:01<00:16,  7.45it/s][A
+
+[1A
+[1A  9%|▉         | 12/132 [00:01<00:17,  7.05it/s][A
+
+[1A
+[1A 10%|▉         | 13/132 [00:01<00:16,  7.08it/s][A
+
+[1A
+[1A 11%|█         | 14/132 [00:01<00:16,  7.22it/s][A
+
+[1A
+[1A 11%|█▏        | 15/132 [00:01<00:15,  7.40it/s][A
+
+[1A
+[1A 12%|█▏        | 16/132 [00:01<00:15,  7.57it/s][A
+
+[1A
+[1A 13%|█▎        | 17/132 [00:02<00:15,  7.24it/s][A
+
+[1A
+[1A 14%|█▎        | 18/132 [00:02<00:16,  6.73it/s][A
+
+[1A
+[1A 14%|█▍        | 19/132 [00:02<00:16,  6.72it/s][A
+
+[1A
+[1A 15%|█▌        | 20/132 [00:02<00:17,  6.49it/s][A
+
+[1A
+[1A 16%|█▌        | 21/132 [00:02<00:20,  5.39it/s][A
+
+[1A
+[1A 17%|█▋        | 22/132 [00:03<00:22,  4.86it/s][A
+
+[1A
+[1A 17%|█▋        | 23/132 [00:03<00:24,  4.51it/s][A
+
+[1A
+[1A 18%|█▊        | 24/132 [00:03<00:26,  4.10it/s][A
+
+[1A
+[1A 19%|█▉        | 25/132 [00:03<00:24,  4.36it/s][A
+
+[1A
+[1A 20%|█▉        | 26/132 [00:04<00:20,  5.16it/s][A
+
+[1A
+[1A 20%|██        | 27/132 [00:04<00:18,  5.65it/s][A
+
+[1A
+[1A 21%|██        | 28/132 [00:04<00:20,  5.09it/s][A
+
+[1A
+[1A 22%|██▏       | 29/132 [00:04<00:20,  5.15it/s][A
+
+[1A 23%|██▎       | 30/132 [00:04<00:16,  6.02it/s][A
+
+[1A
+[1A 23%|██▎       | 31/132 [00:04<00:15,  6.71it/s][A
+
+[1A
+[1A 24%|██▍       | 32/132 [00:04<00:13,  7.28it/s][A
+
+[1A
+[1A 25%|██▌       | 33/132 [00:05<00:13,  7.57it/s][A
+
+[1A
+[1A 26%|██▌       | 34/132 [00:05<00:13,  7.49it/s][A
+
+[1A
+[1A 27%|██▋       | 35/132 [00:05<00:12,  7.57it/s][A
+
+[1A
+[1A 27%|██▋       | 36/132 [00:05<00:11,  8.06it/s][A
+
+[1A
+[1A 28%|██▊       | 37/132 [00:05<00:12,  7.43it/s][A
+
+[1A
+[1A 29%|██▉       | 38/132 [00:05<00:14,  6.29it/s][A
+
+[1A
+[1A 30%|██▉       | 39/132 [00:05<00:14,  6.21it/s][A
+
+[1A
+[1A 30%|███       | 40/132 [00:06<00:13,  6.79it/s][A
+
+[1A
+[1A 31%|███       | 41/132 [00:06<00:12,  7.29it/s][A
+
+[1A
+[1A 32%|███▏      | 42/132 [00:06<00:11,  7.67it/s][A
+
+[1A
+[1A 33%|███▎      | 43/132 [00:06<00:12,  7.28it/s][A
+
+[1A
+[1A 33%|███▎      | 44/132 [00:06<00:13,  6.45it/s][A
+
+[1A
+[1A 34%|███▍      | 45/132 [00:06<00:14,  5.97it/s][A
+
+[1A
+[1A 35%|███▍      | 46/132 [00:07<00:15,  5.69it/s][A
+
+[1A
+[1A 36%|███▌      | 47/132 [00:07<00:16,  5.23it/s][A
+
+[1A
+[1A 36%|███▋      | 48/132 [00:07<00:17,  4.80it/s][A
+
+[1A 37%|███▋      | 49/132 [00:07<00:18,  4.43it/s][A
+
+[1A
+[1A 38%|███▊      | 50/132 [00:08<00:20,  4.05it/s][A
+
+[1A
+[1A 39%|███▊      | 51/132 [00:08<00:20,  3.95it/s][A
+
+[1A
+[1A 39%|███▉      | 52/132 [00:08<00:20,  3.99it/s][A
+
+[1A
+[1A 40%|████      | 53/132 [00:08<00:18,  4.23it/s][A
+
+[1A
+[1A 41%|████      | 54/132 [00:09<00:18,  4.18it/s][A
+
+[1A
+[1A 42%|████▏     | 55/132 [00:09<00:17,  4.29it/s][A
+
+[1A
+[1A 42%|████▏     | 56/132 [00:09<00:16,  4.72it/s][A
+
+[1A
+[1A 43%|████▎     | 57/132 [00:09<00:14,  5.22it/s][A
+
+[1A
+[1A 44%|████▍     | 58/132 [00:09<00:12,  5.89it/s][A
+
+[1A
+[1A 45%|████▍     | 59/132 [00:09<00:12,  5.76it/s][A
+
+[1A
+[1A 45%|████▌     | 60/132 [00:10<00:14,  5.12it/s][A
+
+[1A
+[1A 46%|████▌     | 61/132 [00:10<00:16,  4.27it/s][A
+
+[1A
+[1A 47%|████▋     | 62/132 [00:10<00:19,  3.52it/s][A
+
+[1A
+[1A 48%|████▊     | 63/132 [00:11<00:19,  3.50it/s][A
+
+[1A
+[1A 48%|████▊     | 64/132 [00:11<00:17,  3.88it/s][A
+
+[1A
+[1A 49%|████▉     | 65/132 [00:11<00:15,  4.35it/s][A
+
+[1A
+[1A 50%|█████     | 66/132 [00:11<00:13,  4.84it/s][A
+
+[1A
+[1A 51%|█████     | 67/132 [00:11<00:12,  5.38it/s][A
+
+[1A 52%|█████▏    | 68/132 [00:11<00:10,  6.15it/s][A
+
+[1A
+[1A 52%|█████▏    | 69/132 [00:11<00:09,  6.83it/s][A
+
+[1A
+[1A 53%|█████▎    | 70/132 [00:12<00:08,  7.44it/s][A
+
+[1A
+[1A 54%|█████▍    | 71/132 [00:12<00:08,  7.07it/s][A
+
+[1A
+[1A 55%|█████▍    | 72/132 [00:12<00:11,  5.31it/s][A
+
+[1A
+[1A 55%|█████▌    | 73/132 [00:12<00:11,  4.95it/s][A
+
+[1A
+[1A 56%|█████▌    | 74/132 [00:12<00:09,  5.81it/s][A
+
+[1A
+[1A 57%|█████▋    | 75/132 [00:13<00:09,  6.01it/s][A
+
+[1A
+[1A 58%|█████▊    | 76/132 [00:13<00:09,  5.66it/s][A
+
+[1A 58%|█████▊    | 77/132 [00:13<00:09,  5.59it/s][A
+
+[1A
+[1A 59%|█████▉    | 78/132 [00:13<00:10,  5.07it/s][A
+
+[1A
+[1A 60%|█████▉    | 79/132 [00:13<00:11,  4.56it/s][A
+
+[1A
+[1A 61%|██████    | 80/132 [00:14<00:11,  4.40it/s][A
+
+[1A
+[1A 61%|██████▏   | 81/132 [00:14<00:11,  4.35it/s][A
+
+[1A
+[1A 62%|██████▏   | 82/132 [00:14<00:11,  4.31it/s][A
+
+[1A
+[1A 63%|██████▎   | 83/132 [00:14<00:10,  4.58it/s][A
+
+[1A
+[1A 64%|██████▎   | 84/132 [00:15<00:10,  4.77it/s][A
+
+[1A
+[1A 64%|██████▍   | 85/132 [00:15<00:09,  4.98it/s][A
+
+[1A
+[1A 65%|██████▌   | 86/132 [00:15<00:08,  5.31it/s][A
+
+[1A
+[1A 66%|██████▌   | 87/132 [00:15<00:07,  5.82it/s][A
+
+[1A
+[1A 67%|██████▋   | 88/132 [00:15<00:06,  6.45it/s][A
+
+[1A
+[1A 67%|██████▋   | 89/132 [00:15<00:07,  5.97it/s][A
+
+[1A
+[1A 68%|██████▊   | 90/132 [00:15<00:07,  5.58it/s][A
+
+[1A
+[1A 69%|██████▉   | 91/132 [00:16<00:06,  6.01it/s][A
+
+[1A
+[1A 70%|██████▉   | 92/132 [00:16<00:05,  6.74it/s][A
+
+[1A
+[1A 70%|███████   | 93/132 [00:16<00:05,  7.21it/s][A
+
+[1A
+[1A 71%|███████   | 94/132 [00:16<00:05,  6.58it/s][A
+
+[1A
+[1A 72%|███████▏  | 95/132 [00:16<00:06,  5.67it/s][A
+
+[1A
+[1A 73%|███████▎  | 96/132 [00:17<00:07,  5.04it/s][A
+
+[1A 73%|███████▎  | 97/132 [00:17<00:06,  5.23it/s][A
+
+[1A
+[1A 74%|███████▍  | 98/132 [00:17<00:05,  6.05it/s][A
+
+[1A
+[1A 75%|███████▌  | 99/132 [00:17<00:07,  4.47it/s][A
+
+[1A
+[1A 76%|███████▌  | 100/132 [00:18<00:10,  3.02it/s][A
+
+[1A 77%|███████▋  | 101/132 [00:18<00:10,  2.89it/s][A
+
+[1A
+[1A 77%|███████▋  | 102/132 [00:18<00:08,  3.43it/s][A
+
+[1A
+[1A 78%|███████▊  | 103/132 [00:18<00:07,  4.12it/s][A
+
+[1A
+[1A 79%|███████▉  | 104/132 [00:19<00:05,  4.92it/s][A
+
+[1A
+[1A 80%|███████▉  | 105/132 [00:19<00:04,  5.71it/s][A
+
+[1A
+[1A 80%|████████  | 106/132 [00:19<00:04,  6.41it/s][A
+
+[1A
+[1A 81%|████████  | 107/132 [00:19<00:03,  6.97it/s][A
+
+[1A
+[1A 82%|████████▏ | 108/132 [00:19<00:03,  7.22it/s][A
+
+[1A
+[1A 83%|████████▎ | 109/132 [00:19<00:03,  7.43it/s][A
+
+[1A
+[1A 83%|████████▎ | 110/132 [00:19<00:02,  7.76it/s][A
+
+[1A 84%|████████▍ | 111/132 [00:19<00:02,  8.04it/s][A
+
+[1A
+[1A 85%|████████▍ | 112/132 [00:19<00:02,  8.03it/s][A
+
+[1A
+[1A 86%|████████▌ | 113/132 [00:20<00:02,  6.89it/s][A
+
+[1A
+[1A 86%|████████▋ | 114/132 [00:20<00:03,  5.65it/s][A
+
+[1A
+[1A 87%|████████▋ | 115/132 [00:20<00:03,  5.45it/s][A
+
+[1A
+[1A 88%|████████▊ | 116/132 [00:20<00:03,  5.12it/s][A
+
+[1A
+[1A 89%|████████▊ | 117/132 [00:21<00:03,  4.59it/s][A
+
+[1A
+[1A 89%|████████▉ | 118/132 [00:21<00:03,  4.21it/s][A
+
+[1A
+[1A 90%|█████████ | 119/132 [00:21<00:03,  4.31it/s][A
+
+[1A
+[1A 91%|█████████ | 120/132 [00:21<00:02,  4.66it/s][A
+
+[1A
+[1A 92%|█████████▏| 121/132 [00:21<00:02,  4.74it/s][A
+
+[1A
+[1A 92%|█████████▏| 122/132 [00:22<00:02,  4.74it/s][A
+
+[1A
+[1A 93%|█████████▎| 123/132 [00:22<00:01,  4.92it/s][A
+
+[1A
+[1A 94%|█████████▍| 124/132 [00:22<00:01,  5.50it/s][A
+
+[1A
+[1A 95%|█████████▍| 125/132 [00:22<00:01,  6.16it/s][A
+
+[1A
+[1A 95%|█████████▌| 126/132 [00:22<00:00,  6.78it/s][A
+
+[1A
+[1A 96%|█████████▌| 127/132 [00:22<00:00,  7.24it/s][A
+
+[1A
+[1A 97%|█████████▋| 128/132 [00:22<00:00,  7.37it/s][A
+
+[1A
+[1A 98%|█████████▊| 129/132 [00:23<00:00,  7.15it/s][A
+
+[1A
+[1A 98%|█████████▊| 130/132 [00:23<00:00,  6.60it/s][A
+
+[1A
+[1A 99%|█████████▉| 131/132 [00:23<00:00,  6.21it/s][A
+
+[1A
+[1A100%|██████████| 132/132 [00:23<00:00,  5.15it/s][A                                                 
+[1A
+
+[1A                                                 
+[1A
+[1A[A{'eval_loss': '-0.01601', 'eval_model_preparation_time': '0.0132', 'eval_runtime': '24.05', 'eval_samples_per_second': '21.96', 'eval_steps_per_second': '5.489', 'eval_negative/kl_mean': '0.02606', 'eval_negative/kl_std': '0.0345', 'eval_negative/kl_min': '1.144e-05', 'eval_negative/kl_max': '0.1875', 'eval_negative/kl_range': '0.1875', 'eval_negative/logps_mean': '-0.3526', 'eval_negative/logps_std': '0.1262', 'eval_negative/logps_min': '-0.7036', 'eval_negative/logps_max': '-0.1376', 'eval_negative/logps_range': '0.566', 'eval_negative/logps_unclamped_mean': '-0.9477', 'eval_negative/logps_unclamped_std': '0.209', 'eval_negative/logps_unclamped_min': '-1.652', 'eval_negative/logps_unclamped_max': '-0.5097', 'eval_negative/logps_unclamped_range': '1.142', 'eval_negative/pg_objective_mean': '-0.8227', 'eval_negative/pg_objective_std': '0.5348', 'eval_negative/pg_objective_min': '-2.18', 'eval_negative/pg_objective_max': '-0.1838', 'eval_negative/pg_objective_range': '1.996', 'eval_negative/ref_logps_mean': '-0.3202', 'eval_negative/ref_logps_std': '0.1118', 'eval_negative/ref_logps_min': '-0.7414', 'eval_negative/ref_logps_max': '-0.1653', 'eval_negative/ref_logps_range': '0.5762', 'eval_negative/ref_logps_unclamped_mean': '-0.9019', 'eval_negative/ref_logps_unclamped_std': '0.1908', 'eval_negative/ref_logps_unclamped_min': '-1.61', 'eval_negative/ref_logps_unclamped_max': '-0.4888', 'eval_negative/ref_logps_unclamped_range': '1.121', 'eval_positive/kl_mean': '0.02058', 'eval_positive/kl_std': '0.04543', 'eval_positive/kl_min': '0.0002976', 'eval_positive/kl_max': '0.4262', 'eval_positive/kl_range': '0.4259', 'eval_positive/logps_mean': '-0.7855', 'eval_positive/logps_std': '0.1375', 'eval_positive/logps_min': '-1.235', 'eval_positive/logps_max': '-0.4759', 'eval_positive/logps_range': '0.7595', 'eval_positive/pg_objective_mean': '0.5256', 'eval_positive/pg_objective_std': '0.322', 'eval_positive/pg_objective_min': '0.1737', 'eval_positive/pg_objective_max': '2.086', 'eval_positive/pg_objective_range': '1.912', 'eval_positive/ref_logps_mean': '-0.778', 'eval_positive/ref_logps_std': '0.1305', 'eval_positive/ref_logps_min': '-1.212', 'eval_positive/ref_logps_max': '-0.5055', 'eval_positive/ref_logps_range': '0.7062', 'eval_min_log_prob_restriction': '-2.087', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 104291, 'epoch': '0.6431'}
+ 64%|██████▍   | 100/156 [22:49<11:44, 12.59s/it]
+
+[1A100%|██████████| 132/132 [00:24<00:00,  5.15it/s][A
+
+
+[1A
+[1AGenerating examples:   0%|          | 0/50 [00:00<?, ?it/s][A[A
+
+
+[1A
+[1AGenerating examples:   2%|▏         | 1/50 [00:00<00:26,  1.87it/s][A[A
+
+
+[1A
+[1AGenerating examples:   4%|▍         | 2/50 [00:00<00:23,  2.08it/s][A[A
+
+
+[1A
+[1AGenerating examples:   6%|▌         | 3/50 [00:01<00:22,  2.05it/s][A[A
+
+
+[1A
+[1AGenerating examples:   8%|▊         | 4/50 [00:02<00:25,  1.80it/s][A[A
+
+
+[1A
+[1AGenerating examples:  10%|█         | 5/50 [00:02<00:23,  1.88it/s][A[A
+
+
+[1A
+[1AGenerating examples:  12%|█▏        | 6/50 [00:03<00:22,  1.93it/s][A[A
+
+
+[1A
+[1AGenerating examples:  14%|█▍        | 7/50 [00:03<00:26,  1.61it/s][A[A
+
+
+[1AGenerating examples:  16%|█▌        | 8/50 [00:04<00:24,  1.73it/s][A[A
+
+
+[1A
+[1AGenerating examples:  18%|█▊        | 9/50 [00:04<00:21,  1.91it/s][A[A
+
+
+[1A
+[1AGenerating examples:  20%|██        | 10/50 [00:05<00:20,  1.94it/s][A[A
+
+
+[1A
+[1AGenerating examples:  22%|██▏       | 11/50 [00:05<00:19,  1.96it/s][A[A
+
+
+[1A
+[1AGenerating examples:  24%|██▍       | 12/50 [00:06<00:19,  1.96it/s][A[A
+
+
+[1A
+[1AGenerating examples:  26%|██▌       | 13/50 [00:07<00:20,  1.77it/s][A[A
+
+
+[1A
+[1AGenerating examples:  28%|██▊       | 14/50 [00:07<00:21,  1.70it/s][A[A
+
+
+[1A
+[1AGenerating examples:  30%|███       | 15/50 [00:08<00:18,  1.85it/s][A[A
+
+
+[1A
+[1AGenerating examples:  32%|███▏      | 16/50 [00:08<00:20,  1.64it/s][A[A
+
+
+[1A
+[1AGenerating examples:  34%|███▍      | 17/50 [00:09<00:17,  1.84it/s][A[A
+
+
+[1A
+[1AGenerating examples:  36%|███▌      | 18/50 [00:09<00:18,  1.77it/s][A[A
+
+
+[1A
+[1AGenerating examples:  38%|███▊      | 19/50 [00:10<00:18,  1.71it/s][A[A
+
+
+[1A
+[1AGenerating examples:  40%|████      | 20/50 [00:11<00:18,  1.64it/s][A[A
+
+
+[1A
+[1AGenerating examples:  42%|████▏     | 21/50 [00:11<00:16,  1.76it/s][A[A
+
+
+[1A
+[1AGenerating examples:  44%|████▍     | 22/50 [00:12<00:15,  1.85it/s][A[A
+
+
+[1A
+[1AGenerating examples:  46%|████▌     | 23/50 [00:12<00:13,  1.97it/s][A[A
+
+
+[1A
+[1AGenerating examples:  48%|████▊     | 24/50 [00:12<00:12,  2.06it/s][A[A
+
+
+[1A
+[1AGenerating examples:  50%|█████     | 25/50 [00:13<00:12,  2.06it/s][A[A
+
+
+[1A
+[1AGenerating examples:  52%|█████▏    | 26/50 [00:14<00:15,  1.58it/s][A[A
+
+
+[1A
+[1AGenerating examples:  54%|█████▍    | 27/50 [00:14<00:13,  1.70it/s][A[A
+
+
+[1A
+[1AGenerating examples:  56%|█████▌    | 28/50 [00:15<00:11,  1.85it/s][A[A
+
+
+[1A
+[1AGenerating examples:  58%|█████▊    | 29/50 [00:16<00:12,  1.74it/s][A[A
+
+
+[1A
+[1AGenerating examples:  60%|██████    | 30/50 [00:16<00:10,  1.91it/s][A[A
+
+
+[1A
+[1AGenerating examples:  62%|██████▏   | 31/50 [00:16<00:09,  2.00it/s][A[A
+
+
+[1A
+[1AGenerating examples:  64%|██████▍   | 32/50 [00:17<00:08,  2.01it/s][A[A
+
+
+[1A
+[1AGenerating examples:  66%|██████▌   | 33/50 [00:17<00:08,  2.01it/s][A[A
+
+
+[1A
+[1AGenerating examples:  68%|██████▊   | 34/50 [00:18<00:07,  2.07it/s][A[A
+
+
+[1A
+[1AGenerating examples:  70%|███████   | 35/50 [00:19<00:08,  1.75it/s][A[A
+
+
+[1A
+[1AGenerating examples:  72%|███████▏  | 36/50 [00:19<00:07,  1.88it/s][A[A
+
+
+[1A
+[1AGenerating examples:  74%|███████▍  | 37/50 [00:20<00:08,  1.61it/s][A[A
+
+
+[1A
+[1AGenerating examples:  76%|███████▌  | 38/50 [00:20<00:06,  1.72it/s][A[A
+
+
+[1A
+[1AGenerating examples:  78%|███████▊  | 39/50 [00:21<00:05,  1.86it/s][A[A
+
+
+[1A
+[1AGenerating examples:  80%|████████  | 40/50 [00:21<00:05,  1.92it/s][A[A
+
+
+[1A
+[1AGenerating examples:  82%|████████▏ | 41/50 [00:22<00:04,  2.03it/s][A[A
+
+
+[1AGenerating examples:  84%|████████▍ | 42/50 [00:22<00:03,  2.05it/s][A[A
+
+
+[1A
+[1AGenerating examples:  86%|████████▌ | 43/50 [00:23<00:03,  1.87it/s][A[A
+
+
+[1A
+[1AGenerating examples:  88%|████████▊ | 44/50 [00:23<00:03,  1.99it/s][A[A
+
+
+[1A
+[1AGenerating examples:  90%|█████████ | 45/50 [00:24<00:02,  2.02it/s][A[A
+
+
+[1A
+[1AGenerating examples:  92%|█████████▏| 46/50 [00:24<00:01,  2.04it/s][A[A
+
+
+[1A
+[1AGenerating examples:  94%|█████████▍| 47/50 [00:25<00:01,  1.86it/s][A[A
+
+
+[1A
+[1AGenerating examples:  96%|█████████▌| 48/50 [00:25<00:01,  1.76it/s][A[A
+
+
+[1A
+[1AGenerating examples:  98%|█████████▊| 49/50 [00:26<00:00,  1.84it/s][A[A
+
+
+[1A
+[1AGenerating examples: 100%|██████████| 50/50 [00:26<00:00,  1.96it/s][A[A
+[1AGenerating examples: 100%|██████████| 50/50 [00:26<00:00,  1.86it/s]
+12/09/2026 08:49:07 - INFO - halo.callbacks.generate_examples - 
+Prompt                                                                                                                                                             Completion
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------
+... episode of "The Simpsons"' which number season, and is the first episode to have the music composed by Alf Clausen, an American film and television composer?  <think>
+Numbers:<|im_end|>
+<|im_start|>assistant                                                                                                                                              </think>
+
+                                                                                                                                                                   0, 30, 36<|im_end|>
+...- 98 Detroit Red Wings) and the first team to do so since the introduction of the salary cap.                                                                   <think>
+
+Question: In which league was the sports team of Stanley Blair?                                                                                                    </think>
+Numbers:<|im_end|>
+<|im_start|>assistant                                                                                                                                              21, 30<|im_end|>
+... cover of the Icona Pop song "I Love It" with modified lyrics.                                                                                                  <think>
+
+Question: Macy Gray covered a 1975 Aerosmith song, what artist covered this same song in 1986?                                                                     </think>
+Numbers:<|im_end|>
+<|im_start|>assistant                                                                                                                                              5, 20<|im_end|>
+
+
+[1A
+[1A                                                 [A[INFO|tokenization_utils_base.py:3417] 2026-12-09 08:49:07,980 >> chat template saved in /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-100/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-09 08:49:07,981 >> tokenizer config file saved in /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-100/tokenizer_config.json
+[INFO|configuration_utils.py:1035] 2026-12-09 08:49:08,212 >> loading configuration file /mnt/halo/merged/v5-checkpoint-1336/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 08:49:08,213 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 6144,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/09/2026 08:49:08 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-100
+12/09/2026 08:49:08 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /__modal/volumes/vo-nsR7SMlihoODMHrPcVc5A5/checkpoints/rl2-v5/checkpoint-100
+
+[1A 65%|██████▍   | 101/156 [23:29<25:51, 28.21s/it]
+[1A 65%|██████▌   | 102/156 [23:44<21:43, 24.14s/it]
+[1A 66%|██████▌   | 103/156 [23:57<18:26, 20.87s/it]
+[1A 67%|██████▋   | 104/156 [24:10<15:53, 18.33s/it]
+[1A 67%|██████▋   | 105/156 [24:23<14:21, 16.89s/it]
+[1A                                                 
+[1A
+[1A{'loss': '-0.01896', 'grad_norm': '0.2354', 'learning_rate': '5.633e-06', 'negative/kl_mean': '0.03889', 'negative/kl_std': '0.05759', 'negative/kl_min': '7.715e-06', 'negative/kl_max': '0.3096', 'negative/kl_range': '0.3095', 'negative/logps_mean': '-0.3749', 'negative/logps_std': '0.12', 'negative/logps_min': '-0.7021', 'negative/logps_max': '-0.1623', 'negative/logps_range': '0.5397', 'negative/logps_unclamped_mean': '-0.958', 'negative/logps_unclamped_std': '0.1901', 'negative/logps_unclamped_min': '-1.47', 'negative/logps_unclamped_max': '-0.573', 'negative/logps_unclamped_range': '0.8973', 'negative/pg_objective_mean': '-0.8104', 'negative/pg_objective_std': '0.522', 'negative/pg_objective_min': '-2.162', 'negative/pg_objective_max': '-0.1465', 'negative/pg_objective_range': '2.016', 'negative/ref_logps_mean': '-0.3322', 'negative/ref_logps_std': '0.111', 'negative/ref_logps_min': '-0.6313', 'negative/ref_logps_max': '-0.167', 'negative/ref_logps_range': '0.4644', 'negative/ref_logps_unclamped_mean': '-0.903', 'negative/ref_logps_unclamped_std': '0.1686', 'negative/ref_logps_unclamped_min': '-1.446', 'negative/ref_logps_unclamped_max': '-0.5852', 'negative/ref_logps_unclamped_range': '0.8605', 'positive/kl_mean': '0.03017', 'positive/kl_std': '0.1405', 'positive/kl_min': '5.763e-05', 'positive/kl_max': '1.914', 'positive/kl_range': '1.914', 'positive/logps_mean': '-0.779', 'positive/logps_std': '0.1593', 'positive/logps_min': '-1.539', 'positive/logps_max': '-0.4544', 'positive/logps_range': '1.085', 'positive/pg_objective_mean': '0.5322', 'positive/pg_objective_std': '0.3217', 'positive/pg_objective_min': '0.2194', 'positive/pg_objective_max': '1.925', 'positive/pg_objective_range': '1.706', 'positive/ref_logps_mean': '-0.7733', 'positive/ref_logps_std': '0.1437', 'positive/ref_logps_min': '-1.408', 'positive/ref_logps_max': '-0.4863', 'positive/ref_logps_range': '0.9216', 'min_log_prob_restriction': '-2.167', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 109646, 'epoch': '0.6752'}
+
+[1A 67%|██████▋   | 105/156 [24:23<14:21, 16.89s/it]
+[1A 68%|██████▊   | 106/156 [24:36<12:59, 15.59s/it]
+[1A 69%|██████▊   | 107/156 [24:49<12:04, 14.78s/it]
+[1A 69%|██████▉   | 108/156 [25:00<11:02, 13.80s/it]
+[1A 70%|██████▉   | 109/156 [25:14<10:44, 13.72s/it]
+[1A 71%|███████   | 110/156 [25:27<10:26, 13.61s/it]
+[1A                                                 
+[1A
+[1A{'loss': '0.005181', 'grad_norm': '0.1777', 'learning_rate': '4.693e-06', 'negative/kl_mean': '0.04658', 'negative/kl_std': '0.08807', 'negative/kl_min': '1.219e-05', 'negative/kl_max': '0.5946', 'negative/kl_range': '0.5946', 'negative/logps_mean': '-0.381', 'negative/logps_std': '0.1317', 'negative/logps_min': '-0.7863', 'negative/logps_max': '-0.1692', 'negative/logps_range': '0.6171', 'negative/logps_unclamped_mean': '-0.9788', 'negative/logps_unclamped_std': '0.1993', 'negative/logps_unclamped_min': '-1.528', 'negative/logps_unclamped_max': '-0.5694', 'negative/logps_unclamped_range': '0.9585', 'negative/pg_objective_mean': '-0.7895', 'negative/pg_objective_std': '0.5091', 'negative/pg_objective_min': '-2.196', 'negative/pg_objective_max': '-0.02719', 'negative/pg_objective_range': '2.169', 'negative/ref_logps_mean': '-0.3351', 'negative/ref_logps_std': '0.1136', 'negative/ref_logps_min': '-0.7449', 'negative/ref_logps_max': '-0.181', 'negative/ref_logps_range': '0.5639', 'negative/ref_logps_unclamped_mean': '-0.9082', 'negative/ref_logps_unclamped_std': '0.1671', 'negative/ref_logps_unclamped_min': '-1.445', 'negative/ref_logps_unclamped_max': '-0.5754', 'negative/ref_logps_unclamped_range': '0.8699', 'positive/kl_mean': '0.02409', 'positive/kl_std': '0.04975', 'positive/kl_min': '0.0001059', 'positive/kl_max': '0.3546', 'positive/kl_range': '0.3545', 'positive/logps_mean': '-0.7739', 'positive/logps_std': '0.1324', 'positive/logps_min': '-1.299', 'positive/logps_max': '-0.402', 'positive/logps_range': '0.8971', 'positive/pg_objective_mean': '0.5163', 'positive/pg_objective_std': '0.3282', 'positive/pg_objective_min': '0.2255', 'positive/pg_objective_max': '2.08', 'positive/pg_objective_range': '1.855', 'positive/ref_logps_mean': '-0.7703', 'positive/ref_logps_std': '0.1198', 'positive/ref_logps_min': '-1.141', 'positive/ref_logps_max': '-0.3942', 'positive/ref_logps_range': '0.7473', 'min_log_prob_restriction': '-2.247', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 114829, 'epoch': '0.7074'}
+
+[1A 71%|███████   | 110/156 [25:27<10:26, 13.61s/it]
+[1A 71%|███████   | 111/156 [25:41<10:10, 13.57s/it]
+[1A 72%|███████▏  | 112/156 [25:54<10:01, 13.66s/it]
+[1A 72%|███████▏  | 113/156 [26:07<09:33, 13.35s/it]
+[1A 73%|███████▎  | 114/156 [26:21<09:26, 13.49s/it]
+[1A 74%|███████▎  | 115/156 [26:35<09:17, 13.61s/it]
+[1A                                                 
+[1A{'loss': '-0.08084', 'grad_norm': '0.1992', 'learning_rate': '3.813e-06', 'negative/kl_mean': '0.04236', 'negative/kl_std': '0.06215', 'negative/kl_min': '2.385e-05', 'negative/kl_max': '0.3187', 'negative/kl_range': '0.3187', 'negative/logps_mean': '-0.4068', 'negative/logps_std': '0.1155', 'negative/logps_min': '-0.6866', 'negative/logps_max': '-0.1655', 'negative/logps_range': '0.5211', 'negative/logps_unclamped_mean': '-0.9927', 'negative/logps_unclamped_std': '0.2002', 'negative/logps_unclamped_min': '-1.544', 'negative/logps_unclamped_max': '-0.5674', 'negative/logps_unclamped_range': '0.9766', 'negative/pg_objective_mean': '-0.7394', 'negative/pg_objective_std': '0.4853', 'negative/pg_objective_min': '-2.112', 'negative/pg_objective_max': '-0.005345', 'negative/pg_objective_range': '2.106', 'negative/ref_logps_mean': '-0.3536', 'negative/ref_logps_std': '0.1071', 'negative/ref_logps_min': '-0.6656', 'negative/ref_logps_max': '-0.161', 'negative/ref_logps_range': '0.5046', 'negative/ref_logps_unclamped_mean': '-0.9151', 'negative/ref_logps_unclamped_std': '0.1643', 'negative/ref_logps_unclamped_min': '-1.476', 'negative/ref_logps_unclamped_max': '-0.5527', 'negative/ref_logps_unclamped_range': '0.9229', 'positive/kl_mean': '0.0229', 'positive/kl_std': '0.04914', 'positive/kl_min': '7.794e-05', 'positive/kl_max': '0.3638', 'positive/kl_range': '0.3637', 'positive/logps_mean': '-0.7742', 'positive/logps_std': '0.1484', 'positive/logps_min': '-1.453', 'positive/logps_max': '-0.3286', 'positive/logps_range': '1.124', 'positive/pg_objective_mean': '0.5053', 'positive/pg_objective_std': '0.2888', 'positive/pg_objective_min': '0.1314', 'positive/pg_objective_max': '1.951', 'positive/pg_objective_range': '1.82', 'positive/ref_logps_mean': '-0.7652', 'positive/ref_logps_std': '0.131', 'positive/ref_logps_min': '-1.37', 'positive/ref_logps_max': '-0.3032', 'positive/ref_logps_range': '1.067', 'min_log_prob_restriction': '-2.327', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 120180, 'epoch': '0.7395'}
+
+[1A 74%|███████▎  | 115/156 [26:35<09:17, 13.61s/it]
+[1A 74%|███████▍  | 116/156 [26:48<08:59, 13.49s/it]
+[1A 75%|███████▌  | 117/156 [27:02<08:50, 13.60s/it]
+[1A 76%|███████▌  | 118/156 [27:15<08:26, 13.33s/it]
+[1A 76%|███████▋  | 119/156 [27:26<07:55, 12.85s/it]
+[1A 77%|███████▋  | 120/156 [27:38<07:32, 12.57s/it]
+[1A                                                 
+[1A
+[1A{'loss': '-0.05418', 'grad_norm': '0.2148', 'learning_rate': '3.005e-06', 'negative/kl_mean': '0.04953', 'negative/kl_std': '0.07234', 'negative/kl_min': '1.16e-05', 'negative/kl_max': '0.3321', 'negative/kl_range': '0.332', 'negative/logps_mean': '-0.3836', 'negative/logps_std': '0.1374', 'negative/logps_min': '-0.9678', 'negative/logps_max': '-0.1162', 'negative/logps_range': '0.8516', 'negative/logps_unclamped_mean': '-0.9442', 'negative/logps_unclamped_std': '0.2492', 'negative/logps_unclamped_min': '-2.634', 'negative/logps_unclamped_max': '-0.496', 'negative/logps_unclamped_range': '2.138', 'negative/pg_objective_mean': '-0.7622', 'negative/pg_objective_std': '0.5005', 'negative/pg_objective_min': '-2.179', 'negative/pg_objective_max': '-0.2201', 'negative/pg_objective_range': '1.959', 'negative/ref_logps_mean': '-0.3349', 'negative/ref_logps_std': '0.1246', 'negative/ref_logps_min': '-0.9634', 'negative/ref_logps_max': '-0.117', 'negative/ref_logps_range': '0.8464', 'negative/ref_logps_unclamped_mean': '-0.8775', 'negative/ref_logps_unclamped_std': '0.2374', 'negative/ref_logps_unclamped_min': '-2.694', 'negative/ref_logps_unclamped_max': '-0.5065', 'negative/ref_logps_unclamped_range': '2.187', 'positive/kl_mean': '0.02277', 'positive/kl_std': '0.03969', 'positive/kl_min': '0.0001576', 'positive/kl_max': '0.2937', 'positive/kl_range': '0.2935', 'positive/logps_mean': '-0.7893', 'positive/logps_std': '0.1766', 'positive/logps_min': '-1.469', 'positive/logps_max': '-0.4342', 'positive/logps_range': '1.035', 'positive/pg_objective_mean': '0.5757', 'positive/pg_objective_std': '0.3894', 'positive/pg_objective_min': '0.03067', 'positive/pg_objective_max': '1.993', 'positive/pg_objective_range': '1.962', 'positive/ref_logps_mean': '-0.788', 'positive/ref_logps_std': '0.1642', 'positive/ref_logps_min': '-1.402', 'positive/ref_logps_max': '-0.4466', 'positive/ref_logps_range': '0.9553', 'min_log_prob_restriction': '-2.407', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 125489, 'epoch': '0.7717'}
+
+[1A 77%|███████▋  | 120/156 [27:38<07:32, 12.57s/it]
+[1A 78%|███████▊  | 121/156 [27:51<07:21, 12.61s/it]
+[1A 78%|███████▊  | 122/156 [28:03<06:59, 12.33s/it]
+[1A 79%|███████▉  | 123/156 [28:15<06:45, 12.28s/it]
+[1A 79%|███████▉  | 124/156 [28:27<06:31, 12.23s/it]
+[1A 80%|████████  | 125/156 [28:40<06:23, 12.38s/it]
+[1A                                                 
+[1A
+[1A{'loss': '0.05191', 'grad_norm': '0.1758', 'learning_rate': '2.278e-06', 'negative/kl_mean': '0.07482', 'negative/kl_std': '0.1262', 'negative/kl_min': '2.195e-05', 'negative/kl_max': '0.7714', 'negative/kl_range': '0.7714', 'negative/logps_mean': '-0.4131', 'negative/logps_std': '0.1429', 'negative/logps_min': '-0.7854', 'negative/logps_max': '-0.1238', 'negative/logps_range': '0.6616', 'negative/logps_unclamped_mean': '-0.9758', 'negative/logps_unclamped_std': '0.2211', 'negative/logps_unclamped_min': '-1.534', 'negative/logps_unclamped_max': '-0.4727', 'negative/logps_unclamped_range': '1.062', 'negative/pg_objective_mean': '-0.7498', 'negative/pg_objective_std': '0.5197', 'negative/pg_objective_min': '-2.063', 'negative/pg_objective_max': '-0.129', 'negative/pg_objective_range': '1.934', 'negative/ref_logps_mean': '-0.3491', 'negative/ref_logps_std': '0.1159', 'negative/ref_logps_min': '-0.6695', 'negative/ref_logps_max': '-0.1274', 'negative/ref_logps_range': '0.5421', 'negative/ref_logps_unclamped_mean': '-0.8891', 'negative/ref_logps_unclamped_std': '0.1783', 'negative/ref_logps_unclamped_min': '-1.392', 'negative/ref_logps_unclamped_max': '-0.4437', 'negative/ref_logps_unclamped_range': '0.9484', 'positive/kl_mean': '0.01894', 'positive/kl_std': '0.03189', 'positive/kl_min': '1.335e-05', 'positive/kl_max': '0.1787', 'positive/kl_range': '0.1787', 'positive/logps_mean': '-0.7812', 'positive/logps_std': '0.1348', 'positive/logps_min': '-1.535', 'positive/logps_max': '-0.4834', 'positive/logps_range': '1.052', 'positive/pg_objective_mean': '0.4824', 'positive/pg_objective_std': '0.2496', 'positive/pg_objective_min': '0.1791', 'positive/pg_objective_max': '2.108', 'positive/pg_objective_range': '1.928', 'positive/ref_logps_mean': '-0.7806', 'positive/ref_logps_std': '0.1242', 'positive/ref_logps_min': '-1.458', 'positive/ref_logps_max': '-0.4822', 'positive/ref_logps_range': '0.9757', 'min_log_prob_restriction': '-2.487', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 130672, 'epoch': '0.8039'}
+
+[1A 80%|████████  | 125/156 [28:40<06:23, 12.38s/it]
+[1A 81%|████████  | 126/156 [28:53<06:22, 12.74s/it]
+[1A 81%|████████▏ | 127/156 [29:06<06:05, 12.62s/it]
+[1A 82%|████████▏ | 128/156 [29:18<05:49, 12.49s/it]
+[1A 83%|████████▎ | 129/156 [29:30<05:38, 12.55s/it]
+[1A 83%|████████▎ | 130/156 [29:45<05:44, 13.26s/it]
+[1A                                                 
+[1A{'loss': '-0.08508', 'grad_norm': '0.2793', 'learning_rate': '1.641e-06', 'negative/kl_mean': '0.07747', 'negative/kl_std': '0.1197', 'negative/kl_min': '0.000187', 'negative/kl_max': '0.6506', 'negative/kl_range': '0.6504', 'negative/logps_mean': '-0.4212', 'negative/logps_std': '0.139', 'negative/logps_min': '-0.7662', 'negative/logps_max': '-0.153', 'negative/logps_range': '0.6132', 'negative/logps_unclamped_mean': '-0.9596', 'negative/logps_unclamped_std': '0.2074', 'negative/logps_unclamped_min': '-1.447', 'negative/logps_unclamped_max': '-0.439', 'negative/logps_unclamped_range': '1.008', 'negative/pg_objective_mean': '-0.7266', 'negative/pg_objective_std': '0.5008', 'negative/pg_objective_min': '-2.156', 'negative/pg_objective_max': '-0.05797', 'negative/pg_objective_range': '2.098', 'negative/ref_logps_mean': '-0.3483', 'negative/ref_logps_std': '0.1072', 'negative/ref_logps_min': '-0.7219', 'negative/ref_logps_max': '-0.1392', 'negative/ref_logps_range': '0.5827', 'negative/ref_logps_unclamped_mean': '-0.8689', 'negative/ref_logps_unclamped_std': '0.1642', 'negative/ref_logps_unclamped_min': '-1.421', 'negative/ref_logps_unclamped_max': '-0.4519', 'negative/ref_logps_unclamped_range': '0.9689', 'positive/kl_mean': '0.02916', 'positive/kl_std': '0.08469', 'positive/kl_min': '4.276e-06', 'positive/kl_max': '0.6675', 'positive/kl_range': '0.6675', 'positive/logps_mean': '-0.7933', 'positive/logps_std': '0.1602', 'positive/logps_min': '-1.574', 'positive/logps_max': '-0.4442', 'positive/logps_range': '1.13', 'positive/pg_objective_mean': '0.5096', 'positive/pg_objective_std': '0.2905', 'positive/pg_objective_min': '0.07069', 'positive/pg_objective_max': '2.106', 'positive/pg_objective_range': '2.035', 'positive/ref_logps_mean': '-0.7875', 'positive/ref_logps_std': '0.1401', 'positive/ref_logps_min': '-1.559', 'positive/ref_logps_max': '-0.4643', 'positive/ref_logps_range': '1.094', 'min_log_prob_restriction': '-2.567', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 135837, 'epoch': '0.836'}
+
+[1A 83%|████████▎ | 130/156 [29:45<05:44, 13.26s/it]
+[1A 84%|████████▍ | 131/156 [29:58<05:24, 12.98s/it]
+[1A 85%|████████▍ | 132/156 [30:12<05:18, 13.26s/it]
+[1A 85%|████████▌ | 133/156 [30:25<05:04, 13.22s/it]
+[1A 86%|████████▌ | 134/156 [30:39<04:55, 13.41s/it]
+[1A 87%|████████▋ | 135/156 [30:51<04:37, 13.22s/it]
+[1A                                                 
+[1A
+[1A{'loss': '-0.02829', 'grad_norm': '0.2178', 'learning_rate': '1.1e-06', 'negative/kl_mean': '0.0732', 'negative/kl_std': '0.1107', 'negative/kl_min': '1.354e-06', 'negative/kl_max': '0.5772', 'negative/kl_range': '0.5772', 'negative/logps_mean': '-0.4501', 'negative/logps_std': '0.1455', 'negative/logps_min': '-0.8562', 'negative/logps_max': '-0.1973', 'negative/logps_range': '0.6589', 'negative/logps_unclamped_mean': '-1.019', 'negative/logps_unclamped_std': '0.2647', 'negative/logps_unclamped_min': '-2.838', 'negative/logps_unclamped_max': '-0.5924', 'negative/logps_unclamped_range': '2.246', 'negative/pg_objective_mean': '-0.8434', 'negative/pg_objective_std': '0.539', 'negative/pg_objective_min': '-2.114', 'negative/pg_objective_max': '-0.05931', 'negative/pg_objective_range': '2.055', 'negative/ref_logps_mean': '-0.3846', 'negative/ref_logps_std': '0.1388', 'negative/ref_logps_min': '-0.807', 'negative/ref_logps_max': '-0.1964', 'negative/ref_logps_range': '0.6106', 'negative/ref_logps_unclamped_mean': '-0.9375', 'negative/ref_logps_unclamped_std': '0.2544', 'negative/ref_logps_unclamped_min': '-2.772', 'negative/ref_logps_unclamped_max': '-0.5329', 'negative/ref_logps_unclamped_range': '2.239', 'positive/kl_mean': '0.03581', 'positive/kl_std': '0.111', 'positive/kl_min': '3.262e-06', 'positive/kl_max': '1.254', 'positive/kl_range': '1.254', 'positive/logps_mean': '-0.8086', 'positive/logps_std': '0.1593', 'positive/logps_min': '-1.475', 'positive/logps_max': '-0.4136', 'positive/logps_range': '1.062', 'positive/pg_objective_mean': '0.569', 'positive/pg_objective_std': '0.3759', 'positive/pg_objective_min': '0.1933', 'positive/pg_objective_max': '2.143', 'positive/pg_objective_range': '1.949', 'positive/ref_logps_mean': '-0.8017', 'positive/ref_logps_std': '0.1509', 'positive/ref_logps_min': '-1.383', 'positive/ref_logps_max': '-0.3845', 'positive/ref_logps_range': '0.9985', 'min_log_prob_restriction': '-2.647', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 141016, 'epoch': '0.8682'}
+
+[1A 87%|████████▋ | 135/156 [30:51<04:37, 13.22s/it]
+WARNING: Logs may not be continuous
+WARNING: Logs may not be continuous
+[1A 87%|████████▋ | 136/156 [31:03<04:14, 12.71s/it]╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/blaze/learning/halo-src/compressor/modal_rl.py:129 in main             │
+│                                                                              │
+│   128 │   # Spend guard: about $0.066 per minute on an H100, so the default  │
+│ ❱ 129 │   rc = train.with_options(timeout=timeout_min * 60).remote(run_name, │
+│   130 │   if rc != 0:                                                        │
+│                                                                              │
+│ /home/blaze/.local/share/pipx/venvs/modal/lib/python3.12/site-packages/modal │
+│ /_object.py:49 in wrapped                                                    │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /home/blaze/.local/share/pipx/venvs/modal/lib/python3.12/site-packages/modal │
+│ /_functions.py:2081 in remote                                                │
+│                                                                              │
+│   2080 │   │                                                                 │
+│ ❱ 2081 │   │   return await self._call_function(args, kwargs)                │
+│   2082                                                                       │
+│                                                                              │
+│ /home/blaze/.local/share/pipx/venvs/modal/lib/python3.12/site-packages/modal │
+│ /_functions.py:2018 in _call_function                                        │
+│                                                                              │
+│   2017 │   │                                                                 │
+│ ❱ 2018 │   │   return await invocation.run_function()                        │
+│   2019                                                                       │
+│                                                                              │
+│ /home/blaze/.local/share/pipx/venvs/modal/lib/python3.12/site-packages/modal │
+│ /_functions.py:486 in run_function                                           │
+│                                                                              │
+│    485 │   │   │   metadata = await self.client.get_input_plane_metadata(sel │
+│ ❱  486 │   │   │   await_response: api_pb2.AttemptAwaitResponse = await self │
+│    487 │   │   │   │   await_request,                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+AuthError: Jwt is expired

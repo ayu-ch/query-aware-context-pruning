@@ -1,0 +1,4 @@
+824 questions, 11 articles to fetch
+fetched 11 of 11 articles (0 failed)
+frames: 732 items -> /home/blaze/learning/halo-src/compressor/data/frames.jsonl
+filters: {'candidates': 824, 'reader knew it without documents': 92}   reader spend $0.0124
