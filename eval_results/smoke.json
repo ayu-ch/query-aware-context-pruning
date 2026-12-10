@@ -1,0 +1,362 @@
+{
+ "args": {
+  "compressor": "mistralai/ministral-3b-2512",
+  "compressor_url": "https://openrouter.ai/api/v1/chat/completions",
+  "no_think": false,
+  "reader": "qwen/qwen3-14b",
+  "reader_url": "https://openrouter.ai/api/v1/chat/completions",
+  "n": 20,
+  "tag": "smoke",
+  "workers": 16
+ },
+ "rows": [
+  {
+   "name": "full documents",
+   "right": 0.7,
+   "tokens": 1365.6,
+   "needed_kept": 1.0,
+   "all_needed_kept": 1.0
+  },
+  {
+   "name": "labeled sentences",
+   "right": 0.8,
+   "tokens": 109.1,
+   "needed_kept": 1.0,
+   "all_needed_kept": 1.0
+  },
+  {
+   "name": "compressor: mistralai/ministral-3b-2512",
+   "right": 0.55,
+   "tokens": 73.85,
+   "needed_kept": 0.4708333333333333,
+   "all_needed_kept": 0.1,
+   "fallbacks": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "5a7caae75542996dd594b971",
+   "q": "What, known as AAS, is commonly used in bodybuilding?",
+   "a": "Anabolic steroids",
+   "gold": [
+    24,
+    30,
+    31
+   ],
+   "reply": "24, 28",
+   "keep": [
+    24,
+    28
+   ],
+   "pred": "Anabolic-androgenic steroids",
+   "right": false
+  },
+  {
+   "id": "5ab1d983554299340b52540a",
+   "q": "The attraction at universal studios that was based on \"The Tonight Show\" replaced an attraction that replaced an attraction based on what movie?",
+   "a": "Ghostbusters Spooktacular",
+   "gold": [
+    1,
+    4
+   ],
+   "reply": "1, 3",
+   "keep": [
+    1,
+    3
+   ],
+   "pred": "Ghostbusters",
+   "right": true
+  },
+  {
+   "id": "5a8574945542997b5ce3fffb",
+   "q": "Which film was Oscar nominated, LaLee's Kin: The Legacy of Cotton or Gimme Shelter, the 1970 Rolling Stones documentary?",
+   "a": "LaLee's Kin: The Legacy of Cotton",
+   "gold": [
+    13,
+    14,
+    20
+   ],
+   "reply": "13",
+   "keep": [
+    13
+   ],
+   "pred": "Gimme Shelter",
+   "right": false
+  },
+  {
+   "id": "5adea9ea55429939a52fe934",
+   "q": "What was the name of the fanzine that interviewed the Sex Pistols bassist when he was in the band \"The Flowers of Romance?\"",
+   "a": "SKUM",
+   "gold": [
+    8,
+    19,
+    20
+   ],
+   "reply": "18, 20",
+   "keep": [
+    18,
+    20
+   ],
+   "pred": "SKUM",
+   "right": true
+  },
+  {
+   "id": "5ac2616b5542996366519997",
+   "q": "In what country was Cudjoe's leader born?",
+   "a": "Ghana",
+   "gold": [
+    16,
+    34
+   ],
+   "reply": "16",
+   "keep": [
+    16
+   ],
+   "pred": "Jamaica",
+   "right": false
+  },
+  {
+   "id": "5a7757215542993569682d58",
+   "q": "What 2016 film stars actor Xavier Samuel and an actress who portrayed Vasilisa Dragomir in the film \"Vampire Academy\"?",
+   "a": "Mr. Church",
+   "gold": [
+    16,
+    21,
+    22
+   ],
+   "reply": "22, 16",
+   "keep": [
+    16,
+    22
+   ],
+   "pred": "Mr. Church",
+   "right": true
+  },
+  {
+   "id": "5adde17f5542992200553b87",
+   "q": "For which NBA team did the MVP of the 2013 McDonald's All-American Boys Game play?",
+   "a": "Orlando Magic",
+   "gold": [
+    0,
+    28
+   ],
+   "reply": "28, 38",
+   "keep": [
+    28,
+    38
+   ],
+   "pred": "Not available in the documents.",
+   "right": false
+  },
+  {
+   "id": "5ae2dfd155429928c423951b",
+   "q": "Which of the city at the south of Shelly Beach, New South Wales is a local government area in the Hunter region of New South Wales, Australia?",
+   "a": "City of Newcastle",
+   "gold": [
+    21,
+    25
+   ],
+   "reply": "25, 21",
+   "keep": [
+    21,
+    25
+   ],
+   "pred": "Newcastle",
+   "right": true
+  },
+  {
+   "id": "5a8a43eb5542996c9b8d5e82",
+   "q": "Which Australian city founded in 1838 contains a boarding school opened by a Prime Minister of Australia and named after a school in London of the same name.",
+   "a": "Marion, South Australia",
+   "gold": [
+    17,
+    18,
+    43,
+    44
+   ],
+   "reply": "43",
+   "keep": [
+    43
+   ],
+   "pred": "Adelaide",
+   "right": false
+  },
+  {
+   "id": "5ac048ea554299294b218f74",
+   "q": "Who did Fredric Rieders tesify agains who had killed as many as 60 patients and recieved three consecutive life terms to be served in Florence Colorado?",
+   "a": "Michael Swango",
+   "gold": [
+    27,
+    30,
+    39
+   ],
+   "reply": "30, 39",
+   "keep": [
+    30,
+    39
+   ],
+   "pred": "Michael Swango",
+   "right": true
+  },
+  {
+   "id": "5a89f68f5542992e4fca84b6",
+   "q": "What kind of person of authority does Governor of Sheerness and Stapleton Cotton, 1st Viscount Combermere have in common?",
+   "a": "officer",
+   "gold": [
+    2,
+    34
+   ],
+   "reply": "17, 37",
+   "keep": [
+    17,
+    37
+   ],
+   "pred": "Military commander",
+   "right": false
+  },
+  {
+   "id": "5a8b770f5542995d1e6f13a7",
+   "q": "Where is the singer of \"B Boy\" raised?",
+   "a": "Philadelphia",
+   "gold": [
+    37,
+    40,
+    41
+   ],
+   "reply": "41",
+   "keep": [
+    41
+   ],
+   "pred": "Philadelphia",
+   "right": true
+  },
+  {
+   "id": "5a8325b35542990548d0b18f",
+   "q": "Who held the record for the longest service in the Australian Parliament for a woman, and was surpassed by  a former Australian politician who was the 29th Speaker of the House of Representatives?",
+   "a": "Kathryn Jean Martin",
+   "gold": [
+    0,
+    9
+   ],
+   "reply": "10, 11",
+   "keep": [
+    10,
+    11
+   ],
+   "pred": "Kathy Sullivan, Bronwyn Bishop",
+   "right": false
+  },
+  {
+   "id": "5a8a3e745542996c9b8d5e70",
+   "q": "What is the name for the adventure in \"Tunnels and Trolls\", a game designed by Ken St. Andre?",
+   "a": "Arena of Khazan",
+   "gold": [
+    2,
+    30
+   ],
+   "reply": "30",
+   "keep": [
+    30
+   ],
+   "pred": "Arena of Khazan",
+   "right": true
+  },
+  {
+   "id": "5abcc96c5542996583600492",
+   "q": "What is the name of the film starring Rose McGowan and features the character Earl McGraw's daughter?",
+   "a": "Planet Terror",
+   "gold": [
+    6,
+    12,
+    30
+   ],
+   "reply": "12",
+   "keep": [
+    12
+   ],
+   "pred": "Planet Terror",
+   "right": true
+  },
+  {
+   "id": "5ae3c0cc5542992f92d82369",
+   "q": "Peter Marc Jacobson is best known as the co-creator of the popular sitcom \"The Nanny\", which he created and wrote with his then wife an actress born in which year ?",
+   "a": "1957",
+   "gold": [
+    11,
+    18
+   ],
+   "reply": "18, 11",
+   "keep": [
+    11,
+    18
+   ],
+   "pred": "1957",
+   "right": true
+  },
+  {
+   "id": "5a78c7db55429974737f7882",
+   "q": "Who played Selby Wall in the film that Charlize Theron won an Academy Award for?",
+   "a": "Christina Ricci",
+   "gold": [
+    9,
+    33
+   ],
+   "reply": "9",
+   "keep": [
+    9
+   ],
+   "pred": "Christina Ricci",
+   "right": true
+  },
+  {
+   "id": "5ae6860e5542991bbc976112",
+   "q": "How did Emilie du Chatelet, Voltaire's love, contribute to the basic laws of physics?",
+   "a": "commentary on Isaac Newton's book \"Principia\"",
+   "gold": [
+    10,
+    28
+   ],
+   "reply": "27, 28, 29, 30",
+   "keep": [
+    27,
+    28,
+    29,
+    30
+   ],
+   "pred": "She contributed by postulating an additional conservation law for total energy, including kinetic energy.",
+   "right": false
+  },
+  {
+   "id": "5ab811e95542995dae37ea22",
+   "q": "With whom did this American singer, songwriter and record producer, who contributed to the single \"Marvin Gaye\" with Julie Frost, co-produced and performed the 2015 song for a movie soundtrack?",
+   "a": "Wiz Khalifa",
+   "gold": [
+    16,
+    17,
+    18
+   ],
+   "reply": "16, 17",
+   "keep": [
+    16,
+    17
+   ],
+   "pred": "Tegan and Sara",
+   "right": false
+  },
+  {
+   "id": "5a8c4c625542995e66a475a1",
+   "q": "Which airplane was this Major test-flying after whom the base, that 514th Flight Test Squadron is stated at, is named?",
+   "a": "B-17 Flying Fortress bomber",
+   "gold": [
+    11,
+    14
+   ],
+   "reply": "14",
+   "keep": [
+    14
+   ],
+   "pred": "B-17 Flying Fortress bomber.",
+   "right": true
+  }
+ ]
+}

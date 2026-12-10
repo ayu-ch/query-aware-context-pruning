@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+reader qwen/qwen3-14b, 656 questions, compressor reads 2522 tokens per question
+                                  right  tokens  needed kept  all needed kept
+full documents                    82.8%    2166         nan%             nan%
+labeled sentences                  9.9%       0         nan%             nan%
+compressor: Qwen/Qwen3-0.6B + v5  73.6%      96         nan%             nan%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: -9.1 pts (95% CI -12.0 .. -6.4)
+prefill compute vs full documents: 9.8x less (reader input 2211 -> 141 tokens, plus the compressor reading 2522)
+spent: reader $0.008, compressor $0.000

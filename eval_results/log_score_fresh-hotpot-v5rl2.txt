@@ -1,0 +1,10 @@
+
+reader qwen/qwen3-14b, 400 questions, compressor reads 1665 tokens per question
+                                  right  tokens  needed kept  all needed kept
+full documents                    72.8%    1405         100%             100%
+labeled sentences                 84.0%     103         100%             100%
+compressor: Qwen/Qwen3-1.7B + v5  77.5%     100          81%              60%
+compressor replies with no usable numbers (fell back to full text): 0
+compressor - full documents: +4.7 pts (95% CI +1.0 .. +8.8)
+prefill compute vs full documents: 4.5x less (reader input 1452 -> 147 tokens, plus the compressor reading 1665)
+spent: reader $0.001, compressor $0.000
