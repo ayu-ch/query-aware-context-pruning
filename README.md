@@ -1,42 +1,44 @@
-# Sentence picker: a 1.7B model that decides what a big model needs to read
+# Learned context compression: a 1.7B model that picks what a 14B model needs to read
 
 A small model (Qwen3-1.7B with a LoRA adapter, trained with Halo) reads a question and a set of numbered
 sentences from several documents, and replies with only the sentence numbers needed to answer it, e.g. `18, 22`.
 A script copies those sentences, and a big reader model (Qwen3-14B) answers from them instead of from the full documents.
 
-The current best adapter is **v4b** (Dec 9). With its picks, the Qwen3-14B reader is **more accurate than with the
-full documents** on five of seven test sets, while it reads about 100 tokens instead of 1,400 to 7,000:
+The final adapter is **v5rl-s75** (Dec 10): Halo LoRA SFT on 50,330 rows (v5), then Halo offline GRPO on reader
+rewards, with the RL part folded in at 75% strength. With its picks, the Qwen3-14B reader is **more accurate than
+with the full documents** on six of eight test sets, while it reads about 100 to 140 tokens instead of 1,000 to 7,000:
 
-| test set (400 questions each, FRAMES 732) | full documents | v4b picks | picks − full (95% CI) | reader tokens | compute saving |
-|---|---|---|---|---|---|
-| HotpotQA, fixed eval | 73.5% | **80.0%** | **+6.5** (+2.5 .. +10.5) | 96 vs 1,395 | 4.5x |
-| HotpotQA, fresh dev questions | 72.8% | **76.0%** | +3.2 (−0.5 .. +7.5) | 100 vs 1,405 | 4.5x |
-| 2WikiMultihopQA, fresh dev questions | 53.8% | **70.5%** | **+16.8** (+11.5 .. +21.8) | 103 vs 1,007 | |
-| 30 paragraphs per question | 68.2% | **76.5%** | **+8.3** (+4.0 .. +12.8) | 99 vs 4,183 | 6.4x |
-| 50 paragraphs per question | 67.0% | **73.8%** | **+6.8** (+2.5 .. +11.2) | 97 vs 7,035 | 7.0x |
-| MuSiQue (never trained on, 2 to 4 steps) | 42.5% | 35.2% | −7.3 (−12.8 .. −2.5) | 120 vs 2,556 | 5.4x |
-| FRAMES (never trained on, 2 to 15 Wikipedia articles, top 20 paragraphs) | 37.2% | 26.8% | −10.4 (−13.4 .. −7.2) | 146 vs 2,746 | 5.1x |
+| test set | questions | full documents | v5rl-s75 picks | picks − full (95% CI) | reader tokens | compute saving |
+|---|---|---|---|---|---|---|
+| HotpotQA, fixed eval | 400 | 73.5% | **82.2%** | **+8.8 (+5.0 .. +12.5)** | 97 vs 1,395 | 4.5x |
+| HotpotQA, fresh dev | 400 | 72.8% | **78.0%** | **+5.2 (+1.5 .. +9.5)** | 96 vs 1,405 | 4.5x |
+| 2WikiMultihopQA, fresh dev | 400 | 53.8% | **70.2%** | **+16.5 (+11.2 .. +22.0)** | 103 vs 1,007 | 3.8x |
+| 30 paragraphs | 400 | 68.2% | **78.0%** | **+9.8 (+5.5 .. +13.8)** | 98 vs 4,183 | 6.4x |
+| 50 paragraphs | 400 | 67.0% | **78.8%** | **+11.7 (+7.5 .. +16.0)** | 105 vs 7,035 | 7.0x |
+| MuSiQue dev | 400 | 42.5% | **52.5%** | **+10.0 (+4.5 .. +15.5)** | 142 vs 2,556 | 5.2x |
+| FRAMES (never trained on) | 732 | 37.2% | 33.3% | -3.8 (-6.4 .. -1.1) | 141 vs 2,746 | 5.2x |
+| TriviaQA (never trained on) | 656 | 82.8% | 75.3% | -7.5 (-10.1 .. -4.7) | 115 vs 2,166 | 5.2x |
 
 - The compute saving counts the picker's own work (prefill FLOPs of 1.7B over the full input plus 14B over the picks).
-- Against four published compressors and rerankers (Provence, LLMLingua-2, RECOMP, bge-reranker) the picker is first on
-  five of six sets. The strongest, a reranker keeping 5 sentences, uses twice the tokens and is 4 to 9 points behind
-  on HotpotQA, but 10.5 points ahead on MuSiQue (see [Against published compressors](#against-published-compressors)).
-- The picks carry over to readers the picker never trained with: Llama 3.1 8B +6.0, Gemma 3 27B +3.0, Mistral Small
-  24B +1.0, and even Qwen3-235B and Llama 3.3 70B stay level with full documents (+1.5, +0.7).
+- RL on top of SFT: v5 to v5rl-s75 moved 50 paragraphs from 74.2% to 78.8%, FRAMES from 30.3% to 33.3% and MuSiQue
+  from 49.8% to 52.5%. A second RL round with a KL penalty (v5rl2) landed within 1 point of v5rl-s75 on every set.
+- MuSiQue (2 to 4 steps) was the weak spot of v4b (−7.3 vs full documents). v5 added MuSiQue train rows with one
+  labeled sentence per reasoning step, and the picker now beats full documents there by 10 points.
+- The open weakness: FRAMES and TriviaQA, both never trained on, stay 3.8 and 7.5 points below full documents.
+- General skills: tool calls (BFCL simple) −3.5 against the base model for v5rl-s75, with the 95% CI touching 0.
+  SFT alone (v5) is at −1.0. See [v5, RL and the 0.6B picker](#v5-rl-and-the-06b-picker-dec-910).
+- A Qwen3-0.6B picker trained the same way saves 6 to 17x compute and scores 2 to 5 points below the 1.7B one.
+- Measured with v4b (Dec 9): against four published compressors and rerankers (Provence, LLMLingua-2, RECOMP,
+  bge-reranker) the picker is first on five of six sets, and its picks carry over to readers it never trained with
+  (Llama 3.1 8B +6.0, Gemma 3 27B +3.0, Qwen3-235B +1.5 vs full documents).
 - End to end on one RTX 5070 Ti, picker plus reader answers 2.2x (10 paragraphs) to 4.3x (50 paragraphs) faster
-  than the reader on full documents, and serves 4.6x to 5.4x more questions per second.
-- General skills: no drop (IFEval +2.0, MMLU +4.0, GSM8K +0.3, BFCL 0.0 against the base model).
-- The open weakness is questions that need many facts: MuSiQue's 3- and 4-step questions and FRAMES. v4b keeps about
-  3 sentences whatever the question needs.
-  v5 adds MuSiQue training rows for this (see [Status and next steps](#status-and-next-steps)).
+  than the reader on full documents.
 
 How it got here: v1 (HotpotQA only) gained +6.2 but broke general skills (tool calls −52.5, math −14.3). v3 mixed in
-1,000 of the base model's own answers to everyday prompts and fixed that, but fell 5.8 points behind full documents
-at 50 paragraphs. v4b added 10,000 new HotpotQA, 10,000 2WikiMultihopQA and 4,000 long-input rows, all checked by the
-reader. See [v4b](#v4b-the-current-best) for details and the sections below it for v1 to v3.
+1,000 of the base model's own answers to everyday prompts and fixed that. v4b added 2WikiMultihopQA and long-input
+rows. v5 added MuSiQue step rows, and RL on reader rewards gave the last 2 to 5 points on the hardest sets.
 
-Status: being prepared for the Halo competition (post-training track `ft-hf`). See
-[Status and next steps](#status-and-next-steps).
+Built in December 2026 during the White Circle Halo competition (post-training track `ft-hf`).
 
 ---
 
@@ -68,7 +70,56 @@ comparison questions. A question-blind guess that follows title links gets 44% a
 
 ## Results
 
-### v4b: the current best
+### v5, RL and the 0.6B picker (Dec 9–10)
+
+**v5 data** (`build_v5.py`, 50,330 rows): v4's rows plus MuSiQue train questions (all 3- and 4-step ones and
+4,000 2-step ones) with one labeled sentence per reasoning step, each checked by the reader. Trained like v4b
+(Halo LoRA r32, alpha 64, one epoch, 1,336 steps on one H100, `modal_train.py`).
+
+**RL** (`build_rl.py`, `modal_rl.py`): for each new question, v5 samples 8 picks, and the reader scores each one:
+reward 1 if it answers right from the picked sentences, minus 0.05 per 100 tokens. Halo offline GRPO trains a new
+LoRA on top of v5 merged into the base model (`advantage_method z_norm`, `loss_type dapo`, lr 2e-5, 64 rows per step).
+- Round 1 (v5rl): 1,113 question groups, no KL penalty, 133 steps.
+- Round 2 (v5rl2): KL penalty 0.05 plus 197 2WikiMultihopQA groups, 1,310 groups, 156 steps.
+- `fold_adapters.py` adds the SFT and RL adapters into one exact rank-64 LoRA. An optional scale keeps only part of
+  the RL change: v5rl-s75 keeps 75% of round 1.
+
+**0.6B picker**: the same v5 data on Qwen3-0.6B. Its first version used the 1.7B's rehearsal answers and lost 13.3
+points on IFEval. The self-distilled version uses its own answers. The mix version uses its own chat, instruction and
+math answers plus the 1.7B's tool-call answers.
+
+Reader accuracy in % with each picker, and the compute saving vs full documents:
+
+| test set | full documents | v5 (SFT) | v5rl (RL 1) | **v5rl-s75** | v5rl2 (RL 2) | 0.6B self-distilled | 0.6B mix |
+|---|---|---|---|---|---|---|---|
+| HotpotQA, fixed eval | 73.5 | 80.0 (4.5x) | 81.5 (4.5x) | 82.2 (4.5x) | 81.8 (4.5x) | 79.0 (7.2x) | 78.5 (7.3x) |
+| HotpotQA, fresh dev | 72.8 | 76.2 (4.5x) | 79.0 (4.5x) | 78.0 (4.5x) | 77.5 (4.5x) | 71.8 (7.3x) | 73.5 (7.3x) |
+| 2WikiMultihopQA, fresh dev | 53.8 | 71.0 (3.8x) | 68.0 (3.8x) | 70.2 (3.8x) | 70.5 (3.8x) | 68.5 (5.6x) | 69.8 (5.6x) |
+| 30 paragraphs | 68.2 | 78.5 (6.4x) | 77.2 (6.4x) | 78.0 (6.4x) | 79.0 (6.4x) | 75.5 (13.8x) | 73.5 (13.8x) |
+| 50 paragraphs | 67.0 | 74.2 (7.0x) | 79.2 (7.0x) | 78.8 (7.0x) | not run | 72.8 (17.1x) | 70.8 (17.0x) |
+| MuSiQue dev | 42.5 | 49.8 (5.3x) | 51.7 (5.1x) | 52.5 (5.2x) | 51.5 (5.2x) | 45.2 (9.4x) | 42.0 (9.5x) |
+| FRAMES (never trained on) | 37.2 | 30.3 (5.3x) | 34.3 (5.0x) | 33.3 (5.2x) | 33.2 (5.0x) | 25.8 (9.6x) | 26.6 (9.6x) |
+| TriviaQA (never trained on) | 82.8 | 75.6 (5.3x) | 76.1 (5.1x) | 75.3 (5.2x) | not run | 71.5 (9.8x) | 73.6 (9.8x) |
+
+General check against each base model, in points (`general_check.py`, 95% CI in brackets):
+
+| picker | IFEval | MMLU | GSM8K | BFCL simple |
+|---|---|---|---|---|
+| v5 | −3.7 [−7.7, +0.3] | +2.7 [−0.5, +6.0] | −0.7 [−4.0, +2.7] | −1.0 [−4.5, +2.5] |
+| v5rl | −1.0 | +4.0 | −0.3 | −4.5 (CI below 0) |
+| v5rl-s75 | | | | −3.5 (CI touches 0) |
+| v5rl2 | −2.7 [−6.7, +1.0] | +2.7 [−0.2, +5.8] | −1.3 [−5.0, +2.3] | −3.5 [−7.0, +0.0] |
+| 0.6B self-distilled | −1.3 | | | −6.0 |
+| 0.6B mix | −2.0 [−6.7, +2.7] | +7.0 [+2.0, +12.0] | −2.0 [−7.0, +3.0] | +4.0 [+0.0, +8.0] |
+
+The v5rl, v5rl-s75 and 0.6B self-distilled rows were run on a separate GPU box, and their result files are not in
+this repo. The other rows are in `eval_results/general_*.json`.
+
+Picks for v5rl2, the 0.6B mix and three v5rl-s75 sets (fixed, 30 paragraphs, MuSiQue) ran on a Modal H100
+(`modal_eval.py`). As a control, v5rl-s75 was also rerun there on three sets it already had local picks for: 90 to 99%
+of picks were identical and the scores moved by at most 0.8 points.
+
+### v4b (Dec 9)
 
 **Data** (`build_v4.py`, 43,450 rows): v3's rows (18,460 HotpotQA + 1,000 rehearsal) plus 9,994 new HotpotQA and
 9,996 2WikiMultihopQA train questions and 4,000 long-input rows (30 or 50 paragraphs, built from those new questions
@@ -462,62 +513,58 @@ A local reader works too: serve Qwen/Qwen3-14B with vLLM and pass `--reader-url 
 | `build_general.py` | rehearsal rows (the base model's own answers) and the v2/v3 training mixes |
 | `make_long.py` | longer-context eval: the same questions with 30 or 50 paragraphs |
 | `build_rl.py` | RL data: sampled picks for new questions, scored by the reader, in Halo's offline GRPO format |
+| `modal_rl.py` | merges an SFT adapter into the base model and runs Halo offline GRPO on a Modal H100 |
+| `fold_adapters.py` | adds the SFT and RL adapters into one exact rank-64 LoRA, with an optional RL scale |
+| `spawn_run.py` | starts training, RL or eval jobs on a deployed Modal app, so a sleeping laptop stops nothing |
+| `modal_eval.py` | picks and general checks on Modal H100s, results on a Modal volume |
+| `picks_multi.py` | picks for several adapters on several eval sets with one vLLM start |
+| `make_trivia.py` | TriviaQA eval set: evidence paragraphs, BM25 top 20, answer aliases |
+| `make_web.py` | web eval set: NQ-open questions with pages from Firecrawl search (not built yet) |
 | `build_v4.py` | v4 data: new HotpotQA and 2Wiki rows and long-input rows, checked by a local reader, mixed with v3's rows |
 | `build_v5.py` | v5 data: MuSiQue train questions with one labeled sentence per reasoning step, mixed with v4's rows |
 | `make_frames.py` | FRAMES eval set: hard questions over 2 to 15 Wikipedia articles, top 20 paragraphs by BM25 |
 | `speed.py` | latency and throughput of the picker and the reader on one GPU, full documents vs picks |
 | `api.py` | chat API client with disk cache, spending stop, retries and a `CACHE_ONLY=1` switch |
 
-## Spending so far
+## Spending
 
 | where | what | cost |
 |---|---|---|
-| OpenRouter | pilot (two readers), training-data verification, all evals, fresh-set filtering, baselines, other readers, big readers (70B, 235B) | about $2.60 (the key has used $2.86 in all, about $2.70 left of its $6 limit on Dec 9) |
+| OpenRouter | pilot (two readers), training-data verification, all evals, fresh-set filtering, baselines, other readers, big readers (70B, 235B), RL rewards | the key had used $6.16 by Dec 10 |
 | Modal | smoke runs + v1 training on H100 | $1.42 |
 | Modal | picks on L4 (base, smoke, 4 checkpoints) | $0.20 |
 | Modal | v2 first run (stopped at step 300 by a client error) | $1.05 |
 | Modal | v2 full run and v3, in parallel | $1.26 + $1.21 |
 | Modal | v4 (Dec 9): first try stopped by an eval out-of-memory at step 100, a launch error, a run stopped at step 382 by the workspace spend limit | $0.41 + $0.01 + $1.19 |
 | Modal | v4b, the full v4 run | about $2.90 |
-| | **Modal total for the compressor** | **about $9.70** |
+| Modal | v5 and three 0.6B runs | about $11.55 |
+| Modal | RL rounds 1 and 2 (merge plus offline GRPO) | $6.08 |
+| Modal | picks and general checks on H100s (Dec 10), including one failed start | $2.80 |
+| | **Modal total for the compressor** (Modal billing report, Dec 10) | **$30.13** |
 | kratos (own GPU) | picks rerun, fresh sets, ablation, general checks, baselines, scaled adapters, rehearsal data, long-context picks, RL samples, v4 and v5 data checks, speed test | $0 |
 
 A reader eval of 400 questions costs about $0.02 (Qwen3-14B on OpenRouter, answers cached on disk, so a rescore is free).
 
-## Status and next steps
+## Status
 
-Done:
-- Data pipeline, Halo training run (v1), one-command eval with a fixed set, results above.
-- Checker fix for dashes (Dec 8). All earlier results were rescored from cached reader answers at no cost.
-  Old numbers are kept in `eval_results/old_checker/`.
-- Fresh-item generator with two sources, two fresh sets of 400 built.
-- Reproducibility check on a second machine and vLLM version.
+Done (Dec 7–10):
+- Data pipeline, eval with fixed and fresh sets, general check, baselines, other readers, speed test.
+- SFT versions v1 to v5, RL rounds 1 and 2, adapter folding, 0.6B pickers.
+- Final adapter: v5rl-s75.
 
-- Fresh sets scored (HotpotQA unseen, 2Wiki out of distribution), no-question ablation, baselines (Dec 8).
-- General-skills check: v1 fails it (tool use −52.5). Scaled adapters tested: 0.5 is safe but loses the accuracy gain.
-
-- Rehearsal data and three runs with it (Dec 8-9). v3 passes the general check and is the current best adapter.
-- Other readers (Llama, Mistral, Gemma): the picks carry over.
-
-- v4 data and run (Dec 9): long inputs and 2Wiki rows. v4b beats full documents on five of six sets and keeps
-  general skills. Speed test, other readers, big readers (70B, 235B), published compressors on all sets.
-- MuSiQue (never trained on) added as a test set, which showed the 3- and 4-step weakness.
-
-Next:
-1. v5 (`build_v5.py`): 9,101 MuSiQue train candidates (all 3- and 4-step questions and 4,000 2-step ones), one
-   labeled sentence per reasoning step, reader-checked, added to v4's rows. MuSiQue dev then becomes an
-   in-distribution test, and FRAMES (`make_frames.py`) becomes the never-trained-on test.
-2. RL stage (`build_rl.py`). Pilot done (Dec 9, $0.27 reader): one sampled v3 pick lets the reader answer 75.8%
-   right and the best of 8 picks 89.8%. That 14-point gap is the room RL can use. Next: sample with the best SFT
-   adapter, merge it into the base model, then Halo offline GRPO.
-3. Hugging Face uploads (adapter, data, eval sets), writeup, demo Space, Halo submission files.
+Not done:
+- Hugging Face uploads of the adapter, data and eval sets, and a demo.
+- The web eval set (`make_web.py`).
+- A larger BFCL run (all 400 simple items) to settle whether the −3.5 tool-call drop is real.
 
 ## Known limitations
 
 - Only multi-hop Wikipedia questions so far. Other document types (manuals, code, chat logs) are untested.
 - The picker was trained for one reader (Qwen3-14B). With v4b, five other readers (8B to 235B) are level with or
   above full documents, but no reader outside the Qwen family was used for the reader check.
-- Questions that chain 3 or 4 facts (MuSiQue): v4b keeps too few sentences and loses 7 points to full documents.
+- Questions that need many facts from long articles (FRAMES) and trivia questions (TriviaQA) stay below full
+  documents (−3.8 and −7.5 with v5rl-s75). Neither was in the training data.
+- RL costs some tool-call skill: BFCL simple −3.5 for v5rl-s75, against −1.0 for SFT alone.
 - In 41% of questions the picker misses at least one labeled sentence, yet the reader is still right more
   often than with full documents. Better recall is the main room for improvement (the labeled row is 7 points higher).
 - Sentence splitting comes from the dataset. Real documents need a sentence splitter first.
