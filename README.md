@@ -1,4 +1,4 @@
-# Learned context compression: a 1.7B model that picks what a 14B model needs to read
+# Query-Aware Context Pruning
 
 A small model (Qwen3-1.7B with a LoRA adapter, trained with Halo) reads a question and a set of numbered
 sentences from several documents, and replies with only the sentence numbers needed to answer it, e.g. `18, 22`.
